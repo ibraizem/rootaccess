@@ -1,0 +1,19 @@
+{
+  "name": "allax-social-agent",
+  "owner": {
+    "name": "Allax CRM"
+  },
+  "metadata": {
+    "description": "Allax Social — publication multi-plateforme et analytics pour le CRM Allax",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "allax-social",
+      "description": "Publication multi-plateforme, gestion des intégrations sociales, upload média et analytics",
+      "source": "./",
+      "strict": false,
+      "skills": ["./"]
+    }
+  ]
+}

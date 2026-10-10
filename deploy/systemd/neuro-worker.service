@@ -1,0 +1,39 @@
+[Unit]
+Description=RootAccess Async Worker
+After=network.target postgresql.service redis.service neuro-api.service
+Requires=postgresql.service redis.service
+
+[Service]
+Type=simple
+User=deploy
+Group=deploy
+WorkingDirectory=/home/deploy/rootaccess
+ExecStart=/home/deploy/neuro-worker
+Restart=on-failure
+RestartSec=10
+StartLimitBurst=3
+StartLimitIntervalSec=120
+
+# Environment
+Environment=RUST_LOG=info
+EnvironmentFile=/home/deploy/rootaccess/.env
+
+# Sécurité
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/deploy/rootaccess/models
+ReadWritePaths=/home/deploy/backups
+PrivateTmp=yes
+
+# Resources
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Logs
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=neuro-worker
+
+[Install]
+WantedBy=multi-user.target

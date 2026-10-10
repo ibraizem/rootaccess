@@ -1,0 +1,2 @@
+ALTER TABLE "Lead" ADD COLUMN IF NOT EXISTS "metiers" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
+CREATE INDEX IF NOT EXISTS "Lead_metiers_idx" ON "Lead" USING GIN ("metiers");

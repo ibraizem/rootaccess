@@ -1,0 +1,296 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * Allax — Globals (scoped sous .ax-scope)
+ * Reset + base typo + body + composants atomiques (boutons, inputs, utils).
+ *
+ * Toutes les règles qui ciblaient `body`, `h1-h6`, `p`, `a`, `button`,
+ * `input`, `textarea`, `select`, `::-webkit-scrollbar` côté allax_lead
+ * standalone ont été scopées à `.ax-scope` pour cohabiter avec le reste
+ * de crm-frontend (CRM dashboard + auth + Landing devlinkscrm) sans
+ * écraser leurs propres styles.
+ *
+ * Wrapper requis sur chaque page marketing (Pricing/Products/Legal) :
+ *   <div className="ax-scope"> ... </div>
+ * ───────────────────────────────────────────────────────────────────── */
+
+/* Plus Jakarta Sans font import remonté dans crm-frontend/src/index.css
+   (PostCSS exige @import en tête de fichier final compilé). */
+
+.ax-scope {
+  background: var(--ax-bg);
+  color: var(--ax-ink);
+  font-family: var(--ax-font);
+  font-size: var(--ax-ts-body);
+  line-height: var(--ax-lh-body);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.ax-scope h1, .ax-scope h2, .ax-scope h3, .ax-scope h4, .ax-scope h5, .ax-scope h6 {
+  font-family: var(--ax-font);
+  font-weight: 700;
+  line-height: var(--ax-lh-tight);
+  letter-spacing: -0.02em;
+  color: var(--ax-ink);
+}
+
+.ax-scope h1 { font-size: var(--ax-ts-h1); }
+.ax-scope h2 { font-size: var(--ax-ts-h2); }
+.ax-scope h3 { font-size: var(--ax-ts-h3); font-weight: 600; }
+
+.ax-scope p {
+  color: var(--ax-ink-2);
+  line-height: var(--ax-lh-body);
+}
+
+.ax-scope a {
+  color: var(--ax-lead);
+  text-decoration: none;
+  transition: color var(--ax-tr-fast);
+}
+.ax-scope a:hover { color: var(--ax-lead-2); }
+
+.ax-scope button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+.ax-scope input, .ax-scope textarea, .ax-scope select {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--ax-ink);
+  background: var(--ax-bg-card);
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-r-1);
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color var(--ax-tr-fast), box-shadow var(--ax-tr-fast);
+  width: 100%;
+}
+.ax-scope input:focus, .ax-scope textarea:focus, .ax-scope select:focus {
+  border-color: var(--ax-lead);
+  box-shadow: 0 0 0 3px rgba(0, 135, 95, 0.12);
+}
+.ax-scope input::placeholder, .ax-scope textarea::placeholder { color: var(--ax-muted-2); }
+.ax-scope input:disabled, .ax-scope textarea:disabled, .ax-scope select:disabled {
+  background: var(--ax-bg-soft);
+  color: var(--ax-muted);
+  cursor: not-allowed;
+}
+
+.ax-scope ::selection {
+  background: var(--ax-lead);
+  color: #fff;
+}
+
+/* ── Layout utilities (déjà préfixées ax-, safe pour tout le CSS) ───── */
+
+.ax-container {
+  width: 100%;
+  max-width: var(--ax-container);
+  margin-inline: auto;
+  padding-inline: var(--ax-s-5);
+}
+.ax-container-narrow {
+  max-width: var(--ax-container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--ax-s-5);
+}
+
+.ax-stack-1 { display: flex; flex-direction: column; gap: var(--ax-s-1); }
+.ax-stack-2 { display: flex; flex-direction: column; gap: var(--ax-s-2); }
+.ax-stack-3 { display: flex; flex-direction: column; gap: var(--ax-s-3); }
+.ax-stack-4 { display: flex; flex-direction: column; gap: var(--ax-s-4); }
+.ax-stack-5 { display: flex; flex-direction: column; gap: var(--ax-s-5); }
+.ax-stack-6 { display: flex; flex-direction: column; gap: var(--ax-s-6); }
+
+.ax-row         { display: flex; gap: var(--ax-s-3); align-items: center; }
+.ax-row-tight   { display: flex; gap: var(--ax-s-2); align-items: center; }
+.ax-row-spread  { display: flex; gap: var(--ax-s-4); align-items: center; justify-content: space-between; }
+
+/* ── Animations ────────────────────────────────────────────────────── */
+
+@keyframes ax-fade-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ax-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ax-pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+.ax-reveal { animation: ax-fade-rise 480ms var(--ax-tr-slow) both; }
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+
+.ax-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-r-1);
+  font-family: var(--ax-font);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ax-ink);
+  background: var(--ax-bg-card);
+  transition: all var(--ax-tr-fast);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+}
+.ax-btn:hover {
+  border-color: var(--ax-border-strong);
+  background: var(--ax-bg);
+  color: var(--ax-ink);
+}
+.ax-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.ax-btn-primary {
+  background: var(--ax-lead);
+  border-color: var(--ax-lead);
+  color: #fff;
+  font-weight: 600;
+}
+.ax-btn-primary:hover {
+  background: var(--ax-lead-2);
+  border-color: var(--ax-lead-2);
+  color: #fff;
+}
+
+.ax-btn-research {
+  background: var(--ax-research);
+  border-color: var(--ax-research);
+  color: #fff;
+  font-weight: 600;
+}
+.ax-btn-research:hover {
+  background: var(--ax-research-2);
+  border-color: var(--ax-research-2);
+  color: #fff;
+}
+
+.ax-btn-ghost {
+  background: transparent;
+}
+.ax-btn-ghost:hover {
+  background: var(--ax-bg-soft);
+}
+
+.ax-btn-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--ax-lead);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: inherit;
+}
+.ax-btn-link:hover { color: var(--ax-lead-2); }
+
+/* ── Field ─────────────────────────────────────────────────────────── */
+
+.ax-field { display: flex; flex-direction: column; gap: 6px; }
+.ax-field label {
+  font-family: var(--ax-font);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ax-ink);
+  letter-spacing: -0.005em;
+}
+.ax-field-hint { color: var(--ax-muted); font-size: var(--ax-ts-small); }
+.ax-field-error { color: var(--ax-error); font-size: var(--ax-ts-small); }
+
+/* ── Responsive helpers ────────────────────────────────────────────── */
+
+@media (max-width: 880px) {
+  .ax-grid-2-1, .ax-grid-1-2, .ax-grid-2 { grid-template-columns: 1fr !important; }
+  .ax-auth-grid { grid-template-columns: 1fr !important; }
+  .ax-free-demo-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ── Prose : rendu HTML inline d'une synthèse markdown ─────────────── */
+
+.ax-prose h1,
+.ax-prose h2,
+.ax-prose h3,
+.ax-prose h4 {
+  font-family: var(--ax-font-display);
+  font-style: italic;
+  color: var(--ax-fg-0);
+  margin: 18px 0 8px;
+  line-height: 1.25;
+}
+.ax-prose h1 { font-size: 22px; margin-top: 0; }
+.ax-prose h2 { font-size: 18px; border-bottom: 1px solid var(--ax-line); padding-bottom: 4px; }
+.ax-prose h3 { font-size: 15px; }
+.ax-prose h4 { font-size: 14px; color: var(--ax-fg-1); }
+
+.ax-prose p { margin: 0 0 10px; }
+.ax-prose ul,
+.ax-prose ol { margin: 0 0 12px; padding-left: 22px; }
+.ax-prose li { margin-bottom: 4px; }
+
+.ax-prose blockquote {
+  border-left: 2px solid var(--ax-electric);
+  margin: 10px 0;
+  padding: 4px 10px;
+  color: var(--ax-fg-1);
+  background: var(--ax-bg-soft);
+}
+
+.ax-prose code {
+  font-family: var(--ax-font-mono);
+  font-size: 0.92em;
+  background: var(--ax-bg-soft);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.ax-prose pre {
+  background: var(--ax-bg-soft);
+  padding: 10px 12px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+.ax-prose pre code { background: transparent; padding: 0; }
+
+.ax-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.ax-prose th,
+.ax-prose td {
+  border: 1px solid var(--ax-line);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.ax-prose th { background: var(--ax-bg-soft); }
+
+.ax-prose a {
+  color: var(--ax-electric);
+  text-decoration: none;
+}
+.ax-prose a:hover { text-decoration: underline; }
+
+.ax-prose hr {
+  border: none;
+  border-top: 1px solid var(--ax-line);
+  margin: 18px 0;
+}

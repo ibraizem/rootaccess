@@ -1,0 +1,207 @@
+# Politiques de Routage RootAccess
+# Configuration des décisions de routage intelligent
+
+# Politique par défaut
+default_policy:
+  # Préférence des backends (ordre de priorité)
+  backend_preference:
+    - wasm          # Priorité 1: Wasm local (rapide, privé)
+    - neuro-runtime # Priorité 2: Neuro-Runtime (serveur local)
+    - byok          # Priorité 3: BYOK externe (flexible)
+
+  # Seuil de confiance minimum pour accepter une décision
+  min_confidence: 0.5
+
+  # Priorités de décision
+  cost_priority: true      # Préférer les options moins chères
+  latency_priority: true   # Préférer les options plus rapides
+  privacy_priority: false  # Préférer les options locales (désactivé par défaut)
+
+  # Limites spécifiques par provider
+  provider_limits:
+    openai:
+      max_cost_per_request: 50      # 50 crédits max par requête
+      max_latency_ms: 5000         # 5 secondes max
+      max_requests_per_hour: 60    # 60 requêtes/heure
+      max_tokens_per_hour: 90000   # 90k tokens/heure
+    
+    anthropic:
+      max_cost_per_request: 60
+      max_latency_ms: 8000
+      max_requests_per_hour: 50
+      max_tokens_per_hour: 40000
+    
+    cohere:
+      max_cost_per_request: 40
+      max_latency_ms: 3000
+      max_requests_per_hour: 100
+      max_tokens_per_hour: 100000
+
+# Politiques spécifiques par type de requête
+request_type_policies:
+  # Classification
+  classification:
+    backend_preference: [wasm, neuro-runtime, byok]
+    min_confidence: 0.7
+    cost_priority: false
+    latency_priority: true
+    privacy_priority: true
+    
+  # Génération de texte
+  generation:
+    backend_preference: [neuro-runtime, byok, wasm]
+    min_confidence: 0.6
+    cost_priority: true
+    latency_priority: false
+    privacy_priority: false
+    
+  # Embedding
+  embedding:
+    backend_preference: [wasm, neuro-runtime, byok]
+    min_confidence: 0.8
+    cost_priority: true
+    latency_priority: true
+    privacy_priority: true
+    
+  # Parsing HTML
+  parsing:
+    backend_preference: [wasm]
+    min_confidence: 0.9
+    cost_priority: false
+    latency_priority: true
+    privacy_priority: true
+    
+  # Recherche web
+  search:
+    backend_preference: [neuro-runtime, byok]
+    min_confidence: 0.5
+    cost_priority: true
+    latency_priority: true
+    privacy_priority: false
+
+# Politiques par niveau d'utilisateur
+user_tier_policies:
+  free:
+    max_cost_per_day: 100
+    max_requests_per_hour: 20
+    backend_preference: [wasm, neuro-runtime]  # Pas de BYOK pour free
+    
+  pro:
+    max_cost_per_day: 1000
+    max_requests_per_hour: 100
+    backend_preference: [wasm, neuro-runtime, byok]
+    
+  enterprise:
+    max_cost_per_day: 10000
+    max_requests_per_hour: 1000
+    backend_preference: [wasm, neuro-runtime, byok]
+    cost_priority: false  # Moins sensible au coût
+    latency_priority: true
+
+# Politiques de sécurité
+security_policies:
+  # Contenu sensible - forcer local
+  sensitive_content:
+    keywords: ["password", "secret", "token", "key", "credential"]
+    backend_preference: [wasm]
+    privacy_priority: true
+    
+  # Requêtes volumineuses - préférer serveur
+  large_requests:
+    min_size_bytes: 10000
+    backend_preference: [neuro-runtime, byok]
+    
+  # Haute fréquence - limiter et préférer local
+  high_frequency:
+    max_requests_per_minute: 10
+    backend_preference: [wasm]
+
+# Configuration de la cascade de fallback
+fallback_cascade:
+  # Délai d'attente avant de passer au backend suivant (ms)
+  timeout_per_backend:
+    wasm: 100          # 100ms max pour Wasm
+    neuro-runtime: 5000 # 5s max pour Neuro-Runtime
+    byok: 10000        # 10s max pour BYOK
+  
+  # Nombre de tentatives par backend
+  max_retries:
+    wasm: 1
+    neuro-runtime: 2
+    byok: 2
+  
+  # Conditions pour sauter un backend
+  skip_conditions:
+    wasm:
+      - "text_length > 10000"     # Trop long pour Wasm
+      - "complexity == high"      # Trop complexe
+    neuro-runtime:
+      - "model_not_available"     # Modèle non disponible
+      - "resource_limit_exceeded" # Limite ressources
+    byok:
+      - "no_user_key"             # Pas de clé utilisateur
+      - "quota_exceeded"          # Quota dépassé
+
+# Configuration de l'intention-aware routing
+intention_analysis:
+  # Poids des facteurs pour la décision
+  feature_weights:
+    text_similarity: 0.3      # Similarité texte-requête
+    semantic_similarity: 0.4  # Similarité sémantique
+    user_preference: 0.2       # Préférences utilisateur
+    cost_efficiency: 0.1       # Efficacité coût
+  
+  # Seuils de classification
+  classification_thresholds:
+    high_confidence: 0.8
+    medium_confidence: 0.6
+    low_confidence: 0.4
+  
+  # Mapping intention -> backend
+  intention_backend_mapping:
+    "text_classification": ["wasm", "neuro-runtime"]
+    "content_generation": ["neuro-runtime", "byok"]
+    "semantic_search": ["neuro-runtime", "byok"]
+    "data_extraction": ["wasm"]
+    "safety_check": ["wasm"]
+
+# Monitoring et observabilité
+monitoring:
+  # Métriques à collecter
+  metrics:
+    - "routing_decisions"
+    - "backend_selections"
+    - "fallback_triggers"
+    - "latency_by_backend"
+    - "cost_by_backend"
+    - "success_rates"
+  
+  # Alertes
+  alerts:
+    - name: "high_failure_rate"
+      condition: "success_rate < 0.9"
+      threshold: 10  # minutes
+    
+    - name: "high_latency"
+      condition: "avg_latency > 5000"
+      threshold: 5   # minutes
+    
+    - name: "quota_exhaustion"
+      condition: "quota_usage > 0.9"
+      threshold: 1   # minute
+
+# Configuration A/B testing
+ab_testing:
+  # Activer les expériences
+  enabled: false
+  
+  # Configurations expérimentales
+  experiments:
+    - name: "wasm_priority_test"
+      traffic_percentage: 10
+      backend_preference: ["wasm", "byok", "neuro-runtime"]
+      
+    - name: "cost_optimization_test"
+      traffic_percentage: 5
+      cost_priority: true
+      latency_priority: false

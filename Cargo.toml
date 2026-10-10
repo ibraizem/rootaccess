@@ -1,0 +1,212 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/nc-common",
+    "crates/nc-convert",
+    "crates/nc-convert-validator",
+    "crates/nc-quant-ffi",
+    "crates/neuro-api",
+    "crates/neuro-lib",
+    "crates/neuro-models",
+    "crates/neuro-worker",
+    # ra-pilot : moteur de rendu web in-process (anciennement obscura).
+    # 6 crates : net (TLS-fingerprint reqwest+wreq) · dom (html5ever Servo) ·
+    # js (deno_core V8) · browser (orchestrateur) · cdp · cli.
+    "crates/ra-pilot-net",
+    "crates/ra-pilot-dom",
+    "crates/ra-pilot-js",
+    "crates/ra-pilot-browser",
+    "crates/ra-pilot-cdp",
+    "crates/ra-pilot-cli",
+    # Port verbatim webclaw (0xMassi/webclaw, AGPL-3.0) : moteur HTTP-only
+    # avec wreq TLS-fingerprint, browser profiles, sitemap discovery, retry,
+    # 19 extractors site-specific (amazon, ebay, github, etc.). Complète
+    # obscura (qui fait le JS rendering V8 quand nécessaire).
+    "crates/ra-pilot-fetch",
+    "crates/ra-pilot-core",
+    "crates/ra-pilot-pdf",
+    "crates/allax-research",
+]
+# Crates exclues du workspace :
+#  - `ra-byok` : ancien BYOK V1 (providers stubs Google/Mistral/Together/HF,
+#    audit TODOs, router stub). V2 utilise `crates/neuro-api/src/byok/`.
+#  - `ra-wasm-host` : runtime Wasmtime out-of-date (wasmtime API obsolète,
+#    chrono manquant, Eq/Hash sur MemoryType absent). Pas référencé par
+#    neuro-api. À ressusciter dans une itération dédiée.
+exclude = [
+    "third_party",
+    "wasm",
+    "crates/ra-byok",
+    "crates/ra-wasm-host",
+    "crates/tts-standalone",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+authors = ["RootAccess Team"]
+license = "MIT"
+rust-version = "1.75"
+repository = "https://github.com/rootaccess/api"
+homepage = "https://rootaccess.io"
+documentation = "https://docs.rootaccess.io"
+
+[workspace.dependencies]
+# --- HTTP / Async ---
+axum = { version = "0.7", features = ["macros"] }
+tower = { version = "0.4", features = ["full"] }
+tower-http = { version = "0.5", features = ["full"] }
+tokio = { version = "1.36", features = ["full"] }
+tokio-stream = "0.1"
+async-stream = "0.3"
+async-trait = "0.1"
+futures = "0.3"
+futures-util = "0.3"
+
+# --- OpenAPI spec (axum 0.7 compatible). Swagger UI is served via inline HTML
+# pointing at the unpkg CDN — see `crates/neuro-api/src/router.rs::SWAGGER_UI_HTML`.
+utoipa = { version = "5", features = ["axum_extras", "uuid", "chrono"] }
+utoipa-axum = "0.2"
+
+# --- Sérialisation ---
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+validator = { version = "0.16", features = ["derive"] }
+bincode = "1.3"
+
+# --- Persistance / Cache ---
+# sqlx runtime-tokio-rustls : sans `-rustls` explicite, sqlx peut tirer
+# native-tls (= openssl-sys) qui pollute le link contre BoringSSL de wreq.
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio-rustls", "postgres", "chrono", "uuid", "macros"] }
+redis = { version = "0.26", features = ["tokio-comp"] }
+# meilisearch-sdk supprimé : cache search est maintenant Moka 100-entries
+# (hot path) + Postgres `search_cache` (persistant, cross-replicas).
+# Voir migrations/20260521_search_cache_table.sql + handlers/search.rs.
+
+# --- Auth / Crypto ---
+jsonwebtoken = "9.2"
+argon2 = "0.5"
+zeroize = "1.7"
+secrecy = "0.8"
+ring = "0.17"
+aes-gcm = "0.10"
+rand = "0.8"
+base64 = "0.21"
+sha2 = "0.10"
+rmp-serde = "1.3"
+ed25519-dalek = "2.2"
+
+# --- Errors / Logging ---
+thiserror = "1.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# --- Utilitaires ---
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.7", features = ["v4", "serde"] }
+dotenvy = "0.15"
+config = "0.14"
+once_cell = "1.21"
+parking_lot = "0.12"
+clap = { version = "4", features = ["derive"] }
+
+# --- Stripe (billing) ---
+# async-stripe : runtime-tokio-hyper-rustls (= hyper-rustls native CA roots)
+# au lieu de runtime-tokio-hyper (= hyper-tls = native-tls = openssl-sys).
+async-stripe = { version = "0.37", default-features = false, features = ["runtime-tokio-hyper-rustls", "full", "webhook-events", "uuid", "stream", "checkout", "billing"] }
+
+# --- Format / Conversion modèles (nc-convert, nc-common) ---
+bytemuck = { version = "1.18", features = ["derive"] }
+crc32fast = "1.4"
+memmap2 = "0.9"
+half = { version = "2.4", features = ["bytemuck", "serde"] }
+rayon = "1.10"
+crossbeam-channel = "0.5"
+num_cpus = "1.16"
+colored = "2.1"
+
+# --- Network / Web ---
+scraper = "0.18"
+regex = "1.10"
+# reqwest avec rustls obligatoire : native-tls cherche -lssl/-lcrypto qui sont
+# pollués par BoringSSL (de wreq), causant undefined symbols OpenSSL 3.x au
+# link. `default-features=false` désactive native-tls par défaut.
+reqwest = { version = "0.11", default-features = false, features = ["json", "stream", "gzip", "brotli", "rustls-tls"] }
+htmd = "0.5"
+pulldown-cmark = { version = "0.10", default-features = false, features = ["html"] }
+url = "2.5"
+tower-circuitbreaker = "0.2"
+
+# --- Observabilité ---
+prometheus = "0.13"
+axum-prometheus = "0.6"
+# sentry : `reqwest` (transport sans native-tls) + `rustls` au lieu de
+# `transport` (qui active native-tls = openssl-sys = conflit BoringSSL).
+sentry = { version = "0.34", default-features = false, features = ["backtrace", "contexts", "panic", "reqwest", "rustls"] }
+opentelemetry = "0.23"
+opentelemetry-jaeger = "0.22"
+tracing-opentelemetry = "0.24"
+
+# --- Crates internes ---
+nc-common      = { path = "crates/nc-common" }
+nc-convert     = { path = "crates/nc-convert" }
+neuro-api      = { path = "crates/neuro-api" }
+neuro-lib      = { path = "crates/neuro-lib" }
+neuro-models   = { path = "crates/neuro-models" }
+neuro-worker   = { path = "crates/neuro-worker" }
+# ra-byok et ra-wasm-host : crates exclues du workspace (cf. exclude ci-dessus).
+# - V2 BYOK : crates/neuro-api/src/byok/ (câblé bout-en-bout).
+# - Runtime WASM : pas branché en V2.
+
+# --- ra-pilot : moteur de rendu web in-process (browser-in-Rust) ---
+# Browser entièrement écrit en Rust : reqwest+wreq pour TLS-fingerprint
+# Chromium, html5ever (Servo) pour le parsing HTML5, deno_core (V8) pour
+# l'exécution JavaScript, et un implémentation CDP custom. Pas de Chrome
+# externe, pas de process headless lancé — tout est in-process et async.
+ra-pilot-net     = { path = "crates/ra-pilot-net" }
+ra-pilot-dom     = { path = "crates/ra-pilot-dom" }
+ra-pilot-js      = { path = "crates/ra-pilot-js" }
+ra-pilot-browser = { path = "crates/ra-pilot-browser" }
+ra-pilot-cdp     = { path = "crates/ra-pilot-cdp" }
+# --- webclaw verbatim (HTTP-only stack) ---
+ra-pilot-fetch   = { path = "crates/ra-pilot-fetch" }
+ra-pilot-core    = { path = "crates/ra-pilot-core" }
+ra-pilot-pdf     = { path = "crates/ra-pilot-pdf" }
+
+# --- Deps externes ra-pilot (HTML5 parsing + V8 + TLS fingerprint) ---
+html5ever      = "0.29"
+markup5ever    = "0.14"
+selectors      = "0.26"
+servo_arc      = "0.4"
+cssparser      = "0.34"
+tokio-tungstenite = "0.26"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"
+
+# ── Profil itération rapide : `cargo build --profile=release-dev -p neuro-api`
+#
+# Optimisations *modérées* sans le coût énorme de `lto = "fat"` +
+# `codegen-units = 1`. Binaire ~20-30 % plus lent à runtime qu'un vrai
+# `--release`, mais le **build est 3-5× plus rapide** :
+#   - 40 min → 8-12 min cold build
+#   - 5 min  → 30-60 s incrémental
+#
+# Quand utiliser :
+#   - smoke tests / tests d'intégration en local
+#   - dev itératif où un binaire vaguement optimisé suffit (pas debug)
+#   - bench rapide
+#
+# **Ne pas utiliser en prod** — garde `--release` pour ça.
+[profile.release-dev]
+inherits = "release"
+opt-level = 2               # -1 cran : moins d'inlining = -50 % codegen time
+lto = "off"                 # gain ÉNORME : skip link-time-optim (10-15 min sur ce projet)
+codegen-units = 16          # parallélisation 16× des unités
+strip = "none"              # skip strip (≈5 s)
+debug = "line-tables-only"  # stacktraces lisibles sans bloater le binaire

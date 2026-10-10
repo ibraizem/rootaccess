@@ -1,0 +1,31 @@
+[package]
+name = "ra-pilot-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "obscura"
+path = "src/main.rs"
+
+[[bin]]
+name = "ra-pilot-worker"
+path = "src/worker.rs"
+
+[features]
+default = []
+stealth = ["ra-pilot-browser/stealth", "ra-pilot-net/stealth"]
+
+[dependencies]
+ra-pilot-browser = { workspace = true }
+ra-pilot-cdp = { workspace = true }
+ra-pilot-dom = { workspace = true }
+ra-pilot-net = { workspace = true }
+ra-pilot-js = { workspace = true }
+tokio = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+url = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,23 @@
+port: 7880
+bind_addresses:
+  - ""
+rtc:
+  # Port UDP pour le flux WebRTC (Vidéo/Audio)
+  udp_port: 7882
+  # Port TCP pour le signal et le fallback
+  tcp_port: 7881
+  # En local, on laisse false. En production, mettez true 
+  # et ajoutez "external_ip: VOTRE_IP_VPS" juste en dessous.
+  use_external_ip: false 
+
+redis:
+  # Utilise le nom du service défini dans votre Docker Compose
+  address: devlink-redis:6379
+
+keys:
+  # Ces valeurs devront être reportées dans votre .env NestJS
+  devkey: "secret"
+
+logging:
+  json: false
+  level: info

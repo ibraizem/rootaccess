@@ -1,0 +1,268 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * Allax — Helpers éditoriaux sobres B2B premium light.
+ * Cartes, sections, badges, dividers — pas d'ASCII, pas de mono italic.
+ * ───────────────────────────────────────────────────────────────────── */
+
+/* ── Sections ──────────────────────────────────────────────────────── */
+
+.ax-section {
+  padding-block: var(--ax-s-9);
+  position: relative;
+}
+.ax-section-tight {
+  padding-block: var(--ax-s-7);
+}
+.ax-section-hero {
+  padding-block: var(--ax-s-8) var(--ax-s-9);
+}
+.ax-section-dark {
+  background: var(--ax-bg-dark);
+  color: var(--ax-on-dark);
+}
+.ax-section-dark h1,
+.ax-section-dark h2,
+.ax-section-dark h3 { color: var(--ax-on-dark); }
+.ax-section-dark p  { color: rgba(245, 245, 240, 0.72); }
+
+.ax-section-soft {
+  background: var(--ax-bg-soft);
+}
+
+.ax-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ax-s-3);
+  margin-bottom: var(--ax-s-7);
+  max-width: 760px;
+}
+
+.ax-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ax-ts-micro);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ax-lead);
+}
+.ax-eyebrow--research { color: var(--ax-research); }
+.ax-eyebrow--muted    { color: var(--ax-muted); }
+
+.ax-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+.ax-section-title {
+  font-size: var(--ax-ts-h1);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: var(--ax-lh-tight);
+}
+
+.ax-section-subtitle {
+  color: var(--ax-muted);
+  font-size: var(--ax-ts-lead);
+  line-height: var(--ax-lh-snug);
+  max-width: 56ch;
+}
+
+/* ── Headline display ──────────────────────────────────────────────── */
+
+.ax-headline {
+  font-size: var(--ax-ts-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ax-ink);
+}
+.ax-headline em {
+  font-style: normal;
+  color: var(--ax-lead);
+}
+.ax-headline--research em { color: var(--ax-research); }
+
+/* ── Cartes ────────────────────────────────────────────────────────── */
+
+.ax-card {
+  background: var(--ax-bg-card);
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-r-3);
+  padding: var(--ax-s-6);
+  transition: border-color var(--ax-tr-fast), box-shadow var(--ax-tr-fast),
+              transform var(--ax-tr-fast);
+}
+.ax-card-hover:hover {
+  border-color: var(--ax-border-strong);
+  box-shadow: var(--ax-shadow);
+  transform: translateY(-2px);
+}
+
+.ax-card-soft {
+  background: var(--ax-bg-soft);
+  border: 1px solid transparent;
+  border-radius: var(--ax-r-3);
+  padding: var(--ax-s-6);
+}
+
+/* ── Badges ────────────────────────────────────────────────────────── */
+
+.ax-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: var(--ax-ts-micro);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-r-pill);
+  color: var(--ax-ink-2);
+  background: var(--ax-bg-card);
+}
+.ax-badge-lead {
+  border-color: var(--ax-lead);
+  color: var(--ax-lead);
+  background: var(--ax-lead-soft);
+}
+.ax-badge-research {
+  border-color: var(--ax-research);
+  color: var(--ax-research);
+  background: var(--ax-research-soft);
+}
+.ax-badge-dot::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ── Divider ───────────────────────────────────────────────────────── */
+
+.ax-divider {
+  border: none;
+  height: 1px;
+  background: var(--ax-border);
+  margin-block: var(--ax-s-7);
+}
+
+/* ── Meta text ─────────────────────────────────────────────────────── */
+
+.ax-meta {
+  font-size: var(--ax-ts-micro);
+  font-weight: 500;
+  color: var(--ax-muted);
+  letter-spacing: -0.005em;
+}
+.ax-meta-strong { color: var(--ax-ink); }
+
+/* ── Grids responsive ──────────────────────────────────────────────── */
+
+.ax-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--ax-s-5);
+}
+.ax-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ax-s-5);
+}
+.ax-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ax-s-4);
+}
+.ax-grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--ax-s-7);
+}
+.ax-grid-1-2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--ax-s-7);
+}
+
+/* ── Check list (features bullets vert/magenta) ────────────────────── */
+
+.ax-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ax-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ax-ink-2);
+  font-size: 0.9375rem;
+}
+.ax-checklist li::before {
+  content: '✓';
+  display: inline-block;
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--ax-lead-soft);
+  color: var(--ax-lead);
+  text-align: center;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 20px;
+  margin-top: 2px;
+}
+.ax-checklist--research li::before {
+  background: var(--ax-research-soft);
+  color: var(--ax-research);
+}
+
+/* ── Mockup card (sobre, sans CLI) ─────────────────────────────────── */
+
+.ax-mockup {
+  background: var(--ax-bg-card);
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-r-3);
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--ax-shadow-lg);
+}
+.ax-mockup-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ax-border);
+  background: var(--ax-bg-soft);
+}
+.ax-mockup-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--ax-border-strong);
+}
+.ax-mockup-body {
+  padding: var(--ax-s-5);
+}
+
+/* ── Trust strip (logos clients placeholder) ───────────────────────── */
+
+.ax-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ax-s-7);
+  opacity: 0.7;
+}
+.ax-trust span {
+  font-size: var(--ax-ts-small);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ax-muted);
+}

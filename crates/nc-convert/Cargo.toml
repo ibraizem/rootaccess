@@ -1,0 +1,64 @@
+[package]
+name = "nc-convert"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Core
+anyhow = { workspace = true }
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+log = "0.4"
+
+# Format
+safetensors = "0.4"
+serde = { workspace = true }
+serde_json = { workspace = true }
+nc-common = { path = "../nc-common" }
+nc-quant-ffi = { path = "../nc-quant-ffi" }
+
+# GGUF read/write canonique (InfiniTensor/gguf — alternative à notre writer maison).
+# Optionnel pour permettre une bascule progressive sans casser l'existant.
+ggus = { version = "0.5", optional = true }
+
+# Memory & Data
+memmap2 = { workspace = true }
+bytemuck = { workspace = true }
+byteorder = "1.5"
+half = { workspace = true }
+crc32fast = { workspace = true }
+sha2 = { workspace = true }
+ed25519-dalek = { workspace = true }
+bincode = { workspace = true }
+
+# Parallelism
+rayon = { workspace = true }
+crossbeam-channel = { workspace = true }
+num_cpus = { workspace = true }
+
+# CLI & UX
+indicatif = "0.17"
+clap = { version = "4.4", features = ["derive"] }
+colored = { workspace = true }
+
+# Performance
+criterion = { version = "0.5", optional = true }
+
+# Dev
+tempfile = { version = "3.8", optional = true }
+
+[dev-dependencies]
+tempfile = "3.8"
+rand = "0.8"
+
+[features]
+# Par défaut on utilise le writer maison `gguf_writer.rs` qui streame
+# tenseur par tenseur et libère après chaque write. Le writer basé sur la
+# crate `ggus` garde tous les tenseurs en RAM avant flush final → OOM sur
+# les modèles 8B+ (LiquidAI MoE = ~16 GB pic). Reste activable en opt-in
+# via `cargo build --features ggus-writer` (utile pour tester l'interop
+# avec la crate `ggus` canonique sur des petits modèles).
+default = []
+bench = ["criterion"]
+ggus-writer = ["dep:ggus"]

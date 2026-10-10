@@ -1,0 +1,16 @@
+-- AlterTable
+ALTER TABLE "Lead" ADD COLUMN     "Catégorie Entreprise" TEXT,
+ADD COLUMN     "Conventions Collectives (IDCC)" TEXT,
+ADD COLUMN     "Date de Création (Sirene)" TEXT,
+ADD COLUMN     "Gérant" TEXT,
+ADD COLUMN     "Lien Google Maps" TEXT,
+ADD COLUMN     "Nombre d'avis" TEXT,
+ADD COLUMN     "Note Google" TEXT,
+ADD COLUMN     "Qualité Artisanale" TEXT,
+ADD COLUMN     "Statut RGE" TEXT,
+ADD COLUMN     "Type de Qualification" TEXT,
+ADD COLUMN     "activité" TEXT,
+ADD COLUMN     "code naf/ape" TEXT,
+ADD COLUMN     "manager" TEXT,
+ADD COLUMN     "site web" TEXT,
+ADD COLUMN     "territoire" TEXT;

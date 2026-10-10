@@ -1,0 +1,61 @@
+# RootAccess v2 — Caddy Reverse Proxy
+# IP directe (pas de TLS pour l'instant)
+# Adapter :80 par le port souhaité
+
+:80 {
+    # ── SPA statique (frontend) ───────────────────────────
+    handle / {
+        root * /home/deploy/rootaccess/frontend/dist
+        try_files {path} /index.html
+        file_server
+    }
+
+    # ── API Backend ───────────────────────────────────────
+    handle /auth/* {
+        reverse_proxy localhost:3000
+    }
+
+    handle /v1/* {
+        reverse_proxy localhost:3000
+    }
+
+    handle /dashboard {
+        reverse_proxy localhost:3000
+    }
+
+    handle /admin/* {
+        reverse_proxy localhost:3000
+    }
+
+    handle /public/* {
+        reverse_proxy localhost:3000
+    }
+
+    handle /r/* {
+        reverse_proxy localhost:3000
+    }
+
+    handle /health {
+        reverse_proxy localhost:3000
+    }
+
+    handle /metrics {
+        reverse_proxy localhost:3000
+    }
+
+    # ── Headers de sécurité ───────────────────────────────
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+
+    # ── Logging ───────────────────────────────────────────
+    log {
+        output file /var/log/caddy/rootaccess.log {
+            roll_size 10mb
+            roll_keep 5
+        }
+    }
+}

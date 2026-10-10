@@ -1,0 +1,506 @@
+[
+  {
+    "migration_name": "20260105223437_init",
+    "checksum": "22d9ea065be370f9736d3ba6a36fcfc9c7e0734df325a8e72b1695e1b6586685",
+    "finished_at": "2026-03-29T16:44:22.143Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.130Z"
+  },
+  {
+    "migration_name": "20260108115305_add_views",
+    "checksum": "a8f13ac1ef3a322f01b80e4b934ff31c623519e436e24464a5ebaf7866bebb4e",
+    "finished_at": "2026-03-29T16:44:22.157Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.144Z"
+  },
+  {
+    "migration_name": "20260109131506_add_password_reset_to_user",
+    "checksum": "62a8f767fd9d97d0a0f536a0196e64f09d537de5f31fc7338117bd9959183616",
+    "finished_at": "2026-03-29T16:44:22.162Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.158Z"
+  },
+  {
+    "migration_name": "20260118183210_add_frozen_at_to_lead",
+    "checksum": "e8eb9452ec28139f09e5283ee87678ef272dea4d9fae602160777bef38c0f999",
+    "finished_at": "2026-03-29T16:44:22.217Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.163Z"
+  },
+  {
+    "migration_name": "20260119123050_add_trigger_status_to_process",
+    "checksum": "37f4c3ce32b349d9849a46caeea69d22692129fab49b3d064547fe811043b086",
+    "finished_at": "2026-03-29T16:44:22.222Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.218Z"
+  },
+  {
+    "migration_name": "20260120011839_add_lead_indexes",
+    "checksum": "4f7fec51a53f7658282e30a00af091cb14ee6e2bfc1890e0933a9489d228282c",
+    "finished_at": "2026-03-29T16:44:22.237Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.223Z"
+  },
+  {
+    "migration_name": "20260120142656_add_composite_indexes",
+    "checksum": "ec7b61c390ec8103847514401bc3895fab8d43d86fcff2fa726c5dbe61d90dd2",
+    "finished_at": "2026-03-29T16:44:22.246Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.240Z"
+  },
+  {
+    "migration_name": "20260120192218_fix_campaign_cascade_delete",
+    "checksum": "9349164c23b5e9baa2016f42b6a0b6673702985c899c77474fc1fdd83f4d3987",
+    "finished_at": "2026-03-29T16:44:22.258Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.248Z"
+  },
+  {
+    "migration_name": "20260120192647_finalize_cascade_deletes",
+    "checksum": "f813ad4888941f8ac728b044e2dff032d3aa2b9642fa6bf63df5abd05f5eb456",
+    "finished_at": "2026-03-29T16:44:22.265Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.259Z"
+  },
+  {
+    "migration_name": "20260120235600_result_unit_aggregate_root",
+    "checksum": "d85503758e3682562bdcb68139393cd0f24702d46f50ba43ef151a55d4b6fec6",
+    "finished_at": "2026-03-29T16:44:22.286Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.266Z"
+  },
+  {
+    "migration_name": "20260121003531_add_audit_trail_to_checklist",
+    "checksum": "fd34b6fe1f68575eed18918bfb3ce4eb89596c7b83b0eef701aca9df2d05764d",
+    "finished_at": "2026-03-29T16:44:22.291Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.287Z"
+  },
+  {
+    "migration_name": "20260121005149_make_resultunit_link_optional_for_legacy",
+    "checksum": "e059635f13217bbcc9af33f6c06239844f6e7f7c29037e84ef757f91d11837f4",
+    "finished_at": "2026-03-29T16:44:22.297Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.292Z"
+  },
+  {
+    "migration_name": "20260122001603_add_document_fields_to_checklist",
+    "checksum": "60c80c01e54327d1f63cf77b8808ae52da64ca57ba0c9f0e54c976d2f8982dbc",
+    "finished_at": "2026-03-29T16:44:22.302Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.298Z"
+  },
+  {
+    "migration_name": "20260122014856_add_lead_created_by",
+    "checksum": "18914e3d535668a072117ad57fd2a578dfb889bbf4c87c215f3fa64cb50cb0bb",
+    "finished_at": "2026-03-29T16:44:22.307Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.303Z"
+  },
+  {
+    "migration_name": "20260126114945_add_partner_role_and_lead_email_index",
+    "checksum": "cae4e2a1bf0d309bcd6301cc25729b07a91e3bc54dbced2e0d169d5c3c0360ae",
+    "finished_at": "2026-03-29T16:44:22.331Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.308Z"
+  },
+  {
+    "migration_name": "20260127214930_add_signature_fields",
+    "checksum": "c5f0a387908f805bbaae9281435753ad915f91a4010e25e050f8992526d9e7c8",
+    "finished_at": "2026-03-29T16:44:22.350Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.334Z"
+  },
+  {
+    "migration_name": "20260127222139_add_document_template_path_to_ru_checklist_item",
+    "checksum": "8752736199580072e965faf0195ef49c5d82f114ba48b0cc79027173da8b7dfe",
+    "finished_at": "2026-03-29T16:44:22.356Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.352Z"
+  },
+  {
+    "migration_name": "20260131015820_add_process_isolation_fields",
+    "checksum": "0422d779c05282094f665d3d3e6528b055e0e5a438fe145e6016d47492bddbb6",
+    "finished_at": "2026-03-29T16:44:22.377Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.358Z"
+  },
+  {
+    "migration_name": "20260303195758_add_campaign_workspace_id",
+    "checksum": "91be34cf9a5000a25da7c9fbe1d120f9c8343112874f888c672fa5a52b9e2f23",
+    "finished_at": "2026-03-29T16:44:22.381Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.378Z"
+  },
+  {
+    "migration_name": "20260303201746_add_dynamic_production_steps",
+    "checksum": "9d23abde48efd3ad21be1db40790ccdb9a2614882b80cfc66d6ac18e62c35eb0",
+    "finished_at": "2026-03-29T16:44:22.386Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.383Z"
+  },
+  {
+    "migration_name": "20260303203649_add_lead_workspace_id",
+    "checksum": "c25c6a9f85e3597901bb367d4a204cb4883d4729a99d60f96baf9bf9418e8a68",
+    "finished_at": "2026-03-29T16:44:22.392Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.387Z"
+  },
+  {
+    "migration_name": "20260304050313_add_call_s",
+    "checksum": "451684b729b8b8810d15a839661d61e4683801e6a775ea2c5b6edbe4d59cf2ed",
+    "finished_at": "2026-03-29T16:44:22.401Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.393Z"
+  },
+  {
+    "migration_name": "20260305052558_add_company_team_hierarchy",
+    "checksum": "e1f59346fabca1306d1a6deb276bcbc6306c514fa4b5402d66a7e865a22b156b",
+    "finished_at": "2026-03-29T16:44:22.409Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.402Z"
+  },
+  {
+    "migration_name": "20260306033431_add_saasbiling",
+    "checksum": "2728d9cbc90774890d9b6ee3721568d1742cf97e895f8fbd0a3edf20a88c9bfa",
+    "finished_at": "2026-03-29T16:44:22.440Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.411Z"
+  },
+  {
+    "migration_name": "20260306221508_add_user_workspace_id",
+    "checksum": "519f17855a85a29cbf7b0898c32f1e9817a1acbecb8d85ef2dc0901083b02e11",
+    "finished_at": "2026-03-29T16:44:22.448Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.442Z"
+  },
+  {
+    "migration_name": "20260306221830_add_user_workspace_id",
+    "checksum": "fa4cd5ab80269bab87cdfaf3c28e5e95b9d18b9ee360e05d1bf2e1929a39d679",
+    "finished_at": "2026-03-29T16:44:22.455Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.449Z"
+  },
+  {
+    "migration_name": "20260308220000_add_archived_to_notification",
+    "checksum": "e6a26f8e8a25fc789fb0913d4e20cd5b39affc719a0d871b6fbed532b9c4a170",
+    "finished_at": "2026-03-29T16:44:22.460Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.456Z"
+  },
+  {
+    "migration_name": "20260308230000_add_appointment_invitation_token",
+    "checksum": "815d854d5fc54d3bfbffa30da9a46415145711523f93538655a100f24f3c3671",
+    "finished_at": "2026-03-29T16:44:22.466Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.462Z"
+  },
+  {
+    "migration_name": "20260309050601_add_interview_fields",
+    "checksum": "2c3451b9190ee7a87076bafb23ef72ff8169437623034f53fbe175ed01969fff",
+    "finished_at": "2026-03-29T16:44:22.539Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.468Z"
+  },
+  {
+    "migration_name": "20260309051956_add_training_fields",
+    "checksum": "fc82125f408fb7adf6854bb0acffee575adefda8057a0c3ebea9f275510d4709",
+    "finished_at": "2026-03-29T16:44:22.568Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.544Z"
+  },
+  {
+    "migration_name": "20260309052910_add_lead_siren",
+    "checksum": "d1fd374240f5db39d612883baef2d89e0738ad85a57ab160f4e0869911fd2f72",
+    "finished_at": "2026-03-29T16:44:22.579Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.572Z"
+  },
+  {
+    "migration_name": "20260309060313_add_flash_meet",
+    "checksum": "8445c2f89fa287d337d2127471835e3adbd7c53cd3b1c41133fd7d7d145faa56",
+    "finished_at": "2026-03-29T16:44:22.609Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.581Z"
+  },
+  {
+    "migration_name": "20260309063630_add_flash_meet_to_meeting_session",
+    "checksum": "15ba31c3ad98160b8b85c9e11aba3b59935d2fe543e8cb8a0b4143748399e328",
+    "finished_at": "2026-03-29T16:44:22.624Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.612Z"
+  },
+  {
+    "migration_name": "20260309221946_add_formation",
+    "checksum": "17b612f31e79a6affa2e99482a9ce3f7b6529e193ae9f9d54caeb8c576b1faf0",
+    "finished_at": "2026-03-29T16:44:22.635Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.626Z"
+  },
+  {
+    "migration_name": "20260309224535_add_archived_to_chatroom",
+    "checksum": "b041d31bb86dae420aacf266871eeea69e7d03f11208f828d36a4131b0f9768f",
+    "finished_at": "2026-03-29T16:44:22.652Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.637Z"
+  },
+  {
+    "migration_name": "20260310060711_add_affectation_soustraitant",
+    "checksum": "39afe8d09cf11d4e0f9ac71cd3a9084ed7256c0f7395eee5b0211eb82608accf",
+    "finished_at": "2026-03-29T16:44:22.680Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.660Z"
+  },
+  {
+    "migration_name": "20260310063646_add_subcontracting_contracts",
+    "checksum": "ce341d76ad8b708f4a0f5d2beb6e688917e04412fd98103e4eec07ff1cf684e6",
+    "finished_at": "2026-03-29T16:44:22.714Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.683Z"
+  },
+  {
+    "migration_name": "20260310215944_add_user_sectors",
+    "checksum": "e6cb45202ef9169b4bc431dbc7c0e17e89cc15341c9d374186504f70f774a8c3",
+    "finished_at": "2026-03-29T16:44:22.721Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.716Z"
+  },
+  {
+    "migration_name": "20260310234140_no_default_workspace",
+    "checksum": "cf46c2ada2924116efea37dbfb882598b9832d83a260592b9b358e72bcefed3f",
+    "finished_at": "2026-03-29T16:44:22.727Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.722Z"
+  },
+  {
+    "migration_name": "20260311023542_refactor_lead_core_fields",
+    "checksum": "fe03e7289b04bc2fd5a6a777c3bb22c121049427380d0222a8d7f03c2b308e2b",
+    "finished_at": "2026-03-29T16:44:22.760Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.730Z"
+  },
+  {
+    "migration_name": "20260311035935_chatv2",
+    "checksum": "4dc74a576e8d5d9651633285a18558cbae85ec6fba53c53ac06f84ad5885b392",
+    "finished_at": "2026-03-29T16:44:22.773Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.761Z"
+  },
+  {
+    "migration_name": "20260312045705_add_aprouvall",
+    "checksum": "07c548b6c267853faceb70f6e3cb192aec1b8fb0f2c639339649a3a0c13d3d22",
+    "finished_at": "2026-03-29T16:44:22.793Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.775Z"
+  },
+  {
+    "migration_name": "20260312211341_add_type_cdo",
+    "checksum": "29153f1aa0ce13e745f2c52c4d47ca7447d8bb348bddf39226548437c4330991",
+    "finished_at": "2026-03-29T16:44:22.802Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.795Z"
+  },
+  {
+    "migration_name": "20260312235632_add_docyousign",
+    "checksum": "2704cd874b2d2c89447d242fdf10e674fc2e7f0beef9237d4f54fea511a796f4",
+    "finished_at": "2026-03-29T16:44:22.809Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.804Z"
+  },
+  {
+    "migration_name": "20260313003711_add_cle_api",
+    "checksum": "649eaeaa7849790d2a6d9279cfad5784b06fab305d581ed1c0b6e60052ec5856",
+    "finished_at": "2026-03-29T16:44:22.845Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.811Z"
+  },
+  {
+    "migration_name": "20260313020256_add_hors_cible",
+    "checksum": "5c553e8418a671c59d2c16fcc98b106b78f5974466ead79ae26691c5ce3b89b4",
+    "finished_at": "2026-03-29T16:44:22.853Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.847Z"
+  },
+  {
+    "migration_name": "20260313025127_add_rich_lead",
+    "checksum": "0fc51ed46f6bbba9bcf6fcd535877c6ed0500158a14cd76d4b6012c7fae02809",
+    "finished_at": "2026-03-29T16:44:22.861Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.854Z"
+  },
+  {
+    "migration_name": "20260313044526_add_rge",
+    "checksum": "8621da9e592e8ec0820fd50e1548c2b7fdeffd70830cfeb8c93eaa04002cae21",
+    "finished_at": "2026-03-29T16:44:22.881Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.866Z"
+  },
+  {
+    "migration_name": "20260313045551_add_maitre",
+    "checksum": "51049f30e9e4b2d84ee0dcba5ecab4c8512d6fa911aa62532255ebc7b612d605",
+    "finished_at": "2026-03-29T16:44:22.890Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.883Z"
+  },
+  {
+    "migration_name": "20260313050445_add_gps",
+    "checksum": "b5c4424fe0ecd8ca3849afc85a5391d3e67ea9fd2025724fa268ecf8f0e5f8df",
+    "finished_at": "2026-03-29T16:44:22.897Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.891Z"
+  },
+  {
+    "migration_name": "20260313051557_add_gmb",
+    "checksum": "69ba1aae7a286c352427efe855befe5c7841e0c299a799379abb914cdb688eb8",
+    "finished_at": "2026-03-29T16:44:22.903Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.899Z"
+  },
+  {
+    "migration_name": "20260316225254_",
+    "checksum": "b870c217dcdb337026b402fbc20456875f598bd95c0a622cb2963b41d96dfb00",
+    "finished_at": "2026-03-29T16:44:22.919Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.905Z"
+  },
+  {
+    "migration_name": "20260316233149_allow_optional_lead_fields",
+    "checksum": "a49a2e0379d2bb14285d2c7cc37d10af76076954edabe6842cb8c4b00a4f95b5",
+    "finished_at": "2026-03-29T16:44:22.930Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.922Z"
+  },
+  {
+    "migration_name": "20260326214259_complete_sync_prospecting_subcontracting",
+    "checksum": "3d5e1681ad2754f47a4879c35114f32f039cf41f20977c1b0b1de6e21fcbc4a6",
+    "finished_at": "2026-03-29T16:44:22.946Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.932Z"
+  },
+  {
+    "migration_name": "20260329164354_add_result_unit_creator_relation",
+    "checksum": "fe403b523eb0aa138b807277421a3328f568fe8d04b4630fc0f5e0877490c780",
+    "finished_at": "2026-03-29T16:44:22.952Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-03-29T16:44:22.947Z"
+  },
+  {
+    "migration_name": "20260330191254_saas_enums_localization",
+    "checksum": "c927b06ec9fb6248e1a23c93e5bc02f08db4755783842fc970ebff358934d203",
+    "finished_at": null,
+    "rolled_back_at": "2026-03-31T20:57:53.331Z",
+    "applied_steps_count": 0,
+    "started_at": "2026-03-30T19:12:54.576Z"
+  },
+  {
+    "migration_name": "20260525120000_add_agent_run",
+    "checksum": "0a94a89d0fec2f08ae73c394bc93b0b3a1d36171f76d206c6033763126d139f0",
+    "finished_at": "2026-05-25T19:41:32.259Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-05-25T19:41:32.217Z"
+  },
+  {
+    "migration_name": "20260602120000_allax_store_key_dedup",
+    "checksum": "c052d3305b46da5f25c2ce0d3103e5d9517fd0679a6bc81245af897c6cb422df",
+    "finished_at": null,
+    "rolled_back_at": "2026-06-02T12:30:09.463Z",
+    "applied_steps_count": 0,
+    "started_at": "2026-06-02T12:16:43.106Z"
+  },
+  {
+    "migration_name": "20260602120000_allax_store_key_dedup",
+    "checksum": "477d97c07cf7b73c10883418b2f3ab1b0fc06d78911107d9e693acf6c37e26c3",
+    "finished_at": "2026-06-02T12:30:23.308Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-06-02T12:30:22.982Z"
+  },
+  {
+    "migration_name": "20260602130000_solar_config",
+    "checksum": "d668b15caa5550ec5b66dc20c901609204be62175b664977cc0c128e455eab64",
+    "finished_at": "2026-06-04T10:18:21.202Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 0,
+    "started_at": "2026-06-04T10:18:21.202Z"
+  },
+  {
+    "migration_name": "20260604101354_add_buyer_role",
+    "checksum": "e2fe5bc01a4eb27fb84481f47a31d179d35e3af1253112a73e4254f87ec6af1c",
+    "finished_at": "2026-06-04T10:18:28.481Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-06-04T10:18:28.469Z"
+  },
+  {
+    "migration_name": "20260604120000_add_lead_metiers",
+    "checksum": "f793c0794615e9a439c7d528c663528206dd69248bdae6bf7ceb11cc194094aa",
+    "finished_at": "2026-06-04T10:20:54.425Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-06-04T10:20:54.391Z"
+  },
+  {
+    "migration_name": "20260604130000_add_buyer_lot",
+    "checksum": "04f85bc0561d68267f3e3212496173d55bcb4345dc7adb32a5387d959456e492",
+    "finished_at": "2026-06-04T10:24:49.936Z",
+    "rolled_back_at": null,
+    "applied_steps_count": 1,
+    "started_at": "2026-06-04T10:24:49.915Z"
+  }
+]

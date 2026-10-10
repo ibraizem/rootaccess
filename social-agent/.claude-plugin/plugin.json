@@ -1,0 +1,25 @@
+{
+  "name": "allax-social",
+  "version": "1.0.0",
+  "description": "Allax Social — publication multi-plateforme, gestion des intégrations, upload média et analytics pour le CRM Allax",
+  "author": {
+    "name": "Allax CRM"
+  },
+  "homepage": "https://github.com/anomalyco/RootAccess-v2",
+  "repository": "https://github.com/anomalyco/RootAccess-v2",
+  "license": "AGPL-3.0",
+  "skills": ["./"],
+  "keywords": [
+    "allax",
+    "social-media",
+    "scheduling",
+    "automation",
+    "ai-agent",
+    "linkedin",
+    "twitter",
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ]
+}

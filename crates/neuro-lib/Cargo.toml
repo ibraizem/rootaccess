@@ -1,0 +1,56 @@
+[package]
+name = "neuro-lib"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+neuro-models = { path = "../neuro-models" }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true }
+# utoipa : DTOs solar partagés api+worker portent `ToSchema` (OpenAPI côté api).
+utoipa = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+scraper = { workspace = true }
+regex = { workspace = true }
+url = { workspace = true }
+htmd = { workspace = true }
+futures = { workspace = true }
+anyhow = { workspace = true }
+
+# pour le module `dedup` (partagé api + worker)
+sqlx = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+sha2 = { workspace = true }
+hmac = "0.12"
+hex = "0.4"
+hickory-resolver = "0.24"
+
+# Spider — utilisé par :
+#  - `chromium_pilot.rs` (tier 3 SPA scraping, features `chrome` + `chrome_stealth`)
+#  - `scrape_pipeline::bfs` (discovery contact-likely, features BFS)
+# Cargo unifie les features → spider compilé une seule fois avec tout.
+spider = { version = "=2.51.191", default-features = false, features = [
+    # Tier 3 Chromium (chromium_pilot.rs)
+    "chrome", "chrome_stealth",
+    # BFS crawler (scrape_pipeline::bfs)
+    "sync", "ua_generator", "regex", "sitemap", "cache_request", "cache",
+    "etag_cache", "adaptive_concurrency", "rate_limit", "dns_cache",
+    # Backend TLS commun
+    "reqwest_rustls_tls",
+] }
+
+# Cascade scrape (tier 1 + tier 2 trait + tier 3 ChromiumPilot déjà au-dessus).
+# Cf. CLAUDE.md "Refactor planifié — ScrapePipeline unifié".
+ra-pilot-fetch   = { workspace = true }
+ra-pilot-core    = { workspace = true }
+# V8 actor (tier 2 réel — deno_core embedded). Multi-sessions partagé api+worker.
+ra-pilot-browser = { workspace = true }
+async-trait      = { workspace = true }

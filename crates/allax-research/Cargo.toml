@@ -1,0 +1,31 @@
+[package]
+name = "allax-research"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+description = "Allax Research — rendu server-side des sessions de recherche en PDF / PPTX."
+publish = false
+
+[lib]
+name = "allax_research"
+path = "src/lib.rs"
+
+[dependencies]
+# Writer PPTX pur Rust (Apache-2.0). default-features = false pour éviter
+# la feature `web2ppt` (reqwest 0.11 native-tls → casserait BoringSSL).
+ppt-rs = { version = "=0.2.14", default-features = false }
+
+# Workspace deps déjà en place
+serde      = { workspace = true, features = ["derive"] }
+thiserror  = { workspace = true }
+tracing    = { workspace = true }
+# ammonia : sanitize HTML avant injection PPTX/PDF.
+# Pas encore dans [workspace.dependencies] (utilisé localement dans neuro-api/Cargo.toml
+# de la même façon) — déclaré local pour rester cohérent avec la convention existante.
+ammonia    = "4.0"
+
+[dev-dependencies]
+# zip = "2" : version cohérente avec ra-pilot-fetch (qui utilise zip = "2").
+# Le plan original mentionnait "0.6" mais 2.x est ce qui est déjà dans le workspace.
+zip        = "2"
+tokio      = { workspace = true, features = ["macros", "rt", "sync"] }

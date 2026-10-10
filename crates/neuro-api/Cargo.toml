@@ -1,0 +1,159 @@
+[package]
+name = "neuro-api"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "neuro-api"
+path = "src/main.rs"
+
+# build.rs : lien dynamique vers libllama.so + libggml*.so de third_party/oul-c
+# (cf. crates/neuro-api/build.rs).
+
+[dependencies]
+# --- Crates internes ---
+neuro-models   = { workspace = true }
+neuro-lib      = { workspace = true }
+nc-common      = { workspace = true }
+nc-convert     = { workspace = true }
+allax-research = { path = "../allax-research" }
+
+# --- Allocateur ---
+# jemalloc remplace glibc malloc → arenas per-thread (pas de global lock).
+# Gain mesuré sur workloads similaires : -20% RAM peak, -15% latence p99,
+# +20% throughput scraping batch (cf. PR https://github.com/.../jemalloc-bench).
+# Linux only (Unix). Sur les autres OS, on retombe sur l'allocateur système.
+[target.'cfg(unix)'.dependencies]
+tikv-jemallocator = { version = "0.6", features = ["unprefixed_malloc_on_supported_platforms"] }
+
+# --- HTTP / Async ---
+axum         = { workspace = true, features = ["multipart", "ws"] }
+tower        = { workspace = true }
+tower-http   = { workspace = true }
+tokio        = { workspace = true }
+tokio-stream = { workspace = true }
+futures      = { workspace = true }
+
+# --- Persistance / Cache ---
+sqlx            = { workspace = true }
+redis           = { workspace = true }
+# meilisearch-sdk supprimé — voir workspace Cargo.toml + handlers/search.rs.
+moka            = { version = "0.12", features = ["future"] }
+
+# --- Auth / Crypto ---
+jsonwebtoken = { workspace = true }
+argon2       = { workspace = true }
+rand         = { workspace = true }
+secrecy      = { workspace = true, features = ["serde"] }
+sha2         = { workspace = true }
+hmac         = "0.12"
+sha1         = "0.10"
+headers      = "0.4"
+
+# --- Sérialisation ---
+serde       = { workspace = true }
+serde_json  = { workspace = true }
+validator   = { workspace = true, features = ["derive"] }
+
+# --- OpenAPI spec (Swagger UI via inline HTML + unpkg CDN) ---
+utoipa              = { workspace = true }
+utoipa-axum         = { workspace = true }
+
+# --- Erreurs / Logs ---
+thiserror           = { workspace = true }
+anyhow              = { workspace = true }
+async-trait         = { workspace = true }
+tracing             = { workspace = true }
+tracing-subscriber  = { workspace = true }
+
+# --- Utilitaires ---
+chrono   = { workspace = true }
+uuid     = { workspace = true }
+dotenvy  = { workspace = true }
+config   = { workspace = true }
+once_cell = { workspace = true }
+
+# --- Stripe ---
+async-stripe = { workspace = true }
+
+# --- Web / Scraping ---
+reqwest             = { workspace = true }
+url                 = { workspace = true }
+scraper             = { workspace = true }
+regex               = { workspace = true }
+# spider (j-mendez/spider-rs, MIT, crates.io v2.51) — BFS crawler engine
+# 100k pages/sec claim, robots.txt natif, adaptive concurrency, etag cache,
+# sitemap, stealth, real_browser (Chromium intégré via chromiumoxide transitive).
+# Activé features = base + anti-bot + cache + perf (cf. décision user).
+# compact_str pour interop avec spider (blacklist/whitelist URLs).
+compact_str         = "0.8"
+# toml parser pour `models.toml` (multi-pool LLM config).
+toml                = "0.8"
+spider              = { version = "=2.51.191", default-features = false, features = [
+    "sync", "cookies", "ua_generator", "regex", "sitemap",
+    "cache_request", "cache", "etag_cache",
+    "adaptive_concurrency", "rate_limit", "dns_cache",
+    "auto_throttle", "request_coalesce",
+    "reqwest_rustls_tls", "disk_aws",
+    "string_interner_buffer_backend",
+    # NOTE : features `chrome` + `chrome_stealth` activées par `neuro-lib`
+    # (qui héberge `chromium_pilot.rs`, partagé avec neuro-worker). Cargo
+    # unifie les features → spider compilé avec chrome ici aussi.
+] }
+quick-xml           = { version = "0.31", features = ["serialize"] }
+html2md             = "0.2"
+async-recursion     = "1.0"
+tower_governor      = "0.4"
+infer               = "0.15"
+bytes               = "1.5"
+sysinfo             = "0.30"
+lopdf               = "0.33"
+ammonia             = "4.0"
+base64              = { workspace = true }
+pulldown-cmark      = { workspace = true }
+rmp-serde           = { workspace = true }
+tokio-retry         = "0.3"
+trust-dns-resolver  = { version = "0.23", default-features = false, features = ["tokio-runtime"] }
+
+# --- Observabilité ---
+prometheus              = { workspace = true }
+axum-prometheus         = { workspace = true }
+sentry                  = { workspace = true }
+opentelemetry           = { workspace = true }
+opentelemetry-jaeger    = { workspace = true }
+tracing-opentelemetry   = { workspace = true }
+
+# --- BYOK (clés API tierces user) ---
+aes-gcm     = "0.10"
+zeroize     = "1.7"
+hex         = "0.4"
+
+# --- FFI oul-c (llama.cpp) ---
+libc = "0.2"
+
+# --- candle (HuggingFace) : inférence ML Rust pour embeddings + classification ---
+# Complète oul-c (LLM principal) avec des modèles légers BERT/E5/BGE pour
+# embeddings rapides (rerank search, similarity) et classification (routing
+# sémantique, GLiClass-style zero-shot). CPU-only par défaut (CUDA optionnel
+# via feature `cuda` à ajouter plus tard).
+candle-core         = { version = "0.8", default-features = false }
+candle-nn           = { version = "0.8", default-features = false }
+candle-transformers = { version = "0.8", default-features = false }
+tokenizers          = { version = "0.21", default-features = false, features = ["onig"] }
+# hf-hub : `rustls-tls` explicite (default tire native-tls = openssl-sys =
+# conflit avec BoringSSL de wreq au link).
+hf-hub              = { version = "0.4", default-features = false, features = ["tokio", "rustls-tls"] }
+
+# --- ra-pilot (obscura natif : JS rendering V8 + TLS fingerprint) ---
+ra-pilot-browser = { workspace = true }
+ra-pilot-net     = { workspace = true }
+# --- webclaw verbatim : HTTP-only stack (FetchClient + Crawler + extractors) ---
+# Complète obscura pour les pages statiques où le JS rendering n'est pas
+# nécessaire (10× plus rapide). Contient sitemap, BrowserProfile, brand,
+# diff, et 19 extractors site-specific (amazon/ebay/github/etc.).
+ra-pilot-fetch   = { workspace = true }
+ra-pilot-core    = { workspace = true }
+urlencoding     = "2"

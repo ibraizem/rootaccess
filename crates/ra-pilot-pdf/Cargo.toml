@@ -1,0 +1,11 @@
+[package]
+name = "ra-pilot-pdf"
+description = "PDF text extraction for webclaw"
+version = "0.6.1"
+edition = "2024"
+license = "AGPL-3.0"
+
+[dependencies]
+pdf-extract = "0.7"
+thiserror = { workspace = true }
+tracing = { workspace = true }

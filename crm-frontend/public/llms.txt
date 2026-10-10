@@ -1,0 +1,34 @@
+# Allax CRM
+
+> All-in-one CRM for lead generation, social media management, and campaign automation.
+> Built on RootAccess infrastructure.
+
+## Docs
+
+- [Introduction](https://allax.io): Platform overview
+- [Pricing](https://allax.io/pricing): Plans and billing
+
+## Products
+
+- [Lead Pro](https://allax.io/product/lead-pro): SIRENE + Google Maps enrichment, bulk email extraction
+- [Lead Max](https://allax.io/product/lead-max): Full pipeline with scrapers, webhooks, social, multi-channel
+- [Social Media](https://allax.io/product/social-media): Multi-platform post scheduling, media library, analytics
+
+## Features
+
+- Lead discovery and enrichment via SIRENE + Google Maps + web scraping
+- Campaign automation with AI-powered orchestration
+- Social media scheduling and analytics
+- Multi-channel communication (email, phone, SMS)
+- Team management and subcontracting
+- Real-time execution console for task monitoring
+- Dossier management with production wizard
+- Blueprint automation for repeatable workflows
+
+## Platform
+
+- [Dashboard](https://allax.io/dashboard): Campaigns, leads, analytics
+- [Sign In](https://allax.io/signin): User authentication
+- [Legal](https://allax.io/legal/terms): Terms of service
+- [Legal](https://allax.io/legal/privacy): Privacy policy
+- [Legal](https://allax.io/legal/mentions): Legal mentions

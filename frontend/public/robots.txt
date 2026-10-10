@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api-reference
+Disallow: /auth/
+Disallow: /v1/
+Disallow: /billing/
+Disallow: /webhook/
+
+Sitemap: https://rootaccess.io/sitemap.xml

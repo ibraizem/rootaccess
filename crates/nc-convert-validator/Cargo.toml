@@ -1,0 +1,21 @@
+[package]
+name = "nc-convert-validator"
+version = "0.1.0"
+edition = "2021"
+description = "Compare deux fichiers GGUF (header + KV metadata + tenseurs) pour valider que nc-convert produit du bit-exact équivalent à convert_hf_to_gguf.py du mainline llama.cpp."
+
+[[bin]]
+name = "nc-validate"
+path = "src/bin/nc-validate.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+byteorder = "1.5"
+memmap2 = { workspace = true }
+clap = { version = "4.4", features = ["derive"] }
+# Pour dequantize Q*_K / IQ4_* lors du diff numérique sur tenseurs quantifiés.
+nc-quant-ffi = { path = "../nc-quant-ffi" }
+
+[dev-dependencies]
+tempfile = "3.8"

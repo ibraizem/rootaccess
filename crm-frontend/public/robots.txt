@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+
+# Private areas - no indexing
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /auth/
+Disallow: /api/
+Disallow: /invitation/
+Disallow: /meeting/
+Disallow: /signin
+Disallow: /signup
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify
+
+# Allow search engines to index public pages
+Allow: /pricing
+Allow: /product/
+Allow: /legal/
+Allow: /ai-agents
+Allow: /buyer/catalog
+
+# Crawl delay
+Crawl-delay: 2
+
+# Sitemap location
+Sitemap: https://allax.ai/sitemap.xml
+
+# Additional sitemaps for products
+Sitemap: https://allax.ai/sitemap-products.xml

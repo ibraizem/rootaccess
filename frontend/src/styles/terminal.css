@@ -1,0 +1,1416 @@
+/* ────────────────────────────────────────────────────────────────────────────
+   RootAccess — Terminal/CLI design system
+   ────────────────────────────────────────────────────────────────────────────
+   Inspiration : tmux, htop, vim, fzf, GitHub CLI.
+   Pas de gradients sucrés, pas de rounded-2xl bleu. Mono partout.
+   Deux thèmes : `data-theme="dark"` (phosphor green) et `data-theme="light"`
+   (parchment).
+   ──────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+/* ── Theme tokens ──────────────────────────────────────────────────────── */
+:root,
+:root[data-theme="dark"] {
+    /* surfaces */
+    --ra-bg-0: #0a0a0a;
+    --ra-bg-1: #111111;
+    --ra-bg-2: #1a1a1a;
+    --ra-bg-3: #242424;
+    --ra-overlay: rgba(0, 0, 0, 0.5);
+
+    /* lines */
+    --ra-border: #2a2a2a;
+    --ra-border-strong: #3a3a3a;
+    --ra-border-accent: #00ff41;
+
+    /* text */
+    --ra-fg-0: #e8e8e8;
+    --ra-fg-1: #a8a8a8;
+    --ra-fg-2: #6a6a6a;
+    --ra-fg-3: #4a4a4a;
+
+    /* accents */
+    --ra-accent: #00ff41;
+    --ra-accent-dim: #1a8c30;
+    --ra-accent-bg: rgba(0, 255, 65, 0.08);
+    --ra-warn: #ffaa00;
+    --ra-warn-bg: rgba(255, 170, 0, 0.08);
+    --ra-error: #ff5555;
+    --ra-error-bg: rgba(255, 85, 85, 0.08);
+    --ra-info: #5fd7ff;
+    --ra-info-bg: rgba(95, 215, 255, 0.08);
+
+    /* LP (landing page) — deep space dark */
+    --ra-lp-bg:          #0a0a0f;
+    --ra-lp-panel:       #14141b;
+    --ra-lp-panel-2:     #1f2937;
+    --ra-lp-border:      #232331;
+    --ra-lp-border-hi:   #2d2d3a;
+    --ra-lp-fg:          #ececf0;
+    --ra-lp-fg-2:        #b8b8c2;
+    --ra-lp-muted:       #6a6a78;
+    --ra-lp-accent:      #22c55e;
+    --ra-lp-accent-soft: rgba(34, 197, 94, 0.10);
+    --ra-lp-accent-glow: rgba(34, 197, 94, 0.40);
+    --ra-lp-electric:    #3b82f6;
+    --ra-lp-electric-soft: rgba(59, 130, 246, 0.10);
+    --ra-lp-error:       #ff5252;
+    --ra-lp-tagline-bg:  rgba(20, 20, 27, 0.6);
+    --ra-lp-tagline-fg:  var(--ra-lp-fg-2);
+    --ra-lp-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --ra-lp-sans:    'Outfit', system-ui, -apple-system, sans-serif;
+    --ra-lp-mono:    'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+    /* LP overlays & vignettes */
+    --ra-lp-overlay:        rgba(10, 10, 15, 0.60);
+    --ra-lp-overlay-strong: rgba(10, 10, 15, 0.70);
+    --ra-lp-overlay-mid:    rgba(10, 10, 15, 0.50);
+    --ra-lp-grain-dot:      rgba(255, 255, 255, 0.025);
+    --ra-lp-hero-vignette:
+        linear-gradient(
+            to right,
+            rgba(10, 10, 15, 0.92) 0%,
+            rgba(10, 10, 15, 0.78) 20%,
+            rgba(10, 10, 15, 0.45) 40%,
+            rgba(10, 10, 15, 0.15) 58%,
+            transparent 75%
+        );
+    --ra-lp-fusion-vignette:
+        linear-gradient(
+            to right,
+            rgba(10, 10, 15, 0.92) 0%,
+            rgba(10, 10, 15, 0.70) 22%,
+            rgba(10, 10, 15, 0.30) 42%,
+            transparent 65%
+        );
+    --ra-lp-fusion-vignette-mobile:
+        linear-gradient(
+            to bottom,
+            rgba(10, 10, 15, 0.92) 0%,
+            rgba(10, 10, 15, 0.60) 35%,
+            rgba(10, 10, 15, 0.15) 60%,
+            transparent 100%
+        );
+    --ra-lp-hero-vignette-mobile:
+        linear-gradient(
+            to bottom,
+            rgba(10, 10, 15, 0.92) 0%,
+            rgba(10, 10, 15, 0.60) 35%,
+            rgba(10, 10, 15, 0.15) 60%,
+            transparent 80%
+        );
+}
+
+:root[data-theme="light"] {
+    /* surfaces — clean white */
+    --ra-bg-0: #ffffff;
+    --ra-bg-1: #f8f9fa;
+    --ra-bg-2: #f1f3f5;
+    --ra-bg-3: #e9ecef;
+    --ra-overlay: rgba(255, 255, 255, 0.8);
+
+    --ra-border: #dee2e6;
+    --ra-border-strong: #ced4da;
+    --ra-border-accent: #1a8c30;
+
+    --ra-fg-0: #1a1a1a;
+    --ra-fg-1: #495057;
+    --ra-fg-2: #6c757d;
+    --ra-fg-3: #adb5bd;
+
+    --ra-accent: #1a8c30;
+    --ra-accent-dim: #0f5c1f;
+    --ra-accent-bg: rgba(26, 140, 48, 0.1);
+    --ra-warn: #b8860b;
+    --ra-warn-bg: rgba(184, 134, 11, 0.1);
+    --ra-error: #b22222;
+    --ra-error-bg: rgba(178, 34, 34, 0.08);
+    --ra-info: #1e6091;
+    --ra-info-bg: rgba(30, 96, 145, 0.08);
+
+    /* LP (landing page) — clean white */
+    --ra-lp-bg:          #ffffff;
+    --ra-lp-panel:       #f8f9fa;
+    --ra-lp-panel-2:     #f1f3f5;
+    --ra-lp-panel-3:     #e9ecef;
+    --ra-lp-border:      #dee2e6;
+    --ra-lp-border-hi:   #ced4da;
+    --ra-lp-fg:          #1a1a1a;
+    --ra-lp-fg-2:        #2a2520;
+    --ra-lp-muted:       #5c5752;
+    --ra-lp-accent:      #22c55e;
+    --ra-lp-accent-soft: rgba(34, 197, 94, 0.10);
+    --ra-lp-accent-glow: rgba(34, 197, 94, 0.20);
+    --ra-lp-electric:    #3b82f6;
+    --ra-lp-electric-soft: rgba(59, 130, 246, 0.10);
+    --ra-lp-error:       #dc2626;
+    --ra-lp-tagline-bg:  rgba(236, 227, 208, 0.85);
+    --ra-lp-tagline-fg:  var(--ra-lp-fg);
+    --ra-lp-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --ra-lp-sans:    'Outfit', system-ui, -apple-system, sans-serif;
+    --ra-lp-mono:    'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+    /* LP overlays & vignettes — light mode: vignettes transparentes, pas de sombre */
+    --ra-lp-overlay:        rgba(255, 255, 255, 0.75);
+    --ra-lp-overlay-strong: rgba(255, 255, 255, 0.85);
+    --ra-lp-overlay-mid:    rgba(255, 255, 255, 0.65);
+    --ra-lp-grain-dot:      rgba(0, 0, 0, 0.03);
+    --ra-lp-hero-vignette:
+        linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.98) 0%,
+            rgba(255, 255, 255, 0.70) 30%,
+            rgba(255, 255, 255, 0.20) 55%,
+            transparent 70%
+        );
+    --ra-lp-fusion-vignette:
+        linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.98) 0%,
+            rgba(255, 255, 255, 0.60) 35%,
+            transparent 60%
+        );
+    --ra-lp-fusion-vignette-mobile:
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.98) 0%,
+            rgba(255, 255, 255, 0.50) 40%,
+            transparent 70%
+        );
+    --ra-lp-hero-vignette-mobile:
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.98) 0%,
+            rgba(255, 255, 255, 0.50) 40%,
+            transparent 70%
+        );
+}
+
+/* Light mode: override dark text-shadows that look like dirty halos on white */
+:root[data-theme="light"] .ra-lp-hero-core-text-overlay .ra-lp-hero-kicker,
+:root[data-theme="light"] .ra-lp-hero-subtitle-left,
+:root[data-theme="light"] .ra-lp-hero-core-tagline-text,
+:root[data-theme="light"] .ra-lp-hero-title {
+    text-shadow: none;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+html,
+body {
+    background: var(--ra-bg-0);
+    color: var(--ra-fg-0);
+    font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-feature-settings: 'ss01', 'ss02', 'liga', 'calt';
+    -webkit-font-smoothing: antialiased;
+    /* `-moz-osx-font-smoothing: grayscale` retiré : property non-standard
+       reconnue uniquement par Firefox macOS, fait warning dans la console
+       des autres engines pour un effet visuel quasi-imperceptible. */
+}
+
+/* Override Tailwind's defaults globalement quand on est dans le dashboard */
+.ra-terminal {
+    font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+    background: var(--ra-bg-0);
+    color: var(--ra-fg-0);
+}
+
+.ra-terminal *,
+.ra-terminal *::before,
+.ra-terminal *::after {
+    border-radius: 0 !important;
+}
+
+/* ── Grille canonique pour toutes les pages publiques ─────────────────────
+   Une largeur, un padding, des sections homogènes. Toutes les pages utilisent
+   `.ra-container` pour leur wrapper principal et `.ra-section` pour chaque
+   block vertical. L'alternance subtile entre `--ra-bg-0` et `--ra-bg-1`
+   se fait via `.ra-section-alt`. */
+
+.ra-container {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .ra-container { padding-inline: 2rem; }
+}
+
+.ra-container-narrow {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .ra-container-narrow { padding-inline: 2rem; }
+}
+
+.ra-section {
+    padding-block: 4rem;
+    border-bottom: 1px solid var(--ra-border);
+}
+
+@media (min-width: 768px) {
+    .ra-section { padding-block: 5.5rem; }
+}
+
+.ra-section-alt {
+    background: var(--ra-bg-1);
+}
+
+/* ── Building blocks ───────────────────────────────────────────────────── */
+
+/* Boxed container : la cellule de base. Bordure 1px, pas de radius, pas de
+   backdrop-blur. Une box terminal classique. */
+.ra-box {
+    background: var(--ra-bg-1);
+    border: 1px solid var(--ra-border);
+    padding: 1.25rem;
+}
+
+.ra-box-tight {
+    background: var(--ra-bg-1);
+    border: 1px solid var(--ra-border);
+    padding: 0.75rem;
+}
+
+.ra-box-hover:hover {
+    border-color: var(--ra-border-strong);
+}
+
+/* Section header style "// section" ou "## section" */
+.ra-section-title {
+    color: var(--ra-fg-2);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--ra-border);
+}
+
+.ra-section-title::before {
+    content: '// ';
+    color: var(--ra-accent);
+}
+
+/* ── Échelle typographique canonique ──────────────────────────────────────
+   6 niveaux unifiés pour TOUT le frontend (Navbar, Footer, Sidebar, pages
+   publiques, dashboard). Tous calculés en clamp() pour responsive sans
+   media-queries en cascade. */
+
+.ra-h0 {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);     /* 36 → 56 px */
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ra-fg-0);
+}
+
+.ra-h1 {
+    font-size: clamp(1.625rem, 2.8vw, 2.125rem);  /* 26 → 34 px */
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ra-fg-0);
+}
+
+.ra-h2 {
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);  /* 18 → 22 px */
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--ra-fg-0);
+    letter-spacing: -0.01em;
+}
+
+.ra-body-l {
+    font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); /* 15 → 17 px */
+    line-height: 1.6;
+    color: var(--ra-fg-1);
+}
+
+.ra-body {
+    font-size: 0.875rem;                          /* 14 px */
+    line-height: 1.55;
+    color: var(--ra-fg-1);
+}
+
+.ra-meta {
+    font-size: 0.6875rem;                         /* 11 px */
+    line-height: 1.4;
+    color: var(--ra-fg-2);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+}
+
+.ra-tiny {
+    font-size: 0.625rem;                          /* 10 px */
+    line-height: 1.4;
+    color: var(--ra-fg-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Input style terminal : pas de border-radius, prefix > visible */
+.ra-input {
+    width: 100%;
+    background: var(--ra-bg-0);
+    border: 1px solid var(--ra-border);
+    color: var(--ra-fg-0);
+    padding: 0.5rem 0.75rem;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 100ms linear, background 100ms linear;
+}
+
+.ra-input:focus {
+    border-color: var(--ra-accent);
+    background: var(--ra-bg-1);
+    box-shadow: inset 0 0 0 1px var(--ra-accent-bg);
+}
+
+.ra-input::placeholder {
+    color: var(--ra-fg-3);
+}
+
+/* Select : custom arrow ASCII via background-image */
+.ra-select {
+    width: 100%;
+    background: var(--ra-bg-0);
+    border: 1px solid var(--ra-border);
+    color: var(--ra-fg-0);
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23a8a8a8' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+}
+
+.ra-select:focus {
+    border-color: var(--ra-accent);
+}
+
+/* Boutons : carrés, bordés, pas de gradient */
+/* Base shared by toutes les variantes (.ra-btn, .ra-btn-primary, .ra-btn-ghost,
+   .ra-btn-danger). Permet d'utiliser n'importe laquelle SEULE sans avoir à
+   ajouter `.ra-btn` en plus. */
+.ra-btn,
+.ra-btn-primary,
+.ra-btn-ghost,
+.ra-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 100ms linear;
+    text-transform: lowercase;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--ra-border-strong);
+    background: var(--ra-bg-2);
+    color: var(--ra-fg-0);
+    line-height: 1.2;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.ra-btn:hover {
+    background: var(--ra-bg-3);
+    border-color: var(--ra-accent);
+}
+
+.ra-btn:disabled,
+.ra-btn-primary:disabled,
+.ra-btn-ghost:disabled,
+.ra-btn-danger:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Préfixe `$ ` uniquement sur .ra-btn (pas sur les variantes typed). */
+.ra-btn::before {
+    content: '$ ';
+    color: var(--ra-accent);
+    font-weight: 400;
+}
+
+.ra-btn-primary {
+    background: var(--ra-accent);
+    color: var(--ra-bg-0);
+    border-color: var(--ra-accent);
+    font-weight: 600;
+}
+
+.ra-btn-primary::before {
+    content: '> ';
+    color: var(--ra-bg-0);
+    font-weight: 400;
+}
+
+.ra-btn-primary:hover {
+    background: var(--ra-accent-dim);
+    border-color: var(--ra-accent-dim);
+}
+
+.ra-btn-ghost {
+    background: transparent;
+    border-color: var(--ra-border);
+    color: var(--ra-fg-1);
+}
+
+.ra-btn-ghost:hover {
+    border-color: var(--ra-fg-2);
+    color: var(--ra-fg-0);
+}
+
+.ra-btn-danger {
+    background: transparent;
+    border-color: var(--ra-error);
+    color: var(--ra-error);
+}
+
+.ra-btn-danger::before {
+    content: '! ';
+    color: var(--ra-error);
+}
+
+.ra-btn-danger:hover {
+    background: var(--ra-error-bg);
+}
+
+/* Tabs sobres, soulignement uniquement */
+.ra-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--ra-border);
+}
+
+.ra-tab {
+    padding: 0.625rem 1rem;
+    color: var(--ra-fg-2);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    cursor: pointer;
+    transition: all 100ms linear;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+}
+
+.ra-tab:hover {
+    color: var(--ra-fg-0);
+    border-bottom-color: var(--ra-border-strong);
+}
+
+.ra-tab[data-active="true"] {
+    color: var(--ra-accent);
+    border-bottom-color: var(--ra-accent);
+}
+
+/* Status bar style tmux */
+.ra-statusbar {
+    display: flex;
+    align-items: center;
+    background: var(--ra-bg-2);
+    border-bottom: 1px solid var(--ra-border);
+    color: var(--ra-fg-1);
+    font-size: 11px;
+    padding: 0.375rem 0.75rem;
+    gap: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.ra-statusbar-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+}
+
+.ra-statusbar-cell + .ra-statusbar-cell {
+    border-left: 1px solid var(--ra-border);
+}
+
+/* Status pill : badge état actif/inactif */
+.ra-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.5rem;
+    background: var(--ra-bg-2);
+    border: 1px solid var(--ra-border);
+    color: var(--ra-fg-1);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+}
+
+.ra-pill-active {
+    color: var(--ra-accent);
+    border-color: var(--ra-accent-dim);
+    background: var(--ra-accent-bg);
+}
+
+.ra-pill-warn {
+    color: var(--ra-warn);
+    border-color: var(--ra-warn);
+    background: var(--ra-warn-bg);
+}
+
+.ra-pill-error {
+    color: var(--ra-error);
+    border-color: var(--ra-error);
+    background: var(--ra-error-bg);
+}
+
+.ra-pill::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    display: inline-block;
+}
+
+.ra-pill-active::before {
+    box-shadow: 0 0 8px var(--ra-accent);
+    animation: ra-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ra-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* Caret blink pour effets "live cursor" — variante underscore */
+.ra-caret::after {
+    content: '_';
+    color: var(--ra-accent);
+    margin-left: 2px;
+    animation: ra-blink 1s steps(2, start) infinite;
+}
+
+/* Variante "logo bracket" : `[ _ ]` clignotant pour le logo RootAccess. */
+.ra-logo-cursor {
+    display: inline-block;
+    color: var(--ra-accent);
+    margin-left: 4px;
+    animation: ra-blink 1s steps(2, start) infinite;
+    font-weight: 700;
+}
+
+@keyframes ra-blink {
+    50% { opacity: 0; }
+}
+
+/* Toggle switch (theme) — terminal style */
+.ra-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--ra-border);
+    padding: 0;
+    background: var(--ra-bg-1);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.ra-toggle > span {
+    padding: 0.25rem 0.625rem;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ra-fg-2);
+    transition: all 100ms linear;
+}
+
+.ra-toggle > span[data-active="true"] {
+    background: var(--ra-accent);
+    color: var(--ra-bg-0);
+    font-weight: 600;
+}
+
+/* Table */
+.ra-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ra-table th {
+    text-align: left;
+    color: var(--ra-fg-2);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--ra-border);
+}
+
+.ra-table td {
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--ra-border);
+    color: var(--ra-fg-0);
+}
+
+.ra-table tr:hover td {
+    background: var(--ra-bg-1);
+}
+
+/* Scrollbars : très fines, monochrome */
+.ra-terminal ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.ra-terminal ::-webkit-scrollbar-track {
+    background: var(--ra-bg-0);
+}
+
+.ra-terminal ::-webkit-scrollbar-thumb {
+    background: var(--ra-border-strong);
+}
+
+.ra-terminal ::-webkit-scrollbar-thumb:hover {
+    background: var(--ra-accent-dim);
+}
+
+/* ── Range slider terminal style (Playground) ──────────────────────────── */
+.ra-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.ra-range::-webkit-slider-runnable-track {
+    height: 1px;
+    background: var(--ra-border-strong);
+    border: none;
+}
+
+.ra-range::-moz-range-track {
+    height: 1px;
+    background: var(--ra-border-strong);
+    border: none;
+}
+
+.ra-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 14px;
+    background: var(--ra-accent);
+    border: 1px solid var(--ra-bg-0);
+    margin-top: -7px;
+    cursor: ew-resize;
+    border-radius: 0;
+    transition: background 100ms linear, transform 80ms ease-out;
+}
+
+.ra-range::-webkit-slider-thumb:hover {
+    background: var(--ra-fg-0);
+    transform: scaleY(1.15);
+}
+
+.ra-range::-moz-range-thumb {
+    width: 10px;
+    height: 14px;
+    background: var(--ra-accent);
+    border: 1px solid var(--ra-bg-0);
+    cursor: ew-resize;
+    border-radius: 0;
+}
+
+.ra-range:focus {
+    outline: none;
+}
+
+.ra-range:focus::-webkit-slider-thumb {
+    box-shadow: 0 0 0 1px var(--ra-accent);
+}
+
+/* Helpers couleurs (override les classes Tailwind text-gray-N quand on est dans .ra-terminal) */
+.ra-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.ra-fg-0 { color: var(--ra-fg-0); }
+.ra-fg-1 { color: var(--ra-fg-1); }
+.ra-fg-2 { color: var(--ra-fg-2); }
+.ra-fg-3 { color: var(--ra-fg-3); }
+.ra-accent { color: var(--ra-accent); }
+.ra-warn { color: var(--ra-warn); }
+.ra-error { color: var(--ra-error); }
+.ra-info { color: var(--ra-info); }
+.ra-bg-0 { background: var(--ra-bg-0); }
+.ra-bg-1 { background: var(--ra-bg-1); }
+.ra-bg-2 { background: var(--ra-bg-2); }
+.ra-bg-3 { background: var(--ra-bg-3); }
+.ra-border { border-color: var(--ra-border); }
+
+/* ── Tailwind overrides scopés au dashboard ────────────────────────────── */
+/* Remplace toutes les classes Tailwind communes par les variables du theme.
+   Permet aux pages legacy (ApiKeys, Settings, Billing, Usage, tools) de hériter
+   du look CLI sans modif de leur JSX. */
+.ra-terminal {
+    /* couleurs texte */
+    & .text-white { color: var(--ra-fg-0); }
+    & .text-gray-200 { color: var(--ra-fg-0); }
+    & .text-gray-300 { color: var(--ra-fg-1); }
+    & .text-gray-400 { color: var(--ra-fg-1); }
+    & .text-gray-500 { color: var(--ra-fg-2); }
+    & .text-gray-600 { color: var(--ra-fg-3); }
+    & .text-gray-700 { color: var(--ra-fg-3); }
+
+    /* accents bleus → accent vert */
+    & .text-blue-300, & .text-blue-400, & .text-blue-500 { color: var(--ra-accent); }
+    & .bg-blue-500\/10, & .bg-blue-500\/20, & .bg-blue-600\/10, & .bg-blue-600\/20 { background: var(--ra-accent-bg); }
+    & .border-blue-500\/20, & .border-blue-500\/30 { border-color: var(--ra-accent-dim); }
+
+    /* surfaces sombres → vars */
+    & .bg-\[\#050508\], & .bg-\[\#08080a\], & .bg-\[\#0a0a0a\], & .bg-\[\#0a0a0c\], & .bg-\[\#0a0a0f\], & .bg-\[\#0f0f16\] { background: var(--ra-bg-0); }
+    & .bg-black { background: var(--ra-bg-0); }
+    & .bg-black\/20, & .bg-black\/30, & .bg-black\/40 { background: var(--ra-bg-1); }
+    & .bg-black\/60, & .bg-black\/80 { background: var(--ra-bg-2); }
+    & .bg-white\/5, & .bg-white\/\[0\.02\], & .bg-white\/\[0\.03\] { background: var(--ra-bg-1); }
+    & .bg-white\/10, & .bg-white\/\[0\.04\], & .hover\:bg-white\/\[0\.04\]:hover { background: var(--ra-bg-2); }
+    & .bg-white\/20 { background: var(--ra-bg-3); }
+
+    /* bordures blanches → vars */
+    & .border-white\/5, & .border-white\/10 { border-color: var(--ra-border); }
+    & .border-white\/20, & .border-white\/30 { border-color: var(--ra-border-strong); }
+
+    /* couleur primaire de focus */
+    & input:focus, & select:focus, & textarea:focus {
+        border-color: var(--ra-accent) !important;
+        outline: none !important;
+    }
+    & .focus\:border-blue-500:focus,
+    & .focus\:border-green-500:focus,
+    & .focus\:border-purple-500:focus,
+    & .focus\:border-yellow-500:focus { border-color: var(--ra-accent) !important; }
+
+    /* annulations purement visuelles */
+    & [class*="rounded"] { border-radius: 0 !important; }
+    & [class*="backdrop-blur"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    & [class*="shadow-"] { box-shadow: none !important; }
+    & [class*="bg-gradient"] { background-image: none !important; }
+    & [class*="from-"], & [class*="to-"], & [class*="via-"] {
+        --tw-gradient-from: transparent;
+        --tw-gradient-to: transparent;
+        --tw-gradient-via: transparent;
+        --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+    }
+    & .animate-pulse { animation: none; }
+    & [class*="blur-"] { filter: none !important; }
+
+    /* Transforms : les rotate/scale/translate jurent avec border-radius:0.
+       On les neutralise sauf si l'élément a explicitement scale-100. */
+    & [class*="rotate-"]:not(.rotate-0),
+    & [class*="-rotate-"],
+    & [class*="scale-"]:not(.scale-100),
+    & [class*="-translate-"],
+    & [class*="translate-x-"]:not(.translate-x-0),
+    & [class*="translate-y-"]:not(.translate-y-0) {
+        transform: none !important;
+    }
+
+    /* Selection : forcer accent vert phosphor / vert sombre */
+    & ::selection { background: var(--ra-accent-bg); color: var(--ra-fg-0); }
+    & ::-moz-selection { background: var(--ra-accent-bg); color: var(--ra-fg-0); }
+
+    /* Tailwind .font-sans → mono dans le dashboard. Les pages publiques
+       Company/legal/BrandAssets utilisent encore font-sans pour le texte
+       éditorial — on force mono partout pour cohérence CLI. */
+    & .font-sans, & .font-serif { font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace !important; }
+
+    /* Animations Framer Motion `scale: 0.95 → 1` jurent avec border-radius:0
+       quand on les voit en grand. On reset les transforms générées inline
+       par framer si l'élément a aussi des classes d'override. Note: les
+       transforms inline de motion.div restent (pas de !important sur style attr),
+       mais leur amplitude est limitée à opacity dans les modifs JSX cat B. */
+
+    /* ── Sweep complet des couleurs Tailwind colorées vers la palette CLI ──
+       On remplace TOUTES les couleurs vives (bleu/violet/cyan/teal/vert/
+       jaune/orange/rouge/rose/indigo) par les variables `--ra-*`. Trois
+       catégories :
+         - pleines (`bg-blue-600`, `text-purple-500`)         → accent / fg / info
+         - tintes (`bg-blue-500/10`, `text-red-400/50`)       → bg-tint / fg-tint
+         - hover  (`hover:bg-blue-500`)                       → idem pleines
+       Les nuances "accent" (vert) et "warn/error" (jaune/rouge) gardent leur
+       sémantique ; tous les autres bleus/violets/cyans/teals deviennent
+       l'accent principal. */
+
+    /* TEXTE — pleins et hover */
+    & [class*="text-blue-"], & [class*="hover\\:text-blue-"]:hover,
+    & [class*="text-indigo-"], & [class*="hover\\:text-indigo-"]:hover,
+    & [class*="text-cyan-"], & [class*="hover\\:text-cyan-"]:hover,
+    & [class*="text-sky-"], & [class*="hover\\:text-sky-"]:hover { color: var(--ra-accent) !important; }
+
+    & [class*="text-purple-"], & [class*="hover\\:text-purple-"]:hover,
+    & [class*="text-violet-"], & [class*="hover\\:text-violet-"]:hover,
+    & [class*="text-fuchsia-"], & [class*="hover\\:text-fuchsia-"]:hover,
+    & [class*="text-pink-"], & [class*="hover\\:text-pink-"]:hover { color: var(--ra-info) !important; }
+
+    & [class*="text-green-"], & [class*="hover\\:text-green-"]:hover,
+    & [class*="text-emerald-"], & [class*="hover\\:text-emerald-"]:hover,
+    & [class*="text-teal-"], & [class*="hover\\:text-teal-"]:hover,
+    & [class*="text-lime-"], & [class*="hover\\:text-lime-"]:hover { color: var(--ra-accent) !important; }
+
+    & [class*="text-red-"], & [class*="hover\\:text-red-"]:hover,
+    & [class*="text-rose-"], & [class*="hover\\:text-rose-"]:hover { color: var(--ra-error) !important; }
+
+    & [class*="text-yellow-"], & [class*="hover\\:text-yellow-"]:hover,
+    & [class*="text-amber-"], & [class*="hover\\:text-amber-"]:hover,
+    & [class*="text-orange-"], & [class*="hover\\:text-orange-"]:hover { color: var(--ra-warn) !important; }
+
+    /* BACKGROUNDS — pleins (sans alpha) + hover : couleur primaire forte */
+    & .bg-blue-500, & .bg-blue-600, & .bg-blue-700,
+    & .bg-indigo-500, & .bg-indigo-600, & .bg-indigo-700,
+    & .bg-cyan-500, & .bg-cyan-600, & .bg-cyan-700,
+    & .bg-sky-500, & .bg-sky-600, & .bg-sky-700,
+    & .bg-green-500, & .bg-green-600, & .bg-green-700,
+    & .bg-emerald-500, & .bg-emerald-600, & .bg-emerald-700,
+    & .bg-teal-500, & .bg-teal-600, & .bg-teal-700,
+    & .hover\:bg-blue-500:hover, & .hover\:bg-blue-600:hover, & .hover\:bg-blue-700:hover,
+    & .hover\:bg-green-500:hover, & .hover\:bg-green-600:hover, & .hover\:bg-green-700:hover,
+    & .hover\:bg-emerald-500:hover, & .hover\:bg-teal-500:hover {
+        background-color: var(--ra-accent) !important;
+        color: var(--ra-bg-0) !important;
+    }
+
+    & .bg-purple-500, & .bg-purple-600, & .bg-violet-500, & .bg-violet-600,
+    & .bg-pink-500, & .bg-pink-600, & .bg-fuchsia-500, & .bg-fuchsia-600,
+    & .hover\:bg-purple-500:hover, & .hover\:bg-purple-600:hover {
+        background-color: var(--ra-info) !important;
+        color: var(--ra-bg-0) !important;
+    }
+
+    & .bg-red-500, & .bg-red-600, & .bg-red-700, & .bg-rose-500, & .bg-rose-600,
+    & .hover\:bg-red-500:hover, & .hover\:bg-red-600:hover {
+        background-color: var(--ra-error) !important;
+        color: var(--ra-bg-0) !important;
+    }
+
+    & .bg-yellow-500, & .bg-yellow-600, & .bg-amber-500, & .bg-amber-600,
+    & .bg-orange-500, & .bg-orange-600,
+    & .hover\:bg-yellow-500:hover, & .hover\:bg-orange-500:hover {
+        background-color: var(--ra-warn) !important;
+        color: var(--ra-bg-0) !important;
+    }
+
+    /* BACKGROUNDS — tintes alpha (bg-blue-500/10, bg-red-500/20…) → tinted */
+    & [class*="bg-blue-"][class*="\\/"], & [class*="bg-indigo-"][class*="\\/"],
+    & [class*="bg-cyan-"][class*="\\/"], & [class*="bg-sky-"][class*="\\/"],
+    & [class*="bg-green-"][class*="\\/"], & [class*="bg-emerald-"][class*="\\/"],
+    & [class*="bg-teal-"][class*="\\/"], & [class*="bg-lime-"][class*="\\/"] {
+        background-color: var(--ra-accent-bg) !important;
+    }
+    & [class*="bg-purple-"][class*="\\/"], & [class*="bg-violet-"][class*="\\/"],
+    & [class*="bg-fuchsia-"][class*="\\/"], & [class*="bg-pink-"][class*="\\/"] {
+        background-color: var(--ra-info-bg) !important;
+    }
+    & [class*="bg-red-"][class*="\\/"], & [class*="bg-rose-"][class*="\\/"] {
+        background-color: var(--ra-error-bg) !important;
+    }
+    & [class*="bg-yellow-"][class*="\\/"], & [class*="bg-amber-"][class*="\\/"],
+    & [class*="bg-orange-"][class*="\\/"] {
+        background-color: var(--ra-warn-bg) !important;
+    }
+
+    /* BORDURES — pleines + tintes : ramener au border-strong ou border accent */
+    & [class*="border-blue-"], & [class*="border-indigo-"], & [class*="border-cyan-"],
+    & [class*="border-sky-"], & [class*="border-green-"], & [class*="border-emerald-"],
+    & [class*="border-teal-"], & [class*="border-lime-"] { border-color: var(--ra-accent-dim) !important; }
+
+    & [class*="border-purple-"], & [class*="border-violet-"], & [class*="border-pink-"],
+    & [class*="border-fuchsia-"] { border-color: var(--ra-info) !important; }
+
+    & [class*="border-red-"], & [class*="border-rose-"] { border-color: var(--ra-error) !important; }
+
+    & [class*="border-yellow-"], & [class*="border-amber-"], & [class*="border-orange-"] {
+        border-color: var(--ra-warn) !important;
+    }
+
+    /* Boutons "primary" qui combinent bg-color + shadow-color → forcer accent
+       full block sans dégradé d'opacité résiduel */
+    & button[class*="bg-"][class*="hover\\:"] { transition: background-color 100ms linear !important; }
+
+    /* Anti-uppercase et anti-font-black globaux (pages publiques) — les pages
+       qui utilisent encore `text-Xxl uppercase font-black` voient leur titre
+       ramené à un ton CLI sobre. Les classes `.ra-h0/h1/h2` doivent être
+       utilisées pour des résultats prévisibles. */
+    & h1[class*="uppercase"], & h2[class*="uppercase"], & .uppercase[class*="text-"]  {
+        text-transform: none !important;
+        letter-spacing: -0.02em !important;
+    }
+    & [class*="font-black"] { font-weight: 700 !important; }
+    & h1, & h2, & h3 { letter-spacing: -0.015em; }
+
+    /* Backgrounds `bg-clip-text` (titres dégradés) → couleur accent unie.
+       Tailwind utilise `bg-clip-text text-transparent` avec un bg-gradient pour
+       des titres dégradés. On annule le clip et on force la couleur. */
+    & [class*="bg-clip-text"] {
+        background: none !important;
+        -webkit-background-clip: initial !important;
+        background-clip: initial !important;
+        -webkit-text-fill-color: currentColor !important;
+        color: var(--ra-accent) !important;
+    }
+
+    /* Pages publiques centrent souvent leur hero avec `text-center` — c'est OK.
+       Le sub-element `tracking-wider` ou `tracking-tight` reste honoré. */
+}
+
+/* Grain overlay subtil pour profondeur */
+.ra-terminal::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+}
+
+:root[data-theme="light"] .ra-terminal::before {
+    opacity: 0.15;
+    mix-blend-mode: overlay;
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   DOCS — prose markdown rendu (theme dual)
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.ra-docs-prose {
+    color: var(--ra-fg-1);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+}
+
+.ra-docs-prose h1 {
+    font-size: clamp(1.875rem, 3.5vw, 2.5rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ra-fg-0);
+    margin: 0 0 0.5rem 0;
+}
+
+.ra-docs-prose h1::before {
+    content: "## ";
+    color: var(--ra-accent);
+    font-weight: 400;
+}
+
+.ra-docs-prose h2 {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ra-fg-0);
+    margin: 2.5rem 0 0.75rem 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ra-border);
+}
+
+.ra-docs-prose h2::before {
+    content: "### ";
+    color: var(--ra-accent);
+    font-weight: 400;
+}
+
+.ra-docs-prose h3 {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--ra-fg-0);
+    margin: 1.75rem 0 0.5rem 0;
+}
+
+.ra-docs-prose h3::before {
+    content: "#### ";
+    color: var(--ra-accent);
+    font-weight: 400;
+}
+
+.ra-docs-prose p {
+    color: var(--ra-fg-1);
+    margin: 0 0 1.1em 0;
+}
+
+.ra-docs-prose a {
+    color: var(--ra-accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ra-accent) 30%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.12s;
+}
+
+.ra-docs-prose a:hover {
+    text-decoration-color: var(--ra-accent);
+}
+
+.ra-docs-prose strong {
+    color: var(--ra-fg-0);
+    font-weight: 700;
+}
+
+.ra-docs-prose em {
+    color: var(--ra-fg-0);
+    font-style: italic;
+}
+
+.ra-docs-prose code:not(pre code) {
+    color: var(--ra-accent);
+    background: var(--ra-bg-2);
+    border: 1px solid var(--ra-border);
+    padding: 0.1em 0.4em;
+    font-size: 0.85em;
+    font-family: var(--ra-font-mono);
+}
+
+.ra-docs-prose pre {
+    background: var(--ra-bg-2) !important;
+    border: 1px solid var(--ra-border) !important;
+    color: var(--ra-fg-1) !important;
+    padding: 1rem 1.25rem !important;
+    margin: 1.25rem 0;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    border-radius: 0 !important;
+    position: relative;
+}
+
+.ra-docs-prose pre::before {
+    content: "$";
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    color: var(--ra-fg-3);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+}
+
+.ra-docs-prose pre code {
+    color: inherit !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+}
+
+.ra-docs-prose ul,
+.ra-docs-prose ol {
+    color: var(--ra-fg-1);
+    margin: 0 0 1.1em 0;
+    padding-left: 1.5em;
+}
+
+.ra-docs-prose ul li {
+    list-style: none;
+    position: relative;
+}
+
+.ra-docs-prose ul li::before {
+    content: "›";
+    color: var(--ra-accent);
+    position: absolute;
+    left: -1.1em;
+}
+
+.ra-docs-prose ol li {
+    list-style: decimal;
+    color: var(--ra-fg-1);
+}
+
+.ra-docs-prose ol li::marker {
+    color: var(--ra-fg-3);
+}
+
+.ra-docs-prose li > p {
+    margin: 0 0 0.4em 0;
+}
+
+.ra-docs-prose blockquote {
+    border-left: 2px solid var(--ra-accent);
+    background: var(--ra-bg-1);
+    padding: 0.5rem 1rem;
+    margin: 1.25rem 0;
+    color: var(--ra-fg-2);
+    font-style: normal;
+}
+
+.ra-docs-prose blockquote p {
+    margin: 0;
+}
+
+.ra-docs-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    font-size: 0.875rem;
+    border: 1px solid var(--ra-border);
+}
+
+.ra-docs-prose thead {
+    background: var(--ra-bg-2);
+}
+
+.ra-docs-prose th,
+.ra-docs-prose td {
+    border: 1px solid var(--ra-border);
+    padding: 0.5rem 0.875rem;
+    text-align: left;
+}
+
+.ra-docs-prose th {
+    color: var(--ra-fg-0);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+}
+
+.ra-docs-prose hr {
+    border: none;
+    border-top: 1px solid var(--ra-border);
+    margin: 2rem 0;
+    position: relative;
+}
+
+.ra-docs-prose hr::after {
+    content: "── ◆ ──";
+    position: absolute;
+    top: -0.7em;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ra-bg-0);
+    padding: 0 0.75rem;
+    color: var(--ra-fg-3);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+}
+
+.ra-docs-prose img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--ra-border);
+    margin: 1.25rem 0;
+}
+
+.ra-docs-prose > :first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+}
+
+/* ── Settings / Form atoms (étend terminal.css) ──────────────────────────
+   Composants atomiques utilisés dans toutes les pages de configuration
+   (Settings tab, Lab, Inventory, ApiKeys, Billing). Cohérents avec le style
+   tmux/htop : monospace, surface tonale, accent vert phosphor. */
+
+/* Card-of-settings : container avec padding + border + en-tête icône */
+.ra-card {
+    background: var(--ra-bg-1);
+    border: 1px solid var(--ra-border);
+    padding: 1.25rem;
+}
+
+.ra-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.875rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px dashed var(--ra-border);
+}
+
+.ra-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--ra-accent-bg);
+    border: 1px solid var(--ra-accent-dim);
+    color: var(--ra-accent);
+    flex-shrink: 0;
+}
+
+.ra-card-icon-info {
+    background: var(--ra-info-bg);
+    border-color: var(--ra-info);
+    color: var(--ra-info);
+}
+
+.ra-card-icon-warn {
+    background: var(--ra-warn-bg);
+    border-color: var(--ra-warn);
+    color: var(--ra-warn);
+}
+
+.ra-card-icon-error {
+    background: var(--ra-error-bg);
+    border-color: var(--ra-error);
+    color: var(--ra-error);
+}
+
+.ra-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ra-fg-0);
+    line-height: 1.2;
+    margin: 0;
+}
+
+.ra-card-subtitle {
+    font-size: 11px;
+    color: var(--ra-fg-2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+}
+
+/* Form group (label + input + helper) */
+.ra-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.ra-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ra-fg-2);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.ra-label::before {
+    content: '> ';
+    color: var(--ra-accent);
+}
+
+.ra-helper {
+    font-size: 11px;
+    color: var(--ra-fg-3);
+    line-height: 1.45;
+}
+
+/* Toggle switch terminal — squared, no rounding */
+.ra-toggle {
+    position: relative;
+    width: 36px;
+    height: 18px;
+    background: var(--ra-bg-3);
+    border: 1px solid var(--ra-border-strong);
+    cursor: pointer;
+    padding: 0;
+    transition: background 100ms linear, border-color 100ms linear;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.ra-toggle[aria-checked="true"] {
+    background: var(--ra-accent-bg);
+    border-color: var(--ra-accent);
+}
+
+.ra-toggle::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 14px;
+    height: 14px;
+    background: var(--ra-fg-2);
+    transition: left 120ms ease-out, background 120ms ease-out;
+}
+
+.ra-toggle[aria-checked="true"]::after {
+    left: 19px;
+    background: var(--ra-accent);
+}
+
+.ra-toggle:focus-visible {
+    outline: 1px solid var(--ra-accent);
+    outline-offset: 2px;
+}
+
+/* Toggle row : label/desc à gauche, switch à droite, dans une box */
+.ra-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--ra-bg-0);
+    border: 1px solid var(--ra-border);
+    padding: 0.75rem 1rem;
+}
+
+.ra-toggle-row-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ra-toggle-row-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ra-fg-0);
+}
+
+.ra-toggle-row-desc {
+    font-size: 11px;
+    color: var(--ra-fg-2);
+    margin-top: 2px;
+}
+
+/* Banner d'info (helper en bas de card) */
+.ra-banner {
+    border: 1px solid var(--ra-border);
+    padding: 0.625rem 0.75rem;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--ra-fg-1);
+    background: var(--ra-bg-0);
+}
+
+.ra-banner-info {
+    border-color: var(--ra-info);
+    background: var(--ra-info-bg);
+    color: var(--ra-info);
+}
+
+.ra-banner-warn {
+    border-color: var(--ra-warn);
+    background: var(--ra-warn-bg);
+    color: var(--ra-warn);
+}
+
+.ra-banner-error {
+    border-color: var(--ra-error);
+    background: var(--ra-error-bg);
+    color: var(--ra-error);
+}

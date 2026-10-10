@@ -1,0 +1,51 @@
+[package]
+name = "ra-byok"
+version = "0.1.0"
+edition = "2021"
+authors = ["NeuroOS Team"]
+license = "MIT"
+description = "Secure BYOK (Bring Your Own Key) management for RootAccess"
+
+[dependencies]
+# Cryptography
+ring = "0.17"
+aes-gcm = "0.10"
+argon2 = { workspace = true }
+rand = "0.8"
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Async runtime
+tokio = { workspace = true }
+
+# Database
+sqlx = { workspace = true }
+
+# Error handling
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+# Logging
+tracing = { workspace = true }
+
+# Security
+zeroize = "1.7"
+secrecy = "0.8"
+
+# Time
+chrono = { workspace = true }
+
+# UUID
+uuid = { workspace = true }
+
+# HTTP clients for external providers
+reqwest = { workspace = true }
+
+# Internal crates
+nc-common = { workspace = true }
+
+[dev-dependencies]
+tokio-test = "0.4"
+tempfile = "3.8"

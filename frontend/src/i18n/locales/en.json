@@ -1,0 +1,4441 @@
+{
+    "brand": {
+        "name": "RootAccess",
+        "slogan": "No middleman. Just metal."
+    },
+    "nav": {
+        "product": "Products",
+        "use_cases": "Use Cases",
+        "pricing": "Pricing",
+        "company": "Company",
+        "docs": "API Documentation",
+        "login": "Login",
+        "signup": "Get Started"
+    },
+    "sidebar": {
+        "api_suite": "API SUITE",
+        "management": "MANAGEMENT",
+        "resources": "RESOURCES",
+        "tools": {
+            "search": "Web Search",
+            "answer": "Answer / RAG",
+            "scraper": "Scraper",
+            "crawler": "Crawler",
+            "map": "Site Mapper",
+            "maps": "Google Maps",
+            "youtube": "YouTube",
+            "transcript": "Transcript",
+            "documents": "Documents",
+            "translate": "Translate",
+            "rephrase": "Rephrase",
+            "route": "Route",
+            "embed": "Embeddings",
+            "brand": "Brand Identity",
+            "diff": "Diff",
+            "batch": "Batch",
+            "monitor": "Monitor",
+            "lead_generation": "Lead Generation",
+            "mcp": "MCP Server"
+        },
+        "nav": {
+            "dashboard_keys": "Dashboard & Keys",
+            "usage": "API Usage",
+            "usage_tools": "Usage Tools API",
+            "billing": "Billing & Usage",
+            "settings": "Settings",
+            "documentation": "Documentation",
+            "admin": "Administration"
+        },
+        "status": {
+            "status": "status",
+            "mode": "mode",
+            "uptime": "uptime"
+        },
+        "footer": {
+            "credits": "credits",
+            "logout": "logout"
+        },
+        "close": "close panel"
+    },
+    "admin": {
+        "title": "Super Admin Dashboard",
+        "subtitle": "Manage global system settings, LLM engines, and proxies.",
+        "save": "Save Global Settings",
+        "llm_title": "LLM Engine",
+        "scrape_title": "Scraping Engine",
+        "proxy_title": "Proxy Pools",
+        "error_load": "Failed to load settings",
+        "error_save": "Failed to save settings",
+        "success_save": "Settings saved successfully",
+        "tabs": {
+            "global": "Global Settings",
+            "lab": "Laboratory"
+        },
+        "lab": {
+            "title": "AI Laboratory",
+            "subtitle": "Import, convert and deploy raw LLM weights to NeuroOS (.aic) format.",
+            "main_model": "Main Engine Model",
+            "draft_model": "Draft Model (Speculative)",
+            "error_weights_required": "Weights file is required",
+            "import_convert": "Import & Convert",
+            "deploy": "Deploy Model"
+        }
+    },
+    "scrape_tool": {
+        "title": "Web Scraper",
+        "description": "Extract content from any web page as Markdown, HTML or plain text.",
+        "placeholder": "https://example.com",
+        "extraction_options": "Extraction Options",
+        "labels": {
+            "format": "Output format",
+            "auth_key": "Authentication key",
+            "default_key": "Default Key (Session)",
+            "estimated_cost": "Estimated cost"
+        },
+        "toggles": {
+            "main_content_only": "Main content only",
+            "main_content_only_sub": "Remove nav, footer, ads",
+            "include_images": "Include images",
+            "include_images_sub": "URLs and alt text in Markdown",
+            "include_links": "Include links",
+            "include_links_sub": "Hyperlinks in output",
+            "advanced_proxy": "Advanced proxy",
+            "advanced_proxy_sub": "Residential anti-bot bypass"
+        },
+        "result": {
+            "no_title": "Untitled"
+        }
+    },
+    "usage": {
+        "title": "Usage Answer API",
+        "description": "Detailed analysis of your API usage by month (updated every 10 minutes)",
+        "updates_every": "Updated every 10 min",
+        "last_refresh": "Last refresh",
+        "filters": {
+            "title": "Filters",
+            "month": "Month",
+            "api_key": "API Key",
+            "model": "Model",
+            "all_keys": "All keys",
+            "all_models": "All models",
+            "refresh": "Refresh"
+        },
+        "stats": {
+            "total_usage": "Total Usage",
+            "models_usage": "Model Usage",
+            "rootaccess_usage": "RootAccess Usage",
+            "requests": "Requests"
+        },
+        "chart": {
+            "daily_trend": "Daily trend",
+            "token_trend": "Token usage / day"
+        },
+        "table": {
+            "title": "Daily detail",
+            "date": "Date",
+            "models_cost": "Model Cost",
+            "rootaccess": "RootAccess",
+            "input": "Input",
+            "output": "Output",
+            "requests": "Requests",
+            "empty": "No data for this period"
+        },
+        "by_model": {
+            "title": "Usage by model",
+            "models": "models",
+            "empty": "No data for this period"
+        }
+    },
+    "usage_tool": {
+        "title": "Usage Tools API",
+        "description": "Detailed analysis of your API tool usage by month (updated every 10 minutes)",
+        "updates_every": "Updated every 10 min",
+        "last_refresh": "Last refresh",
+        "filters": {
+            "title": "Filters",
+            "month": "Month",
+            "api_key": "API Key",
+            "tool": "Tool",
+            "all_keys": "All keys",
+            "all_tools": "All tools",
+            "refresh": "Refresh"
+        },
+        "stats": {
+            "total_usage": "Total Usage",
+            "models_usage": "Model Usage",
+            "rootaccess_usage": "RootAccess Usage",
+            "requests": "Requests"
+        },
+        "chart": {
+            "daily_trend": "Daily trend",
+            "token_trend": "RootAccess Cost / day"
+        },
+        "table": {
+            "title": "Daily detail",
+            "date": "Date",
+            "models_cost": "Model Cost",
+            "rootaccess": "RootAccess",
+            "input": "Input",
+            "output": "Output",
+            "requests": "Requests",
+            "empty": "No data for this period"
+        },
+        "by_endpoint": {
+            "title": "Usage by tool",
+            "tools": "tools",
+            "empty": "No data for this period"
+        }
+    },
+    "billing": {
+        "title": "Billing & Payments",
+        "description": "Manage your balance, usage and payment history",
+        "refresh": "Refresh",
+        "success_title": "Payment successful!",
+        "success_sub": "Your balance has been topped up.",
+        "stats": {
+            "balance": "Balance",
+            "current_tier": "Current tier",
+            "rate_limit": "Rate limit",
+            "total_spent": "Total spent"
+        },
+        "add_funds": {
+            "title": "Add funds",
+            "badge": "PAY AS YOU GO",
+            "description": "Add funds to your account. Minimum 2 {{sym}} per transaction.",
+            "custom_label": "CUSTOM AMOUNT",
+            "custom_placeholder": "Enter an amount...",
+            "button": "Add funds"
+        },
+        "invoices": {
+            "title": "Invoices",
+            "view_all": "View all invoices",
+            "empty": "0 total invoices"
+        },
+        "portal": {
+            "title": "Stripe Portal",
+            "badge": "EXTERNAL",
+            "description": "Manage your payment methods and invoices via Stripe",
+            "button": "Open billing portal"
+        },
+        "tier_progress": {
+            "title": "Tier progress",
+            "progress_to": "Progress to",
+            "remaining": "remaining",
+            "max_tier": "MAX TIER ✓",
+            "all_tiers": "All tiers",
+            "credits_remaining": "Credits remaining"
+        }
+    },
+    "answer_tool": {
+        "title": "Answer / RAG",
+        "description": "Ask your question...",
+        "model_config": "Configuration",
+        "search_settings": "Search Settings",
+        "output_settings": "Output Settings",
+        "buttons": {
+            "execute": "EXECUTE"
+        },
+        "labels": {
+            "model": "Model",
+            "max_tokens": "Max Tokens",
+            "temperature": "Temperature",
+            "system_prompt": "System Prompt",
+            "search_type": "Search Type",
+            "recency": "Recency",
+            "location": "Location",
+            "language": "Language",
+            "depth": "Search depth",
+            "domain_filter": "Domain Filter",
+            "format": "Format",
+            "auth_key": "API Key"
+        },
+        "depth": {
+            "fast": "Fast",
+            "balanced": "Balanced",
+            "deep": "Deep",
+            "save_default_short": "set default",
+            "save_as_default": "Save as default in Settings",
+            "override_note": "Override for this query only. User default is: ",
+            "user_pref_note": "Read from your Settings preferences. Overridable for this query."
+        },
+        "options": {
+            "general": "General",
+            "news": "News",
+            "finance": "Finance",
+            "academic": "Academic",
+            "anytime": "Anytime",
+            "hour": "Past Hour",
+            "day": "Past Day",
+            "week": "Past Week",
+            "month": "Past Month",
+            "year": "Past Year",
+            "auto": "Auto",
+            "small": "Small",
+            "medium": "Medium",
+            "large": "Large",
+            "fast": "Fast",
+            "smart": "Smart"
+        },
+        "toggles": {
+            "citations": "Citations",
+            "sources": "Sources"
+        },
+        "sources": "SOURCES"
+    },
+    "map_tool": {
+        "title": "Site Mapper",
+        "description": "Discover all pages, links and titles of any website instantly.",
+        "placeholder": "https://example.com",
+        "flat_fee": "flat fee per mapping request",
+        "labels": {
+            "url_limit": "URL Limit",
+            "max_urls": "Max URLs (1–100,000)",
+            "timeout": "Timeout (ms)",
+            "request_timeout": "Request timeout in ms",
+            "search_filter": "Search filter",
+            "optional": "(Optional)",
+            "filter_placeholder": "Filter URLs containing this text…",
+            "filter_desc": "Only return URLs containing this text"
+        },
+        "toggles": {
+            "ignore_sitemap": "Ignore Sitemap",
+            "ignore_sitemap_desc": "Skip sitemap.xml and crawl links directly",
+            "include_subdomains": "Include subdomains",
+            "include_subdomains_desc": "Also discover pages on sub.domain.com"
+        },
+        "result": {
+            "source": "Source:",
+            "subdomains": "+ subdomains",
+            "filter": "filter:",
+            "urls": "URLs"
+        },
+        "error_failed": "Mapping failed"
+    },
+    "lang": {
+        "switch": "Switch language",
+        "en": "English",
+        "fr": "Français"
+    },
+    "docs": {
+        "sidebar": {
+            "get_started": "Get Started",
+            "introduction": "Introduction",
+            "quick_start": "Quick Start",
+            "authentication": "Authentication",
+            "rate_limits": "Rate Limits",
+            "core_apis": "Core APIs",
+            "answer_api": "Answer API",
+            "web_search": "Web Search",
+            "scraper": "Scraper API",
+            "crawl": "Crawl API",
+            "map": "Map API",
+            "youtube": "YouTube API",
+            "documents": "PDF & Docs",
+            "batch": "Batch",
+            "transcript": "Transcript",
+            "embed": "Embeddings",
+            "brand": "Brand",
+            "diff": "Diff",
+            "monitor": "Monitor",
+            "platform": "Platform",
+            "models": "Models",
+            "byok": "BYOK",
+            "sdks": "Official SDKs",
+            "sdks_overview": "Overview",
+            "guides": "Guides",
+            "building_agents": "Building Agents",
+            "web_rag": "Web RAG",
+            "seo_crawl": "SEO Crawl",
+            "youtube_rag": "Video Intelligence",
+            "zero_mind": "Zero-Mind Pipeline"
+        },
+        "toc": {
+            "on_this_page": "On this page"
+        }
+    },
+    "landing": {
+        "standard": {
+            "why": {
+                "title": "Why RootAccess is becoming the standard",
+                "point1": "16 APIs: Answer, Search, Scrape, Crawl, Map, Maps, Transcript, Documents, Translate, Rephrase, Route, Embed, Brand, Diff, Batch, Monitor",
+                "point2": "Independent architecture (no third-party API dependency)",
+                "point3": "Native performance (monolithic Rust engine)",
+                "point4": "Built for production, not prototype",
+                "point5": "99.9% SLA"
+            },
+            "who": {
+                "title": "For whom",
+                "desc": "AI startups, agent platforms, AI-augmented SaaS tools, product teams needing a stable and durable web access layer."
+            },
+            "cta": {
+                "title": "Move to the standard",
+                "desc": "Adopt the standard web access layer for AI agents. €2 free credits. No credit card required."
+            }
+        },
+        "hero": {
+            "badge": "WEB INFRASTRUCTURE",
+            "title_line1": "THE STANDARD FOR WEB ACCESS",
+            "title_line2": "FOR AI AGENTS",
+            "description1": "AI agents need reliable, structured, and independent web access. RootAccess defines this layer.",
+            "description2": "A proprietary infrastructure running on Bare Metal, designed to become the common foundation for AI agents in production.",
+            "pillars": {
+                "1": "Single access point",
+                "2": "Single architecture",
+                "3": "Integration standard"
+            },
+            "cta_primary": "START FREE",
+            "cta_secondary": "READ THE DOCS",
+            "no_credit_card": "Adopt the standard web access layer for AI agents. €2 free credits. No credit card required.",
+            "toolkit": {
+                "title": "Everything your AI agents need",
+                "subtitle": "answer, search, scrape, crawl, map, maps, transcript, documents, translate, rephrase, route, embed, brand, diff, batch, monitor — 16 composable APIs, one key.",
+                "services": {
+                    "answer": {
+                        "name": "Answer API",
+                        "price": "€0.0035/query",
+                        "desc": "Search + reasoning + answer in one call. Markdown/HTML/JSON, streaming, and citations.",
+                        "features": [
+                            "RootAccess & optimized Open Source models",
+                            "Schema-validated JSON",
+                            "Streaming or blocking"
+                        ]
+                    },
+                    "search": {
+                        "name": "Web Search",
+                        "price": "€0.001/req",
+                        "desc": "Real-time web index. Clean SERP results, summarized and ranked by semantic relevance.",
+                        "features": [
+                            "Clean Mode (No Ads)",
+                            "50+ countries supported",
+                            "< 200ms latency"
+                        ]
+                    },
+                    "scraper": {
+                        "name": "Scraper",
+                        "price": "€0.0005/page",
+                        "desc": "Transform any URL (SPA, SSR) into structured Markdown optimized for LLM context.",
+                        "features": [
+                            "Anti-Bot bypass",
+                            "Headless JS rendering",
+                            "Metadata extraction"
+                        ]
+                    },
+                    "map": {
+                        "name": "Map",
+                        "price": "€0.0010/site",
+                        "desc": "Full domain mapping. Discovers sitemaps, subdomains and orphaned pages quickly.",
+                        "features": [
+                            "robots.txt discovery",
+                            "Large sitemap support",
+                            "Smart filtering"
+                        ]
+                    },
+                    "crawler": {
+                        "name": "Crawler",
+                        "price": "€0.0005/page",
+                        "desc": "Robust recursive crawling. Set the depth and let RootAccess manage the queues.",
+                        "features": [
+                            "Politely respects robots.txt",
+                            "Real-time webhooks",
+                            "Auto-scaling"
+                        ]
+                    },
+                    "youtube": {
+                        "name": "YouTube",
+                        "price": "€1.50/1K transcripts",
+                        "desc": "Extract transcripts from any YouTube video. Direct binary parsing, no Selenium, multi-language.",
+                        "features": [
+                            "Binary parsing (no Selenium)",
+                            "Multi-language (auto-detect)",
+                            "Video metadata included"
+                        ]
+                    },
+                    "documents": {
+                        "name": "Documents",
+                        "price": "€0.002/page",
+                        "desc": "Parse PDF, Office (Word/Excel/PowerPoint), HTML, MD, TXT. Tables preserved, auto OCR on scans.",
+                        "features": [
+                            "7 formats (PDF/DOCX/XLSX/PPTX/HTML/MD/TXT)",
+                            "Auto OCR included",
+                            "RAG-ready markdown output"
+                        ]
+                    },
+                    "maps": {
+                        "name": "Google Maps",
+                        "price": "$0.005/listing",
+                        "desc": "Extract Google Maps business listings: title, address, rating, hours, phone, website. Single query or bulk async.",
+                        "features": [
+                            "12 fields per listing",
+                            "Reviews extraction $0.001/review",
+                            "Bulk async 100 queries/job"
+                        ]
+                    },
+                    "route": {
+                        "name": "Smart Router",
+                        "price": "$0.0001/call",
+                        "desc": "Classify a query and route to the right API/agent/tool. Sub-100ms, no LLM. Reduces LLM bill 40-60%.",
+                        "features": [
+                            "Compact vector embeddings",
+                            "< 100ms latency",
+                            "Free candidate caching"
+                        ]
+                    },
+                    "mcp": {
+                        "name": "MCP Server",
+                        "price": "Free (no markup)",
+                        "desc": "Exposes all 17 billable RootAccess APIs as MCP tools. Compatible with all standard MCP clients in one JSON config.",
+                        "features": [
+                            "17 native tools",
+                            "JSON-RPC 2.0",
+                            "All MCP client compatible"
+                        ]
+                    },
+                    "translate": {
+                        "name": "Translate",
+                        "price": "$0.005/1k chars",
+                        "desc": "Professional multi-language translation. 30+ languages + regional variants, formality, context, glossaries. 4x cheaper than DeepL.",
+                        "features": [
+                            "30+ languages + regional variants",
+                            "Formality level + glossaries",
+                            "Batch up to 50 · 24h cache"
+                        ]
+                    },
+                    "write": {
+                        "name": "Write",
+                        "price": "$0.005/1k chars",
+                        "desc": "Multi-style multi-tone rewriting. Fixes grammar/spelling and adapts style (academic, business, casual, simple, concise) plus tone.",
+                        "features": [
+                            "6 styles × 5 tones combinable",
+                            "Translate + rewrite combined",
+                            "Same key as Translate"
+                        ]
+                    },
+                    "rephrase": {
+                        "name": "Rephrase",
+                        "price": "$0.005/1k chars",
+                        "desc": "Contextual reformulation. 4 modes: paraphrase, simplify (CEFR A1→C2), condense, expand. Preserves entities, multiple variants.",
+                        "features": [
+                            "4 contextual modes",
+                            "Target CEFR level (A1→C2)",
+                            "Configurable length ratio"
+                        ]
+                    }
+                },
+                "cta": "USE ANSWER",
+                "docs": "DOCS"
+            }
+        },
+        "wrapper_tax": {
+            "title": "STOP PAYING THE WRAPPER TAX.",
+            "subtitle": "The Wrapper Tax",
+            "description": "Most AI APIs today are just glorified resellers. They take Bing's API, add a slow Node.js layer, a slow residential proxy, and charge you a 300% markup.",
+            "latency": {
+                "title": "Network Latency",
+                "desc": "4 DNS hops before processing your request."
+            },
+            "fragility": {
+                "title": "Fragility",
+                "desc": "If Puppeteer crashes on their end, your agent crashes on yours."
+            },
+            "inflation": {
+                "title": "Token Inflation",
+                "desc": "They send you dirty HTML you have to clean up (at your expense)."
+            }
+        },
+        "zero_architecture": {
+            "title": "NO MIDDLEMAN. JUST METAL.",
+            "subtitle": "The Zero Architecture (Metal-Native)",
+            "description": "We rewrote the stack from scratch. No Chrome Headless. No Python. No bloated Docker containers.",
+            "rust": {
+                "title": "Rust Core",
+                "desc": "Our search engine and inference runtime share the same memory space. Zero serialization overhead."
+            },
+            "memory": {
+                "title": "Memory Safety",
+                "desc": "Built to handle millions of concurrent requests with zero memory leaks."
+            },
+            "sovereign": {
+                "title": "Sovereign Compute",
+                "desc": "Your data never goes to OpenAI or Google. It's processed on our dedicated clusters (Bare Metal OVH/AWS)."
+            }
+        },
+        "product_trinity": {
+            "title": "THE ROOTACCESS SUITE",
+            "answer": {
+                "title": "ANSWER API",
+                "tagline": "RAG in one step.",
+                "desc": "Unified pipeline: Search + Scrape + LLM Synthesis. One request for a sourced answer.",
+                "specs": [
+                    "Format: Markdown/JSON",
+                    "High-performance GPU inference",
+                    "Verifiable citations"
+                ]
+            },
+            "search": {
+                "title": "SEARCH API",
+                "tagline": "Signal, not Noise.",
+                "desc": "Real-time multi-engine indexing. Deduped, cleaned and ranked results for AI.",
+                "specs": [
+                    "< 200ms latency",
+                    "Global coverage",
+                    "Advanced filters"
+                ]
+            },
+            "scrape": {
+                "title": "SCRAPE API",
+                "tagline": "The Web as Datasets.",
+                "desc": "Transform any URL (SPA, SSR) into clean Markdown. Automatic proxy and browser management.",
+                "specs": [
+                    "Anti-Bot bypass",
+                    "Headless JS rendering",
+                    "Metadata extraction"
+                ]
+            },
+            "crawl": {
+                "title": "CRAWL API",
+                "tagline": "Deep Exploration.",
+                "desc": "Traverse entire domains intelligently. Queue management and robots.txt compliance.",
+                "specs": [
+                    "Streaming webhooks",
+                    "BFS/DFS configuration",
+                    "Queue management"
+                ]
+            },
+            "map": {
+                "title": "MAP API",
+                "tagline": "Domain Cartography.",
+                "desc": "Discover a site's structure instantly. Sitemaps, subdomains and internal links.",
+                "specs": [
+                    "robots.txt discovery",
+                    "Regex filtering",
+                    "Link extraction"
+                ]
+            },
+            "ingest": {
+                "title": "INGEST API",
+                "tagline": "Documents to Intelligence.",
+                "desc": "Universal ingestion pipeline for PDF, DOCX and CSV. OCR and semantic structure preservation.",
+                "specs": [
+                    "High-fidelity OCR",
+                    "Table detection",
+                    "Auto cleaning"
+                ]
+            }
+        },
+        "benchmark": {
+            "title": "DON'T TRUST US. RUN THE CURL.",
+            "desc": "For an AI agent doing 10 searches per answer, RootAccess saves you 12 seconds per interaction. That's the difference between a demo and a product."
+        },
+        "pricing": {
+            "title": "COMPUTE-BASED PRICING.",
+            "subtitle": "Pay per use. Nothing more.",
+            "cta": "START FREE"
+        }
+    },
+    "pricing_page": {
+        "hero": {
+            "badge": "PRICING",
+            "title": "Pay per use. Nothing more.",
+            "subtitle": "Start free with €2 in credits. Transparent per-request pricing. No commitment, no subscription.",
+            "benefits": {
+                "no_card": "No card required",
+                "realtime": "Real-time usage",
+                "cancel": "Cancel anytime"
+            },
+            "cta": "START FREE",
+            "estimate": "Estimate cost",
+            "rates": "View rates"
+        },
+        "rates": {
+            "search": "Web Search",
+            "scrape": "Scrape",
+            "map": "Sitemap discover",
+            "crawler": "Crawl",
+            "answer": "Answer (RAG)",
+            "youtube": "YouTube transcript",
+            "maps": "Google Maps POIs",
+            "mcp": "MCP Server",
+            "route": "Smart router (classify)",
+            "documents": "Documents (PDF/Office)",
+            "translate": "Translate",
+            "rephrase": "Write / Rephrase",
+            "lead_generation": "Lead Generation",
+            "embed": "Embeddings API",
+            "brand": "Brand Identity",
+            "diff": "Diff API",
+            "batch": "Batch API",
+            "monitor": "Monitor API",
+            "answer_price": "from €0.0025",
+            "search_price": "€0.001",
+            "scrape_price": "€0.0005",
+            "map_price": "€0.0010",
+            "crawler_price": "€0.0005",
+            "youtube_price": "€0.0015",
+            "maps_price": "€0.005",
+            "mcp_price": "€0",
+            "route_price": "€0.0001",
+            "documents_price": "€0.002",
+            "translate_price": "€0.005",
+            "rephrase_price": "€0.005",
+            "lead_generation_price": "€0.02",
+            "embed_price": "€0.0001",
+            "brand_price": "€0.003",
+            "diff_price": "€0.004",
+            "batch_price": "€0.002",
+            "monitor_price": "€0.0005",
+            "units": {
+                "request": "/ request",
+                "page": "/ page",
+                "site": "/ site",
+                "query": "/ query",
+                "transcript": "/ video",
+                "poi": "/ POI",
+                "connection": "/ connection",
+                "call": "/ call",
+                "document": "/ document",
+                "kchars": "/ 1k chars",
+                "contact": "/ contact",
+                "ktokens": "/ 1k tokens",
+                "diff": "/ diff",
+                "url": "/ URL",
+                "tick": "/ tick"
+            }
+        },
+        "calculator": {
+            "title": "COST ESTIMATOR",
+            "subtitle": "Estimate your monthly cost",
+            "disclaimer": "Local calculation · No data sent",
+            "start_cta": "CREATE FREE ACCOUNT",
+            "reset": "Reset",
+            "per_month": "/month"
+        }
+    },
+    "pricing_endpoints": {
+        "title": "PRICING BY ENDPOINT",
+        "subtitle": "Clear pricing and units",
+        "description": "Billed per successful request. Special units noted below.",
+        "columns": {
+            "endpoint": "API Endpoint",
+            "unit": "Unit",
+            "price": "Price",
+            "latency": "Avg Latency",
+            "included": "Included"
+        },
+        "rows": {
+            "answer": {
+                "name": "Answer",
+                "unit": "Per request",
+                "price": "from €0.0025 / request",
+                "latency": "~2s",
+                "included": "SOTA Open Source Models & Deep Search Orchestration · Standard / Pro / BYOK tiers"
+            },
+            "search": {
+                "name": "Web Search",
+                "unit": "Per request",
+                "price": "€0.001 / request",
+                "latency": "~200ms",
+                "included": "Zero-Copy Rust Pipeline (Multi-engine, retries)"
+            },
+            "crawler": {
+                "name": "Crawler",
+                "unit": "Per page",
+                "price": "€0.0005 / page",
+                "latency": "Real-time Stream",
+                "included": "Markdown results via Headless Rust"
+            },
+            "map": {
+                "name": "Map",
+                "unit": "Per site",
+                "price": "€0.0010 / site",
+                "latency": "~500ms",
+                "included": "Parallel URL discovery (Sitemap + BFS)"
+            },
+            "scrape": {
+                "name": "Scrape",
+                "unit": "Per page",
+                "price": "€0.0005 / page",
+                "latency": "~400ms",
+                "included": "JS rendering via optimized Rust engine"
+            },
+            "youtube": {
+                "name": "YouTube",
+                "unit": "Per video",
+                "price": "€0.0015 / video",
+                "latency": "~1.2s",
+                "included": "Direct binary parsing (No Selenium)"
+            },
+            "documents": {
+                "name": "Documents",
+                "unit": "Per document",
+                "price": "€0.002 / document",
+                "latency": "~2.3s",
+                "included": "PDF / DOCX / XLSX / PPTX / HTML — OCR included"
+            },
+            "maps": {
+                "name": "Google Maps",
+                "unit": "Per POI",
+                "price": "€0.005 / POI",
+                "latency": "~4s",
+                "included": "12 structured fields + bulk async + 24h cache"
+            },
+            "maps_reviews": {
+                "name": "Maps Reviews",
+                "unit": "Per review",
+                "price": "€0.001 / review",
+                "latency": "~6s",
+                "included": "Author + rating + date + text + owner reply"
+            },
+            "route": {
+                "name": "Smart Router",
+                "unit": "Per classify",
+                "price": "€0.0001 / call",
+                "latency": "<100ms",
+                "included": "Vector embeddings + cosine fusion, no LLM"
+            },
+            "mcp": {
+                "name": "MCP Server",
+                "unit": "Per connection",
+                "price": "Free",
+                "latency": "—",
+                "included": "Tools billed at underlying API rates (no markup)"
+            },
+            "translate": {
+                "name": "Translate",
+                "unit": "Per 1,000 source chars",
+                "price": "€0.005 / 1k chars",
+                "latency": "~300ms",
+                "included": "30+ languages + variants · formality · glossary · batch up to 50 · 24h cache"
+            },
+            "rephrase": {
+                "name": "Write / Rephrase",
+                "unit": "Per 1,000 source chars",
+                "price": "€0.005 / 1k chars",
+                "latency": "~310ms",
+                "included": "6 styles × 5 tones · grammar fix · translate + rewrite · batch up to 50 · 24h cache"
+            },
+            "lead_generation": {
+                "name": "Lead Generation",
+                "unit": "Per extracted contact",
+                "price": "€0.02 / contact",
+                "latency": "~5–15s",
+                "included": "Discover (search + maps) · crawl sitemap-aware · embeddings-sorted pages · email/phone/SIRET/SIREN/social/tech · brand enrich · bulk async · webhook re-runs"
+            },
+            "embed": {
+                "name": "Embeddings",
+                "unit": "Per 1k tokens",
+                "price": "€0.0001 / 1k tokens",
+                "latency": "~80ms",
+                "included": "Multilingual proprietary embeddings, 1024-dim, OpenAI-compatible endpoint"
+            },
+            "write_rephrase": {
+                "name": "Write & Rephrase",
+                "unit": "Per 1k chars",
+                "price": "$0.005 / 1k chars",
+                "latency": "~2-3s",
+                "included": "Grammar correction + full rephrase modes, 6 styles × 5 tones, SSE streaming"
+            },
+            "brand": {
+                "name": "Brand Identity",
+                "unit": "Per call",
+                "price": "€0.003 / call",
+                "latency": "~800ms",
+                "included": "Logo, colors, fonts, social assets and OG metadata extraction from any URL"
+            },
+            "diff": {
+                "name": "Diff",
+                "unit": "Per diff",
+                "price": "€0.004 / diff",
+                "latency": "~1s",
+                "included": "Double page scraping and structured visual/textual change detection"
+            },
+            "batch": {
+                "name": "Batch",
+                "unit": "Per successful URL",
+                "price": "€0.002 / URL",
+                "latency": "Real-time Stream",
+                "included": "Parallel fetch and parse of up to 50 URLs in a single call"
+            },
+            "monitor": {
+                "name": "Monitor",
+                "unit": "Per scheduler tick",
+                "price": "€0.0005 / tick",
+                "latency": "Background",
+                "included": "Scheduled URL status and content checking with custom webhook triggers"
+            }
+        },
+        "note": "Answer API tiers: Standard from €0.0025/request (ra_rapide/ra_equilibre/ra_profonde), Max €0.0050/request (ra_max), Pro €0.0050/request (rootaccess-fast), BYOK routing at €0.00. Per-request billing, no hidden tokens. All prices in EUR."
+    },
+    "pricing_faq": {
+        "title": "FAQ",
+        "subtitle": "Frequently asked questions",
+        "items": {
+            "request_count": {
+                "q": "What counts as a request?",
+                "a": "Only successful API calls are billed. Failures, rate limits and errors are free. Retries, JS rendering and proxy management are included."
+            },
+            "free_tier": {
+                "q": "How does the free tier work?",
+                "a": "Every new account receives €2 in credits — no credit card required. Test any endpoint."
+            },
+            "tokens": {
+                "q": "What models do you use?",
+                "a": "We use the best SOTA models: GPT-OSS-120b, Deepseek V3.2, GLM-5-754B, MinimaxAi M2.5-229B, Qwen3.5-397B, Mistral Large 3, Ring 2.5-1T, and Kimi K2.5."
+            },
+            "billing": {
+                "q": "How is billing calculated?",
+                "a": "Per-request rates (e.g. search = €0.001) are aggregated in your dashboard with real-time usage."
+            }
+        }
+    },
+    "pricing_cta_bottom": {
+        "title": "START NOW",
+        "subtitle": "Build a web-connected AI in minutes",
+        "desc": "€2 free credits • No credit card • Unified APIs for search, scrape, documents & answers",
+        "cta_key": "GET API KEY",
+        "cta_docs": "READ THE DOCS"
+    },
+    "products": {
+        "common": {
+            "choose_plan": "[ 2€ free to try ]"
+        },
+        "web_search": {
+            "hero": {
+                "badge": "WEB SEARCH API",
+                "title": "Real-time web search\nfor AI agents",
+                "description": "Search across news, images, videos, shopping and academic. Filter by recency, localize by country. Clean, normalized JSON built for agents.",
+                "features": {
+                    "no_card": "No credit card",
+                    "json": "Structured JSON",
+                    "freshness": "Dedup & Freshness"
+                },
+                "cta_key": "FREE API KEY",
+                "cta_docs": "VIEW DOCS"
+            },
+            "pricing": {
+                "banner": "All types",
+                "per_request": "€0.001 / request",
+                "title": "Simple and transparent pricing",
+                "subtitle": "Billed per successful request. Real-time usage in your dashboard.",
+                "standard": "Standard",
+                "shopping": "Shopping",
+                "unit": "/ 1K requests",
+                "cta": "Get started",
+                "features": [
+                    "General Search",
+                    "News Search",
+                    "Image Search",
+                    "Video Search",
+                    "Shopping Search",
+                    "Academic Search"
+                ]
+            },
+            "demo": {
+                "title": "Configure your snippet",
+                "vertical": "Vertical",
+                "language": "Language",
+                "recency": "Recency",
+                "recency_any": "Anytime",
+                "recency_hour": "Past hour",
+                "recency_day": "Past 24h",
+                "recency_week": "Past week",
+                "recency_month": "Past month",
+                "recency_year": "Past year",
+                "disclaimer": "This only generates a snippet. <1>Create an account</1> to run it in the dashboard.",
+                "interface": "/// DEMO INTERFACE",
+                "run_query": "Run",
+                "search_query": "Search query",
+                "placeholder": "Enter your search...",
+                "status_online": "STATUS: ONLINE",
+                "latency": "LATENCY:",
+                "terminal_title": "Terminal Console v10.0",
+                "terminal_executing": "EXECUTING...",
+                "terminal_ready": "SYSTEM_READY",
+                "waiting_for_input": "// Awaiting input... (Enter a query and click Run)",
+                "processing": "[ PROCESSING REQUEST... ]",
+                "routing": "> Routing via search nodes...",
+                "normalizing": "> Normalizing SERP results...",
+                "cleaning": "> Applying SOTA cleanup...",
+                "response_received": "/// RESPONSE RECEIVED",
+                "error": "!!! ERROR:",
+                "system_note": "/// SYSTEM: Use this terminal to test live APIs. Requires an active session."
+            },
+            "schema_items": {
+                "generic": "Generic results",
+                "news": "News and articles",
+                "images": "Images and media",
+                "scholar": "Academic articles"
+            },
+            "schema": {
+                "section": "DATA STRUCTURE",
+                "title": "RESPONSE SCHEMA",
+                "description": "Predictable fields per vertical. Specific details + common fields. Built for agents."
+            },
+            "schemas": {
+                "generic": {
+                    "title": "Example result",
+                    "description": "A comprehensive guide to machine learning..."
+                },
+                "news": {
+                    "title": "Global Tech Summit 2025 Announced",
+                    "content": "The annual summit will focus on AI safety..."
+                },
+                "images": {
+                    "title": "Neural Network Diagram"
+                },
+                "scholar": {
+                    "title": "Attention Is All You Need",
+                    "abstract": "We propose a new simple network architecture..."
+                }
+            },
+            "bottom_cta": {
+                "title": "Deploy connected agents faster",
+                "description": "Start with €2 free credits. No credit card. Give your agents fresh web data."
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter a search query — or use `--type news --country fr --freshness day`",
+                    "placeholder": "search query",
+                    "aria": "search query",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "scraper": {
+            "hero": {
+                "badge": "SCRAPER API",
+                "title": "Web scraper\nfor AI agents",
+                "description": "Extract clean Markdown, HTML or text from any URL. Handles SPAs, anti-bot measures, and JS rendering automatically.",
+                "features": {
+                    "js_rendering": "JS Rendering",
+                    "markdown": "Clean Markdown",
+                    "redirects": "Auto Redirects"
+                }
+            },
+            "pricing": {
+                "banner": "All formats",
+                "card_title": "€0.0005",
+                "per_page": "/ page",
+                "title": "Simple per-page pricing",
+                "subtitle": "Billed per successful scrape. Cache hits are free."
+            },
+            "demo": {
+                "section": "LIVE DEMO",
+                "title": "Try it live",
+                "terminal_title": "Scraper Terminal"
+            },
+            "schema": {
+                "section": "OUTPUT STRUCTURE",
+                "title": "RESPONSE SCHEMA",
+                "description": "Clean, predictable fields for every scraped page.",
+                "tabs": {
+                    "common": "Common Metadata",
+                    "markdown": "Markdown Content",
+                    "html": "HTML Content",
+                    "screenshot": "Screenshot (Base64)"
+                }
+            },
+            "schema_items": {
+                "common": "Common fields",
+                "html": "HTML output",
+                "markdown": "Markdown output",
+                "screenshot": "Screenshot"
+            },
+            "comparison": {
+                "title": "Scraper vs legacy APIs",
+                "legacy": {
+                    "title": "Legacy scrapers",
+                    "point1": "€0.005+ / page",
+                    "point2": "Python/Node.js wrappers",
+                    "point3": "No anti-bot bypass"
+                },
+                "rootaccess": {
+                    "title": "RootAccess",
+                    "point1": "€0.0005 / page (10x cheaper)",
+                    "point2": "Rust-native engine",
+                    "point3": "Built-in anti-bot + JS rendering"
+                }
+            },
+            "pipeline": {
+                "section": "PIPELINE",
+                "title": "How it works",
+                "steps": {
+                    "1": {
+                        "title": "Request",
+                        "desc": "Follows redirects, sets headers, respects robots."
+                    },
+                    "2": {
+                        "title": "Render",
+                        "desc": "JS rendering, lazy-load handling, canonical URL."
+                    },
+                    "3": {
+                        "title": "Normalize",
+                        "desc": "Removes clutter, deduplicates, fixes relative links."
+                    },
+                    "4": {
+                        "title": "Extract",
+                        "desc": "Markdown/HTML with optional images and hyperlinks."
+                    },
+                    "5": {
+                        "title": "Compose",
+                        "desc": "Packages outputs: md / html / screenshot."
+                    }
+                }
+            },
+            "bottom_cta": {
+                "title": "Start scraping faster",
+                "description": "Get €2 free credits. No credit card. Clean data for your AI agents."
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter a URL — or use `--format markdown|html|text`",
+                    "placeholder": "https://example.com",
+                    "aria": "URL to scrape",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "crawler": {
+            "hero": {
+                "badge": "CRAWLER API",
+                "title": "Website crawler\nfor AI agents",
+                "description": "Recursively crawl entire websites with configurable depth, concurrency, and streaming results.",
+                "features": {
+                    "concurrency": "High concurrency",
+                    "sitemaps": "Sitemap aware",
+                    "subdomains": "Subdomain support"
+                }
+            },
+            "pricing": {
+                "banner": "Per page",
+                "card_title": "€0.0005",
+                "per_page": "/ page",
+                "title": "Simple per-page pricing",
+                "subtitle": "Only successful pages are billed.",
+                "features": [
+                    "Successful pages only",
+                    "Unlimited depth",
+                    "Markdown extraction",
+                    "SSE Streaming"
+                ]
+            },
+            "demo": {
+                "section": "LIVE DEMO",
+                "title": "Try it live"
+            },
+            "streaming_events": {
+                "title": "Streaming Events",
+                "description": "Each crawled page arrives as a streaming event",
+                "tips": "Supports depth-first and breadth-first strategies"
+            },
+            "pipeline": {
+                "section": "PIPELINE",
+                "title": "How it works",
+                "steps": {
+                    "1": {
+                        "title": "Seed",
+                        "desc": "Starts at the given URL; standard headers and retries."
+                    },
+                    "2": {
+                        "title": "Frontier",
+                        "desc": "Internal link queue with depth & page limits."
+                    },
+                    "3": {
+                        "title": "Fetch",
+                        "desc": "JS rendering, redirects, canonical URL."
+                    },
+                    "4": {
+                        "title": "Extract",
+                        "desc": "Conversion to Markdown for AI."
+                    },
+                    "5": {
+                        "title": "Emit",
+                        "desc": "Stream page events; finishes with usage & done."
+                    }
+                }
+            },
+            "bottom_cta": {
+                "title": "Start crawling faster",
+                "description": "Get €2 free credits. No credit card. Scale your data collection."
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter a root URL — or `--depth 3 --max 100`",
+                    "placeholder": "https://example.com",
+                    "aria": "URL to crawl",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "corpus": {
+            "price_banner": {
+                "included": "Included with Allax CRM",
+                "no_extra": "No extra cost"
+            },
+            "hero": {
+                "badge": "PRIVATE RAG · EMBEDDINGS",
+                "line1": "YOUR KNOWLEDGE",
+                "line2": "VECTORIZED & SEARCHABLE",
+                "description": "Store, vectorize and search your documents with multilingual embeddings. Perfect for AI agents that need access to your private knowledge base.",
+                "features": {
+                    "vectorized": "Vectorized documents",
+                    "multilingual": "Multilingual embeddings",
+                    "semantic": "Semantic search",
+                    "chunked": "Smart chunking",
+                    "private": "100% private & secure"
+                }
+            },
+            "cta": {
+                "start": "CREATE A CORPUS",
+                "docs": "READ THE DOCS"
+            },
+            "features": {
+                "kicker": "FEATURES",
+                "title": "FULL CORPUS MANAGEMENT",
+                "create": {
+                    "title": "Create a Corpus",
+                    "desc": "Create a vector storage space for your documents. Each corpus is isolated and secured.",
+                    "endpoint": "POST /v1/corpus",
+                    "action": "Creates a new corpus"
+                },
+                "add": {
+                    "title": "Add Documents",
+                    "desc": "Add PDFs, text, or URLs. Automatic content extraction, chunking, and vectorization.",
+                    "endpoint": "POST /v1/corpus/:id/documents",
+                    "action": "Document ingestion"
+                },
+                "delete": {
+                    "title": "Delete a Corpus",
+                    "desc": "Complete deletion of the corpus and all its associated documents/chunks.",
+                    "endpoint": "DELETE /v1/corpus/:id",
+                    "action": "Permanent deletion"
+                },
+                "list": {
+                    "title": "List Corpora",
+                    "desc": "Retrieve all your corpora with their metadata (document count, size, etc.).",
+                    "endpoint": "GET /v1/corpus",
+                    "action": "Full list with stats"
+                },
+                "search": {
+                    "title": "Search in Corpus",
+                    "desc": "Semantic search in your vectorized documents. Find the most relevant chunks.",
+                    "endpoint": "GET /v1/corpus/chunks/:id",
+                    "action": "Retrieve a specific chunk"
+                }
+            },
+            "tech": {
+                "kicker": "TECHNOLOGY",
+                "title": "WHY CHOOSE OUR CORPORA?",
+                "model": {
+                    "title": "Proprietary Embeddings",
+                    "desc": "State-of-the-art embedding model, multilingual, 1024 dimensions. Optimized for search."
+                },
+                "chunking": {
+                    "title": "Smart Chunking",
+                    "desc": "Automatic document splitting into optimal chunks for semantic search."
+                },
+                "multiformat": {
+                    "title": "Multi-format",
+                    "desc": "Supports PDF, Word, plain text, Markdown, HTML, and more. Automatic extraction."
+                }
+            },
+            "integration": {
+                "kicker": "INTEGRATION",
+                "title": "HOW TO USE IT",
+                "comment1": "// 1. Create a corpus",
+                "param_name": "My knowledge base",
+                "param_desc": "Product documentation",
+                "comment2": "// 2. Add a document",
+                "comment3": "// 3. The document is automatically:",
+                "step1": "Downloaded/extracted",
+                "step2": "Split into chunks",
+                "step3": "Vectorized (proprietary model)",
+                "step4": "Indexed for search",
+                "comment4": "// 4. Search the corpus (via /v1/workspaces/:id/search)",
+                "query": "What is the return policy?"
+            },
+            "usecases": {
+                "kicker": "USE CASES",
+                "title": "IDEAL FOR",
+                "agents": {
+                    "title": "AI Agents",
+                    "desc": "Context for your AI assistants"
+                },
+                "docs": {
+                    "title": "Documentation",
+                    "desc": "Search your internal docs"
+                },
+                "contracts": {
+                    "title": "Contracts",
+                    "desc": "Quick access to legal clauses"
+                },
+                "kb": {
+                    "title": "Knowledge Base",
+                    "desc": "Centralized knowledge base"
+                },
+                "qa": {
+                    "title": "Q&A",
+                    "desc": "Internal question/answer system"
+                },
+                "rag": {
+                    "title": "RAG Applications",
+                    "desc": "For your custom RAG apps"
+                }
+            },
+            "playground": {
+                "kicker": "LIVE DEMO",
+                "blurb": "Parse a document to see how it would be ingested into a corpus. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter a document URL — the parser will extract and chunk it",
+                    "placeholder": "https://example.com/doc.pdf",
+                    "aria": "document URL",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "workspaces": {
+            "hero": {
+                "badge": "PRIVATE RAG + DEEP RESEARCH",
+                "line1": "PRIVATE KNOWLEDGE",
+                "line2": "DEEP RESEARCH",
+                "description": "Create private research workspaces with document ingestion, hybrid web+corpus search, and session history. Perfect for AI agents that need persistent context.",
+                "features": {
+                    "private": "Secure private corpus",
+                    "hybrid": "Hybrid web + RAG search",
+                    "sessions": "Session history",
+                    "export": "Markdown/JSON export"
+                }
+            },
+            "cta": {
+                "start": "CREATE A WORKSPACE",
+                "docs": "READ THE DOCS"
+            },
+            "tagline": {
+                "per": "Workspace",
+                "included": "Included with Allax CRM",
+                "no_extra": "No extra cost"
+            },
+            "features": {
+                "kicker": "/// FEATURES",
+                "title": "ALL-IN-ONE FOR RESEARCH",
+                "ingestion": {
+                    "title": "Ingestion",
+                    "desc": "Add documents (PDF, text, URL) to your workspace. Automatic content extraction, smart chunking."
+                },
+                "hybrid_search": {
+                    "title": "Hybrid Search",
+                    "desc": "Fusion web + private corpus. The best results from both worlds, ranked by relevance."
+                },
+                "sessions": {
+                    "title": "Sessions",
+                    "desc": "Complete search history with export. Pick up where you left off."
+                },
+                "library": {
+                    "title": "Document Library",
+                    "desc": "Full management: list, delete, metadata. Cascade deletion of associated chunks."
+                },
+                "export": {
+                    "title": "Export",
+                    "desc": "Export your sessions as Markdown for sharing or archiving."
+                }
+            },
+            "how": {
+                "kicker": "/// HOW IT WORKS",
+                "title": "3 STEPS TO GET STARTED",
+                "step1": {
+                    "title": "Create a Workspace",
+                    "desc": "Give it a name and description. Each workspace is isolated."
+                },
+                "step2": {
+                    "title": "Ingest Content",
+                    "desc": "Add documents, URLs, or plain text. The system handles the rest."
+                },
+                "step3": {
+                    "title": "Search",
+                    "desc": "Ask your questions. Search merges web and private corpus."
+                }
+            },
+            "usecases": {
+                "kicker": "/// USE CASES",
+                "title": "WHO IS IT FOR?",
+                "item1": {
+                    "title": "Research Teams",
+                    "desc": "Centralized knowledge, reliable sources"
+                },
+                "item2": {
+                    "title": "Product Development",
+                    "desc": "Technical documentation, specs"
+                },
+                "item3": {
+                    "title": "Customer Support",
+                    "desc": "Customer knowledge base"
+                },
+                "item4": {
+                    "title": "Competitive Intel",
+                    "desc": "Competitor tracking and analysis"
+                },
+                "item5": {
+                    "title": "AI Agents",
+                    "desc": "Context for your AI agents"
+                },
+                "item6": {
+                    "title": "Legal Compliance",
+                    "desc": "Document archiving and search"
+                }
+            }
+        },
+        "map": {
+            "hero": {
+                "badge": "MAP API",
+                "title": "Site mapper\nfor AI agents",
+                "description": "Discover all URLs on a domain instantly. Sitemap extraction with recursive crawl fallback.",
+                "features": {
+                    "dedup": "Auto dedup",
+                    "flat_fee": "Flat fee",
+                    "fallback": "Smart fallback"
+                }
+            },
+            "pricing": {
+                "banner": "Per site",
+                "card_title": "€0.0010",
+                "per_site": "/ site",
+                "per_page": "/ site",
+                "title": "Simple per-site pricing",
+                "subtitle": "Flat fee per domain mapped."
+            },
+            "schema": {
+                "section": "OUTPUT STRUCTURE",
+                "title": "RESPONSE SCHEMA",
+                "description": "Structured URL data for every mapped site.",
+                "tabs": {
+                    "full": "Full map",
+                    "links": "Links only",
+                    "metadata": "With metadata"
+                }
+            },
+            "demo": {
+                "section": "SITEMAP DISCOVERY",
+                "title": "Try it live, no account needed"
+            },
+            "workflow": {
+                "section": "SMART WORKFLOW",
+                "title": "Smart Workflow: Map → Filter → Crawl",
+                "step1": {
+                    "title": "Map: Discover URLs",
+                    "desc": "Find every page on the domain",
+                    "price": "€0.0010 (one-time)"
+                },
+                "step2": {
+                    "title": "Filter URLs",
+                    "desc": "Pick only what you need",
+                    "price": "FREE"
+                },
+                "step3": {
+                    "title": "Crawl: Get Content",
+                    "desc": "Scrape selected pages only",
+                    "price": "€0.0005 per page"
+                }
+            },
+            "pipeline": {
+                "section": "PIPELINE",
+                "title": "From sitemap to complete map",
+                "steps": {
+                    "1": {
+                        "title": "Sitemap",
+                        "desc": "Read sitemap.xml / nested indexes."
+                    },
+                    "2": {
+                        "title": "Robots",
+                        "desc": "Respect robots & canonicals."
+                    },
+                    "3": {
+                        "title": "Fallback",
+                        "desc": "Crawl internal links to fill gaps."
+                    },
+                    "4": {
+                        "title": "Dedup",
+                        "desc": "Remove duplicates; filter keywords."
+                    },
+                    "5": {
+                        "title": "Return",
+                        "desc": "URLs + titles, ready to use."
+                    }
+                }
+            },
+            "bottom_cta": {
+                "title": "Discover sites before you scrape",
+                "description": "Start with €2 free credits. Map any domain in seconds."
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter a domain URL — or `--filter ^.*/blog/`",
+                    "placeholder": "https://example.com",
+                    "aria": "URL to map",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "maps": {
+            "hero": {
+                "badge": "GOOGLE MAPS POI EXTRACTOR",
+                "line1": "LOCAL DATA",
+                "line2": "AT SCALE",
+                "description": "Extract business listings from Google Maps: title, rating, hours, phone, website, coordinates, reviews. Single query, bulk batches, async jobs. Headless browser + multi-endpoint fallback.",
+                "features": {
+                    "headless": "Headless stealth",
+                    "bulk": "Bulk async jobs",
+                    "reviews": "Review extraction",
+                    "cache": "24h cache"
+                }
+            },
+            "cta": {
+                "start": "GET API KEY",
+                "try": "TRY LIVE"
+            },
+            "tagline": {
+                "per_search": "Search listings",
+                "per_search_price": "$0.005 / listing",
+                "per_review": "reviews",
+                "per_review_price": "$0.001 / review",
+                "meta": "24h cache · max 50 listings/query · max 100 queries/job"
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "title": "Try without an account",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "search Google Maps POIs",
+                    "placeholder": "bakery paris 11",
+                    "aria": "command line",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            },
+            "pipeline": {
+                "kicker": "/// EXTRACTION PIPELINE",
+                "title": "How listings are extracted",
+                "step1": {
+                    "title": "Browser",
+                    "desc": "Proprietary headless pipeline — fresh session per scrape, avoids DOM pollution"
+                },
+                "step2": {
+                    "title": "Navigation",
+                    "desc": "google.com/maps/search/<q> or maps.google.com/maps?q= fallback if blocked (multi-endpoint)"
+                },
+                "step3": {
+                    "title": "Feed Scroll",
+                    "desc": "3 passes × 800ms on the feed to force Google lazy-load"
+                },
+                "step4": {
+                    "title": "Extraction",
+                    "desc": "Stable structural selectors + coordinate parsing from URL"
+                }
+            },
+            "schema": {
+                "title": "Listing schema"
+            },
+            "pricing": {
+                "title": "Usage-based pricing",
+                "subtitle": "24h auto-cache on all queries. Cache hits are not re-billed. Bulk = same price as single (1 query = 1 search).",
+                "card1": {
+                    "title": "Search listings",
+                    "feature1": "title + coordinates",
+                    "feature2": "rating + review count",
+                    "feature3": "category + price range",
+                    "feature4": "address + hours",
+                    "feature5": "24h cache"
+                },
+                "card2": {
+                    "title": "Reviews",
+                    "feature1": "author + rating",
+                    "feature2": "review text + date",
+                    "feature3": "response from owner",
+                    "feature4": "review photos",
+                    "feature5": "24h cache"
+                },
+                "card3": {
+                    "title": "Full listing",
+                    "feature1": "everything in search + reviews",
+                    "feature2": "5 most recent reviews",
+                    "feature3": "photo URLs",
+                    "feature4": "Google Maps URL",
+                    "feature5": "24h cache"
+                }
+            },
+            "bottom_cta": {
+                "title": "Map your market",
+                "description": "Lead generation, local SEO audits, competitive mapping, market research — built on a headless pipeline no rate-limited API can match.",
+                "button1": "GET STARTED",
+                "button2": "TRY THE PLAYGROUND"
+            }
+        },
+        "answer": {
+            "hero": {
+                "badge": "ANSWER API",
+                "title": "Web answer engine\nfor AI agents",
+                "description": "Ask a question. Get a sourced answer. Streaming, citations, and structured JSON — all in one API call.",
+                "features": {
+                    "streaming": "SSE Streaming",
+                    "citations": "Verified citations",
+                    "schema": "Structured output"
+                }
+            },
+            "pricing": {
+                "title": "Flexible pricing tiers",
+                "subtitle": "Choose the tier that fits your needs",
+                "banner_standard": "Standard",
+                "banner_pro": "Pro",
+                "banner_byok": "BYOK",
+                "tiers": {
+                    "standard": {
+                        "title": "Standard",
+                        "price": "from €0.0025",
+                        "unit": "/ query"
+                    },
+                    "pro": {
+                        "title": "Pro",
+                        "price": "€0.0050",
+                        "unit": "/ query"
+                    },
+                    "byok": {
+                        "title": "BYOK",
+                        "price": "€0.00",
+                        "unit": "routing"
+                    }
+                }
+            },
+            "endpoints_schema": {
+                "title": "API Endpoints & Response Schema",
+                "endpoints": {
+                    "answer": "/v1/answer (blocking)",
+                    "answer_stream": "/v1/answer (streaming SSE)"
+                },
+                "response_fields": {
+                    "title": "Response Fields",
+                    "answer": {
+                        "type": "string",
+                        "desc": "The generated answer in markdown"
+                    },
+                    "sources": {
+                        "type": "array",
+                        "desc": "List of source URLs used"
+                    },
+                    "citations": {
+                        "type": "array",
+                        "desc": "Inline citations with source mapping"
+                    },
+                    "usage": {
+                        "type": "object",
+                        "desc": "Token usage and cost breakdown"
+                    }
+                }
+            },
+            "depth_section": {
+                "kicker": "SEARCH DEPTH",
+                "title": "3 modes. You choose.",
+                "subtitle": "Set once in your Dashboard Settings, applied automatically to all your Answer queries. Per-query override if needed.",
+                "fast": {
+                    "label": "Fast",
+                    "latency": "~1.5–2 s",
+                    "metric": "3 sources · 1 LLM call",
+                    "usecase": "Real-time agents, autocomplete, quick classification."
+                },
+                "balanced": {
+                    "label": "Balanced",
+                    "latency": "~2–3 s",
+                    "metric": "5 sources · 1 LLM call",
+                    "usecase": "All-terrain: chatbots, user search, product RAG."
+                },
+                "deep": {
+                    "label": "Deep",
+                    "latency": "~15–25 s",
+                    "metric": "30–60 sources · 9–12 LLM calls · 2 gap-checks",
+                    "usecase": "Competitive intelligence, due diligence, comprehensive research."
+                },
+                "note": "Answer pricing (€0.0025 → €0.0050 depending on model) is flat per query, independent of depth. Search cost is billed separately at €0.001 / query."
+            },
+            "optimizations": {
+                "kicker": "/// PIPELINE OPTIMIZATIONS",
+                "title": "Optimized from search to answer",
+                "subtitle": "Every phase of the Answer pipeline is optimized for speed and quality.",
+                "search_cache": {
+                    "title": "Search Cache",
+                    "desc": "Repeated queries hit Moka + Postgres cache. 5min TTL for freshness, instant for hot paths."
+                },
+                "parallel_v8": {
+                    "title": "Parallel V8 Fallback",
+                    "desc": "When HTTP extraction fails, all V8 stealth browser navigations run concurrently — not sequentially."
+                },
+                "smart_compress": {
+                    "title": "Smart Compression",
+                    "desc": "Sources under 500 chars skip LLM compression. Only long-form content gets query-oriented summarization."
+                },
+                "answer_cache": {
+                    "title": "Answer Cache",
+                    "desc": "Identical queries (same depth + model + language) return cached answers instantly. 10min TTL."
+                },
+                "rerank": {
+                    "title": "Semantic Rerank",
+                    "desc": "BGE-M3 embeddings + cosine similarity sort the most relevant sources to the top before LLM drafting."
+                }
+            },
+            "benchmark": {
+                "section": "Performance metrics",
+                "title": "Benchmark",
+                "subtitle": "Performance metrics",
+                "note": "Measured across production workloads"
+            },
+            "demo": {
+                "title": "Try it live, no account needed"
+            },
+            "bottom_cta": {
+                "title": "Build better answers",
+                "description": "Get €2 free credits. No credit card. Give your agents reliable answers."
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "ask a question — the RAG pipeline will search and answer",
+                    "placeholder": "ask anything...",
+                    "aria": "question",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "lead_generation": {
+            "hero": {
+                "badge": "LEAD GENERATION API",
+                "title": "Turn company websites\ninto qualified contacts",
+                "description": "Discover B2B prospects from Web Search and Google Maps, extract decision-maker contacts (email, phone, SIRET, LinkedIn), enrich with brand data. One API, four endpoints, billed per contact.",
+                "features": {
+                    "discover": "Company discovery",
+                    "extract": "Contact extraction",
+                    "enrich": "Brand enrichment"
+                }
+            },
+            "enrichment": {
+                "title": "Official legal data",
+                "siren_confirmed": "SIREN confirmed",
+                "siren_unconfirmed": "SIREN unconfirmed",
+                "fields": {
+                    "denomination_legale": "Legal name",
+                    "dirigeant": "Director",
+                    "code_naf": "Industry code",
+                    "tranche_effectifs": "Headcount",
+                    "categorie_entreprise": "Category"
+                }
+            },
+            "premium_enrichment": {
+                "section": "PREMIUM ENRICHMENT",
+                "title": "Prospect records ready for outreach",
+                "description": "Every company is matched against official French legal data: legal name, director, industry code, headcount. Your reps call the right people, right away.",
+                "bullets": {
+                    "denomination": "Verified legal name",
+                    "dirigeant": "Director name",
+                    "naf": "Industry sector (NAF code)",
+                    "effectifs": "Headcount range",
+                    "siren": "Confirmed SIREN"
+                }
+            },
+            "email_status": {
+                "label": "Email",
+                "deliverable": "Deliverable",
+                "risky": "Risky",
+                "invalid": "Invalid",
+                "unknown": "Unverified",
+                "role": "generic"
+            },
+            "decision_maker": {
+                "badge": "Decision-maker"
+            },
+            "crm": {
+                "already": "Already in your CRM",
+                "priority": "Priority"
+            },
+            "dedup_section": {
+                "section": "ZERO DUPLICATES",
+                "title": "Never pay for a contact you already have",
+                "description": "Every prospect is checked against your CRM: duplicates are flagged and never billed. And a priority score ranks your leads — you call the best-scored first."
+            },
+            "decision_makers_section": {
+                "section": "DECISION-MAKERS",
+                "title": "The right person, with a verified email",
+                "description": "We identify each company's directors and decision-makers, reconstruct their nominative work email and verify it before delivery. Your reps reach the right person on the first try."
+            },
+            "verified_emails": {
+                "section": "DELIVERABILITY",
+                "title": "Verified emails, no bounces",
+                "description": "Every address is checked for deliverability before delivery: your campaigns go out clean, your sender reputation stays intact, and your reps don't waste time on unreachable contacts."
+            },
+            "intent": {
+                "section": "Recent signals",
+                "types": {
+                    "funding": "Funding round",
+                    "acquisition": "Acquisition",
+                    "hiring": "Hiring",
+                    "expanding": "Expansion",
+                    "replatforming": "Re-platforming",
+                    "partnership": "Partnership",
+                    "media_buzz": "Press",
+                    "other": "Other"
+                },
+                "recency": {
+                    "hot": "Very recent",
+                    "warm": "Recent",
+                    "aging": "A few months ago",
+                    "recent_unknown": "Recent",
+                    "cold": "Old"
+                }
+            },
+            "timing_section": {
+                "section": "TIMING",
+                "title": "Know when to call",
+                "description": "We detect recent signals — funding rounds, hiring, expansions — and surface the companies that are ready right now. Your reps call when the need is hot, not at random."
+            },
+            "pricing": {
+                "title": "Per-contact pricing",
+                "subtitle": "Pay only for extracted contacts",
+                "subtitle_full": "Pay only for successfully extracted contacts",
+                "banner": "Per contact",
+                "card_title": "€0.02",
+                "per_contact": "/ contact",
+                "per_contact_short": "/ contact",
+                "feature_1": "Email & phone included",
+                "feature_2": "SIRET/SIREN extraction",
+                "feature_3": "LinkedIn profile",
+                "feature_4": "Brand identity enrich"
+            },
+            "endpoints": {
+                "section": "API ENDPOINTS",
+                "title": "5 endpoints, one bearer token",
+                "discover": "Discover companies",
+                "extract": "Extract contacts",
+                "jobs_create": "Create bulk job",
+                "jobs_get": "Get job status",
+                "drill": "Paginate through consolidated job results — paginated contacts."
+            },
+            "pipeline": {
+                "section": "PIPELINE",
+                "title": "How it works",
+                "steps": {
+                    "1": {
+                        "title": "Discover",
+                        "desc": "Web search + Google Maps to find candidate domains by sector and location."
+                    },
+                    "2": {
+                        "title": "Map",
+                        "desc": "Sitemap discovery — all internal URLs of the domain."
+                    },
+                    "3": {
+                        "title": "Rank",
+                        "desc": "Multilingual embeddings score pages by contact probability — only the top 5-10 are crawled."
+                    },
+                    "4": {
+                        "title": "Extract",
+                        "desc": "Cascade scrape with JS rendering pulls email, phone, SIRET, LinkedIn, social links."
+                    },
+                    "5": {
+                        "title": "Enrich",
+                        "desc": "Brand identity layer adds logo, colors, fonts, tech stack, hiring signals."
+                    }
+                }
+            },
+            "schema": {
+                "title": "Data Schema",
+                "description": "Structured fields for every extracted contact",
+                "tabs": {
+                    "drill": "Drill endpoint",
+                    "extract": "Extract endpoint",
+                    "job": "Job response"
+                }
+            },
+            "comparison": {
+                "title": "Lead Gen vs alternatives",
+                "legacy": {
+                    "title": "Traditional lead gen",
+                    "point1": "€0.05+ / contact",
+                    "point2": "Manual prospecting",
+                    "point3": "Stale data"
+                },
+                "rootaccess": {
+                    "title": "RootAccess",
+                    "point1": "€0.02 / contact (60% cheaper)",
+                    "point2": "Automated pipeline",
+                    "point3": "Fresh, enriched data"
+                }
+            },
+            "demo": {
+                "section": "LIVE EXTRACTION",
+                "title": "Live demo"
+            },
+            "bottom_cta": {
+                "title": "Generate leads at scale",
+                "description": "Get €2 free credits. No credit card. Find your next customer.",
+                "button": "GET STARTED"
+            }
+        },
+        "mcp": {
+            "hero": {
+                "badge": "MODEL CONTEXT PROTOCOL",
+                "line1": "PLUG ROOTACCESS",
+                "line2": "INTO ANY LLM",
+                "description": "Exposes all 17 RootAccess MCP tools (search, scrape, crawl, maps, answer, documents, translate, rephrase, brand, diff, batch, embed, route, leads…) to any MCP-compatible client via JSON-RPC 2.0. One JSON config, full access.",
+                "features": {
+                    "tools": "17 native tools",
+                    "compat": "All MCP clients compatible",
+                    "no_sdk": "No SDK required",
+                    "jsonrpc": "JSON-RPC 2.0"
+                }
+            },
+            "cta": {
+                "start": "GET API KEY",
+                "docs": "INTEGRATION GUIDE"
+            },
+            "tagline": {
+                "per_call": "per tool call",
+                "same_price": "same price as direct APIs",
+                "no_markup": "no MCP markup · billing identical to underlying APIs"
+            },
+            "config": {
+                "label": "MCP CLIENT CONFIG",
+                "title": "2 lines to connect"
+            },
+            "tools": {
+                "label": "17 TOOLS EXPOSED",
+                "title": "Every API as an MCP tool"
+            },
+            "protocol": {
+                "title": "JSON-RPC 2.0 Protocol",
+                "intro": "If you're not using an MCP client, you can invoke tools directly via JSON-RPC 2.0 over HTTP:"
+            },
+            "compat": {
+                "title": "Compatible with all MCP clients",
+                "assistants": "Desktop AI assistants",
+                "assistants_desc": "native MCP support via JSON config",
+                "ides": "AI-augmented IDEs",
+                "ides_desc": "config via .mcp.json project file",
+                "extensions": "Editor extensions",
+                "extensions_desc": "VS Code, JetBrains, Neovim",
+                "agents": "Standalone agents",
+                "agents_desc": "MCP SDK Python / Node / Rust"
+            },
+            "bottom_cta": {
+                "title": "One protocol, all the tools.",
+                "button": "START FREE"
+            },
+            "curl": {
+                "init": "# 1. Handshake (initialize)",
+                "list": "# 2. List the 17 available tools",
+                "call": "# 3. Invoke a tool",
+                "billing": "# Billing: same price as direct APIs, debited from your organization wallet"
+            }
+        },
+        "youtube": {
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter a YouTube URL — or `--lang fr`",
+                    "placeholder": "https://youtube.com/watch?v=...",
+                    "aria": "video URL",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "translate": {
+            "hero": {
+                "badge": "MULTI-LANGUAGE TRANSLATE API",
+                "line1": "4× CHEAPER",
+                "line2": "THAN BIG TRANSLATE APIS",
+                "description": "Professional translation API. Single or batch, 30+ main languages and regional variants, formality level, context and glossaries. Billed per character, no minimum subscription.",
+                "features": {
+                    "langs": "30+ languages + variants",
+                    "formality": "Formality level",
+                    "glossary": "Custom glossaries",
+                    "batch": "Batch up to 50"
+                }
+            },
+            "cta": {
+                "start": "GET AN API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "tagline": {
+                "per": "RootAccess Translate",
+                "price": "$0.005 / 1k chars",
+                "competitor": "DeepL Pro · $0.020 / 1k chars",
+                "value": "free 24h cache · batch at no extra cost"
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "title": "Try without an account",
+                "subtitle": "Enter any text. The demo streams each token live via /v1/translate/stream. For production usage, get an API key.",
+                "curl_kicker": "/// CURL EXAMPLES",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter text — or `--to FR --formality more`",
+                    "placeholder": "text to translate",
+                    "aria": "text to translate",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            },
+            "pipeline": {
+                "kicker": "/// TRANSLATION PIPELINE",
+                "title": "How it works",
+                "step1": {
+                    "title": "Detection",
+                    "desc": "Automatic source language detection (auto) or explicit pin via source_lang."
+                },
+                "step2": {
+                    "title": "Cache",
+                    "desc": "24h TTL lookup on (text + languages + formality + model). Hits = 0 ms, 0 billing."
+                },
+                "step3": {
+                    "title": "Generation",
+                    "desc": "Selected LLM models (fast or quality). Token-by-token streaming server-side, synchronous response client-side."
+                },
+                "step4": {
+                    "title": "Post-processing",
+                    "desc": "Strip spurious prefixes, de-quoting, preserve source formatting (line breaks, HTML, markdown)."
+                }
+            },
+            "features": {
+                "kicker": "/// FEATURES",
+                "title": "Everything you need, nothing more",
+                "detection": {
+                    "title": "Auto-detection",
+                    "desc": "source_lang: auto detects the input language. No pre-qualification needed."
+                },
+                "formality": {
+                    "title": "Formality",
+                    "desc": "default | more | less. Switches between tu/vous (FR), du/Sie (DE), informal/formal across 9 languages."
+                },
+                "context": {
+                    "title": "Context",
+                    "desc": "Additional non-translated text injected into the system prompt for disambiguation (terms, brands, tone)."
+                },
+                "glossary": {
+                    "title": "Glossary",
+                    "desc": "Map { src: tgt } that forces translation of critical terms (product names, business jargon)."
+                },
+                "batch": {
+                    "title": "Batch parallel",
+                    "desc": "Up to 50 texts per request. Server-side parallel translation, billed by sum of source chars."
+                },
+                "variants": {
+                    "title": "Regional variants",
+                    "desc": "EN-US/EN-GB, PT-PT/PT-BR, ES-419, ZH-HANS/ZH-HANT, FR-CA. ISO 639-1 + variant codes."
+                }
+            },
+            "schema": {
+                "title": "Response Schema"
+            },
+            "pricing": {
+                "title": "Per-character pricing",
+                "subtitle": "No minimum subscription, no tricky tier thresholds. You pay for the characters you translate, period. Auto 24h cache on repetitions.",
+                "rootaccess": {
+                    "title": "RootAccess",
+                    "price": "$0.005",
+                    "unit": "/ 1,000 chars",
+                    "feature_1": "30+ languages + variants",
+                    "feature_2": "Free 24h cache",
+                    "feature_3": "Batch at no extra cost",
+                    "feature_4": "Glossaries + context",
+                    "feature_5": "Simple JSON API"
+                },
+                "deepl": {
+                    "title": "DeepL Pro",
+                    "price": "$0.020",
+                    "unit": "/ 1,000 chars",
+                    "feature_1": "High base cost",
+                    "feature_2": "Additional monthly subscription",
+                    "feature_3": "No dedicated batch",
+                    "feature_4": "Premium glossary",
+                    "feature_5": "—"
+                },
+                "google": {
+                    "title": "Google Translate",
+                    "price": "$0.020",
+                    "unit": "/ 1,000 chars",
+                    "feature_1": "Standard rate",
+                    "feature_2": "No formality param",
+                    "feature_3": "No context param",
+                    "feature_4": "Complex glossary",
+                    "feature_5": "—"
+                }
+            },
+            "bottom_cta": {
+                "title": "Your users won't wait for DeepL anymore",
+                "description": "SaaS localization, user content translation, multilingual agent support — all in a single API that works with your existing RootAccess key.",
+                "primary": "START FREE",
+                "secondary": "READ THE DOCS"
+            },
+            "streaming_title": "Streaming (SSE)",
+            "streaming_desc": "Receive each token as it's translated. Ideal for long documents (>10k chars) where blocking latency hurts UX."
+        },
+        "rephrase": {
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter text — or `--style business --tone friendly`",
+                    "placeholder": "text to rewrite",
+                    "aria": "text to rewrite",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "brand": {
+            "hero": {
+                "badge": "BRAND IDENTITY EXTRACTION",
+                "line1": "LOGO · COLOURS · FONTS",
+                "line2": "IN ONE CALL",
+                "description": "Extract brand identity from any site: multi-size favicons, apple-touch-icon, og:image, CSS-detected palette, font-family, theme-color, social links (LinkedIn, Twitter, Instagram, GitHub).",
+                "features": {
+                    "logo": "Logo + favicon variants",
+                    "palette": "Palette CSS detected",
+                    "fonts": "Font-family stack",
+                    "social": "Social links auto"
+                }
+            },
+            "cta": {
+                "start": "GET AN API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "tagline": {
+                "per": "7+ fields / call",
+                "price": "€0.003 / call",
+                "meta": "tier 1 extractor · CSS scan · DOM static"
+            },
+            "demo": {
+                "kicker": "/// EXAMPLE",
+                "title": "POST /v1/brand"
+            },
+            "usecases": {
+                "kicker": "/// USE CASES",
+                "title": "3 patterns",
+                "crm": {
+                    "title": "CRM Enrichment",
+                    "desc": "Lookup domain → fetch logo + primary colour to display the company profile with its real branding."
+                },
+                "theme": {
+                    "title": "Auto Theming",
+                    "desc": "Plug embed widget on the client site → pull palette + fonts → integrates visually without config."
+                },
+                "compet": {
+                    "title": "Competitive Intelligence",
+                    "desc": "Snapshot competitors' brand identity (logo / colours / fonts) at time T for analysis."
+                }
+            },
+            "bottom_cta": {
+                "title": "All the visual identity, in one call.",
+                "button": "START FREE"
+            },
+            "curl": {
+                "response": "# Response :"
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "title": "Try without an account",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter a site URL to extract its brand identity",
+                    "placeholder": "https://example.com",
+                    "aria": "site URL",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "diff": {
+            "price_banner": {
+                "tier": "tier 1 HTTP diff",
+                "price": "€0.004 / diff",
+                "algo": "readability + jaccard text + link set delta"
+            },
+            "hero": {
+                "badge": "CONTENT DIFF · SNAPSHOT",
+                "line1": "COMPARE 2 SNAPSHOTS",
+                "line2": "TEXT · LINKS · METADATA",
+                "description": "Snapshot a URL, diff it against a previous version (URL or raw markdown). Returns: text_diff, links_added/removed, metadata_changes, word_count_delta, status (changed/unchanged).",
+                "features": {
+                    "dual": "URL vs URL or vs text",
+                    "struct": "Structural + textual diff",
+                    "links": "Links added / removed",
+                    "fast": "No storage required"
+                }
+            },
+            "cta": {
+                "start": "GET API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "demo": {
+                "kicker": "EXAMPLE",
+                "title": "POST /v1/diff"
+            },
+            "usecases": {
+                "kicker": "USE CASES",
+                "title": "3 patterns",
+                "compete": {
+                    "title": "Competitive intelligence",
+                    "desc": "Snapshot day 1 — snapshot day 30. Detect pricing changes, new features, landing page edits. Clean signal/noise ratio."
+                },
+                "detect": {
+                    "title": "Modification detection",
+                    "desc": "Compliance / brand monitoring: alert if a partner/vendor changes their TOS, pricing, or legal mentions."
+                },
+                "qa": {
+                    "title": "QA staging vs prod",
+                    "desc": "Compare your staging URL to production. Structural diff catches content regressions or SEO markup issues."
+                }
+            },
+            "bottom_cta": {
+                "title": "Snapshot, compare, act.",
+                "button": "START FREE"
+            },
+            "playground": {
+                "kicker": "LIVE DEMO",
+                "title": "Try it live, no account needed",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter a URL to diff against its previous version",
+                    "placeholder": "https://example.com/page",
+                    "aria": "URL to diff",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "batch": {
+            "hero": {
+                "badge": "BATCH SCRAPE · PARALLEL · 1 CALL",
+                "line1": "SCRAPE 50 URLS",
+                "line2": "IN ONE CALL",
+                "description": "Pipe 50 URLs in a single request, server-side parallel execution, built-in 429/5xx retry, grouped response by URL with success/failure/content/timing. Reduces latency vs 50 sequential calls by 10× without managing concurrency client-side.",
+                "features": {
+                    "parallel": "Server-side parallelism 5+",
+                    "retry": "Auto 429/5xx retry",
+                    "payg": "Pay only on success",
+                    "formats": "Markdown / Text / HTML"
+                }
+            },
+            "cta": {
+                "start": "GET AN API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "tagline": {
+                "per": "1 → 50 URLs / call",
+                "price": "$0.002 / URL success",
+                "meta": "parallel fetch · semaphore · backoff"
+            },
+            "demo": {
+                "kicker": "/// EXAMPLE",
+                "title": "POST /v1/batch"
+            },
+            "usecases": {
+                "kicker": "/// USE CASES",
+                "title": "3 patterns",
+                "serp": {
+                    "title": "SERP Hydration",
+                    "desc": "After /v1/search, pipe the top 20 URLs into /v1/batch to fetch all content at once. Saves 19 RTTs."
+                },
+                "refresh": {
+                    "title": "Corpus Refresh",
+                    "desc": "Periodically re-scrape N URLs from an indexed corpus. Simpler than a worker job, immediate response, built-in dedup."
+                },
+                "compare": {
+                    "title": "Quick Comparison",
+                    "desc": "Compare 10-50 product sheets/articles/docs in parallel. Ideal for multi-source data extraction."
+                }
+            },
+            "schema": {
+                "kicker": "/// RESPONSE SCHEMA",
+                "title": "Response schema"
+            },
+            "curl": {
+                "request": "Request:",
+                "response": "Response:"
+            },
+            "bottom_cta": {
+                "title": "10× fewer RTTs. Same price.",
+                "button": "START FREE"
+            },
+            "playground": {
+                "title": "Try it live",
+                "blurb": "Paste 1 to 5 URLs (space/comma/newline separated) — live parallel fetch.",
+                "kicker": "/// LIVE DEMO",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter URLs separated by newlines",
+                    "placeholder": "https://example.com/page1\nhttps://example.com/page2",
+                    "aria": "URLs to batch",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "route": {
+            "hero": {
+                "badge": "INTENT CLASSIFIER + ROUTER",
+                "line1": "ROUTE YOUR QUERIES",
+                "line2": "BEFORE LLM CALLS",
+                "description": "Classifies a user query (search, scrape, answer, custom) and routes it to the right API. Cuts LLM bills by 60% on simple queries. Use as an AI gateway upstream of your agents.",
+                "features": {
+                    "latency": "Sub-100ms classification",
+                    "candidates": "Custom candidates",
+                    "scores": "Confidence scores",
+                    "no_llm": "No LLM needed"
+                }
+            },
+            "cta": {
+                "start": "GET AN API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "demo": {
+                "kicker": "/// HOW IT WORKS",
+                "title": "Send a query, get the best route"
+            },
+            "usecases": {
+                "kicker": "/// USE CASES",
+                "title": "3 patterns",
+                "gateway": {
+                    "title": "AI Gateway",
+                    "desc": "Upstream of your LLM calls — route simple queries to deterministic handlers (cache, regex, KV lookup). Cut LLM bills by 40-60%."
+                },
+                "multitool": {
+                    "title": "Multi-tool Agent",
+                    "desc": "Your agent has 15+ tools? /v1/route picks the right one in 50ms instead of a function-call LLM every turn."
+                },
+                "triage": {
+                    "title": "Intent Triage",
+                    "desc": "Support chatbot — auto-route between billing / technical / sales without a full-context LLM call."
+                }
+            },
+            "schema": {
+                "kicker": "/// RESPONSE SCHEMA",
+                "title": "Response schema"
+            },
+            "curl": {
+                "request": "Request:",
+                "request_desc": "Find Michelin-starred restaurants in Paris 11",
+                "candidates_search": "general web search",
+                "candidates_maps": "google maps POIs by query + location",
+                "candidates_answer": "rag + llm structured answer",
+                "response": "Response:"
+            },
+            "tagline": {
+                "per": "per classify",
+                "price": "$0.0001 / call",
+                "meta": "latency <100ms · embeddings-based · cached"
+            },
+            "bottom_cta": {
+                "title": "Smarter routing, smaller bills.",
+                "button": "START FREE"
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "title": "Try it live",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%",
+                    "rate": "{{n}} req/s"
+                },
+                "prompt": {
+                    "tagline": "enter text to classify — or use `--candidates cat1,cat2,cat3`",
+                    "placeholder": "text to classify",
+                    "aria": "text to classify",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "embed": {
+            "hero": {
+                "badge": "EMBEDDINGS MULTILINGUAL · 1024-DIM",
+                "line1": "EMBEDDINGS ON DEMAND",
+                "line2": "1024 DIMENSIONS · 100 LANGUAGES",
+                "description": "Multilingual embeddings served in pure Rust. OpenAI `/v1/embeddings` compatible. Rerank, similarity, RAG, multilingual semantic — one endpoint, one model, 1024 dimensions.",
+                "features": {
+                    "multilingual": "100+ languages",
+                    "openai": "OpenAI compatible",
+                    "batch": "Batch up to 100 inputs",
+                    "cheap": "20× cheaper"
+                }
+            },
+            "cta": {
+                "start": "GET AN API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "tagline": {
+                "per": "bge-m3 · 1024d",
+                "price": "€0.0001 / 1k tokens",
+                "meta": "l2-normalized · mean pooling · 1024-dim"
+            },
+            "demo": {
+                "kicker": "/// EXAMPLE",
+                "title": "POST /v1/embed"
+            },
+            "usecases": {
+                "kicker": "/// USE CASES",
+                "title": "3 patterns",
+                "rag": {
+                    "title": "RAG / vector store",
+                    "desc": "Index your docs in pgvector/Qdrant/Pinecone, embed the query, top-k cosine. Multilingual FR/EN/+ direct."
+                },
+                "rerank": {
+                    "title": "SERP Rerank",
+                    "desc": "On /v1/search or your own results, embed query + snippets, re-sort by cosine. RAG accuracy +30%."
+                },
+                "dedup": {
+                    "title": "Semantic Dedup",
+                    "desc": "Cluster N near-identical documents (paraphrases, translations) into groups — no LLM, embeddings only."
+                }
+            },
+            "bottom_cta": {
+                "title": "Multilingual embeddings, 20× cheaper.",
+                "button": "START FREE"
+            },
+            "curl": {
+                "response": "# Response :"
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "title": "Try without an account",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%",
+                    "rate": "{{n}} req/s"
+                },
+                "prompt": {
+                    "tagline": "enter text — multiple inputs separated by `;`",
+                    "placeholder": "text to embed",
+                    "aria": "text to embed",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "documents": {
+            "hero": {
+                "badge": "PDF / OFFICE / HTML EXTRACTION",
+                "line1": "DOCUMENTS TO",
+                "line2": "STRUCTURED TEXT",
+                "description": "Parse PDF, Word, Excel, PowerPoint, HTML, and plain text. Clean Markdown ready for RAG ingestion. Tables preserved, sections extracted, no rendering noise.",
+                "features": {
+                    "pdf_table": "PDF Tables → Markdown",
+                    "ocr": "OCR Fallback (Scans)",
+                    "rag_ready": "RAG-Ready Output",
+                    "max_size": "20 MB Max / File"
+                }
+            },
+            "cta": {
+                "start": "GET AN API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "tagline": {
+                "per": "per document",
+                "price": "$0.002 / page",
+                "meta": "supported: pdf, docx, xlsx, pptx, html, md, txt · OCR included"
+            },
+            "demo": {
+                "kicker": "/// LIVE DEMO",
+                "title": "Try without an account"
+            },
+            "curl": {
+                "kicker": "/// QUICK START",
+                "title": "One endpoint, multi-format",
+                "comment": "Auto-detection of format via URL extension OR Content-Type header.",
+                "comment_pdf": "# Extract a PDF",
+                "comment_word": "# Extract a Word doc with table preservation",
+                "comment_html": "# Extract HTML content (cleaned, no nav/footer)"
+            },
+            "formats": {
+                "section": "SUPPORTED FORMATS",
+                "title": "7 formats · 1 endpoint",
+                "pdf": "tables + OCR fallback",
+                "docx": "Word styles preserved",
+                "xlsx": "sheets → markdown tables",
+                "pptx": "slides → sections",
+                "html": "cleaned, no nav/ads",
+                "md": "sanitized passthrough",
+                "txt": "UTF-8, encoding detection",
+                "csv": "preview + per-column stats"
+            },
+            "schema": {
+                "kicker": "/// RESPONSE SCHEMA",
+                "title": "Response Schema"
+            },
+            "pricing": {
+                "title": "Per-page pricing",
+                "pdf_pages": "PDF/DOCX/PPTX pages counted individually",
+                "excel_sheet": "1 Excel sheet = 1 page",
+                "html_md_txt": "HTML/MD/TXT = flat 1-page fee",
+                "ocr_included": "OCR included (no extra fee)",
+                "max_size": "20 MB max per file"
+            },
+            "bottom_cta": {
+                "title": "Build a knowledge base, fast.",
+                "description": "Ingest contracts, reports, manuals, policies — get clean markdown ready for vector indexing or LLM chat.",
+                "button": "START FREE"
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "blurb": "Try the API live, no account needed. Strict IP rate-limit, capped demo.",
+                "meta": {
+                    "cost": "{{price}}",
+                    "p50": "p50 {{ms}} ms",
+                    "p99": "p99 {{ms}} ms",
+                    "sla": "SLA {{pct}}%"
+                },
+                "prompt": {
+                    "tagline": "enter a document URL — or `--format text`",
+                    "placeholder": "https://example.com/doc.pdf",
+                    "aria": "document URL",
+                    "run": "run",
+                    "running": "…streaming"
+                }
+            }
+        },
+        "monitor": {
+            "hero": {
+                "badge": "URL MONITORING + WEBHOOK",
+                "line1": "WATCH THE WEB",
+                "line2": "WEBHOOK ON CHANGE",
+                "description": "Create a monitor on any URL/query/domain map. The scheduler polls in background, diffs against the previous snapshot, fires your webhook with the change payload. Retry 5x backoff 1/2/4/8/16 min if webhook fails.",
+                "features": {
+                    "kinds": "Scrape · Search · Map",
+                    "diff": "Canonical structural diff",
+                    "webhook": "Webhook retry 5x",
+                    "freq": "Configurable frequency"
+                }
+            },
+            "cta": {
+                "start": "GET AN API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "tagline": {
+                "per": "scheduler 60s tick",
+                "price": "$0.0005 / tick",
+                "meta": "canonical hash · signals diff · webhook hmac signature"
+            },
+            "demo": {
+                "kicker": "/// EXAMPLE",
+                "title": "POST /v1/monitor"
+            },
+            "usecases": {
+                "kicker": "/// USE CASES",
+                "title": "3 patterns",
+                "pricing": {
+                    "title": "Pricing Watch",
+                    "desc": "Track a competitor's pricing page. Tick every hour. Slack notification as soon as a price changes."
+                },
+                "serp": {
+                    "title": "SERP Watch",
+                    "desc": "Monitor a Google query. Get alerted when a new site enters the top 10 for your keywords. Ideal for SEO ops."
+                },
+                "feed": {
+                    "title": "Auto News Feed",
+                    "desc": "Map on a publisher site. Webhook fires when a new article appears -> push directly to Slack/Discord/RSS feed."
+                }
+            },
+            "bottom_cta": {
+                "title": "Watch the web. Get notified on change.",
+                "button": "START FREE"
+            },
+            "curl": {
+                "request": "Request:",
+                "response": "Response:"
+            }
+        },
+        "connectors": {
+            "hero": {
+                "badge": "AUTO EXPORT",
+                "line1": "PUSH YOUR DATA",
+                "line2": "ANYWHERE YOU WANT",
+                "description": "Connect your scraping, mapping, and crawl jobs to your preferred destinations. S3, Google Cloud Storage, Google Sheets, Supabase, or custom webhooks. AES-256-GCM encryption of credentials.",
+                "features": {
+                    "s3": "Amazon S3",
+                    "gcs": "Google Cloud Storage",
+                    "sheets": "Google Sheets",
+                    "supabase": "Supabase",
+                    "webhook": "Custom Webhooks",
+                    "encrypted": "Encrypted Credentials"
+                }
+            },
+            "cta": {
+                "start": "CREATE A CONNECTOR",
+                "docs": "READ THE DOCS"
+            },
+            "destinations": {
+                "kicker": "/// SUPPORTED DESTINATIONS",
+                "title": "EXPORT TO",
+                "used_by": "Used by"
+            },
+            "destinations_items": {
+                "s3": {
+                    "title": "Amazon S3",
+                    "desc": "AWS cloud storage. Bucket, prefix, region configuration.",
+                    "endpoint": "/v1/connectors",
+                    "useCase": "Batch jobs (leads, maps, crawl)"
+                },
+                "gcs": {
+                    "title": "Google Cloud Storage",
+                    "desc": "GCP alternative to S3. Same API, different provider.",
+                    "endpoint": "/v1/connectors",
+                    "useCase": "Batch jobs"
+                },
+                "sheets": {
+                    "title": "Google Sheets",
+                    "desc": "Direct export to spreadsheets. Perfect for tracking.",
+                    "endpoint": "/v1/connectors",
+                    "useCase": "Leads, monitoring"
+                },
+                "supabase": {
+                    "title": "Supabase",
+                    "desc": "PostgreSQL database. Direct insert via secure webhook.",
+                    "endpoint": "/v1/connectors",
+                    "useCase": "Structured data"
+                },
+                "webhook": {
+                    "title": "Custom Webhook",
+                    "desc": "Send results to your endpoint. Optional HMAC signature.",
+                    "endpoint": "/v1/connectors",
+                    "useCase": "Custom integration"
+                }
+            },
+            "how": {
+                "kicker": "/// HOW IT WORKS",
+                "title": "SIMPLE SETUP",
+                "step1": {
+                    "title": "Create a Connector",
+                    "desc": "Choose the type, give it a name, configure the parameters."
+                },
+                "step2": {
+                    "title": "Configure a Job",
+                    "desc": "When creating a job, select the destination connector."
+                },
+                "step3": {
+                    "title": "Run the Job",
+                    "desc": "Results are automatically pushed to your destination."
+                }
+            },
+            "security": {
+                "kicker": "/// SECURITY",
+                "title": "YOUR CREDENTIALS ARE PROTECTED",
+                "encryption": {
+                    "title": "Encryption",
+                    "desc": "AES-256-GCM with BYOK master key. Your credentials are never stored in plain text."
+                },
+                "isolation": {
+                    "title": "Isolation",
+                    "desc": "Each organization has its own connectors. No sharing between clients."
+                },
+                "validation": {
+                    "title": "Validation",
+                    "desc": "Connection test before saving. Write permission validation."
+                }
+            },
+            "usecases": {
+                "kicker": "/// USE CASES",
+                "title": "WHAT TYPE OF DATA?",
+                "items": {
+                    "leads": {
+                        "title": "Leads Data",
+                        "desc": "Export generated leads to Sheets or S3",
+                        "endpoint": "/v1/leads/jobs"
+                    },
+                    "maps": {
+                        "title": "Maps POIs",
+                        "desc": "Extracted points of interest list",
+                        "endpoint": "/v1/maps/jobs"
+                    },
+                    "crawl": {
+                        "title": "Crawl Results",
+                        "desc": "Scraped pages in structured format",
+                        "endpoint": "/v1/crawl/stream"
+                    },
+                    "realtime": {
+                        "title": "Real-time",
+                        "desc": "Receive data as soon as it's available",
+                        "endpoint": "Instant Webhook"
+                    },
+                    "archive": {
+                        "title": "Archiving",
+                        "desc": "Long-term storage in S3/GCS",
+                        "endpoint": "Auto-push after job"
+                    },
+                    "collab": {
+                        "title": "Collaboration",
+                        "desc": "Share via Google Sheets with your team",
+                        "endpoint": "Real-time updates"
+                    }
+                }
+            }
+        },
+        "write_rephrase": {
+            "hero": {
+                "badge": "WRITE & REPHRASE API",
+                "line1": "GRAMMAR · STYLE · TONE",
+                "line2": "PARAPHRASE · SIMPLIFY · CONDENSE",
+                "description": "Fix grammar, adjust style (academic, business, casual, simple, concise) and tone. Rephrase with 6 styles × 5 tones. Translation + rewriting in one pass. SSE streaming, batch up to 50, 24h cache.",
+                "features": {
+                    "grammar": "Grammar + fluency",
+                    "styles": "6 styles × 5 tones",
+                    "translate": "Translate + rewrite",
+                    "streaming": "SSE streaming",
+                    "batch": "Batch up to 50",
+                    "cache": "Free 24h cache"
+                }
+            },
+            "cta": {
+                "start": "GET AN API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "tagline": {
+                "per": "RootAccess Write & Rephrase",
+                "price": "$0.005 / 1k chars",
+                "competitor": "DeepL Write · $0.02 / 1k chars",
+                "value": "4× cheaper · no subscription"
+            },
+            "comparison": {
+                "kicker": "/// COMPARISON",
+                "title": "WRITE VS REPHRASE",
+                "write": {
+                    "desc": "Fix and adapt existing style/tone",
+                    "grammar": "Fix grammar",
+                    "style": "Adjust style (6 options)",
+                    "tone": "Adjust tone (5 options)",
+                    "keep": "Preserve original meaning"
+                },
+                "rephrase": {
+                    "desc": "Complete text reformulation",
+                    "paraphrase": "Paraphrase the text",
+                    "simplify": "Simplify language",
+                    "condense": "Condense content",
+                    "adapt": "Adapt to target audience"
+                }
+            },
+            "playground": {
+                "kicker": "/// LIVE DEMO",
+                "title": "Try without an account"
+            },
+            "example": {
+                "kicker": "/// EXAMPLE",
+                "title": "POST /v1/rephrase",
+                "note": "Use mode=\"write\" for correction, mode=\"rephrase\" (default) for reformulation"
+            },
+            "usecases": {
+                "kicker": "/// USE CASES",
+                "title": "USE CASES",
+                "blogging": {
+                    "title": "Blogging",
+                    "desc": "SEO-optimized articles, unique style"
+                },
+                "kb": {
+                    "title": "Knowledge Base",
+                    "desc": "Clear technical documentation"
+                },
+                "multilingual": {
+                    "title": "Multilingual",
+                    "desc": "Cultural adaptation + translation"
+                },
+                "marketing": {
+                    "title": "Marketing",
+                    "desc": "Impactful copies, A/B testing"
+                },
+                "integration": {
+                    "title": "Integration",
+                    "desc": "Automated pipeline, batch"
+                }
+            }
+        },
+        "transcript": {
+            "hero": {
+                "badge": "VIDEO TRANSCRIPT",
+                "line1": "VIDEO → STRUCTURED TEXT",
+                "line2": "WITH TIMESTAMPS",
+                "description": "Transcribe YouTube, Dailymotion, Vimeo and other video platforms in one HTTP call. No YouTube Data API key, no per-video quota, no headless browser. Auto-generated + user-provided captions, multi-language, per-segment timestamps.",
+                "features": {
+                    "no_key": "No YouTube API key",
+                    "timestamps": "Per-segment timestamps",
+                    "multilang": "Multi-language",
+                    "failsafe": "Fail = no charge"
+                }
+            },
+            "cta": {
+                "start": "GET AN API KEY",
+                "docs": "READ THE DOCS"
+            },
+            "tagline": {
+                "per": "watch · shorts · youtu.be",
+                "price": "$0.0015 / video",
+                "meta": "timestamps · full_text · fail no charge"
+            },
+            "demo": {
+                "kicker": "/// EXAMPLE",
+                "title": "POST /v1/transcript"
+            },
+            "usecases": {
+                "kicker": "/// USE CASES",
+                "title": "3 patterns",
+                "rag": {
+                    "title": "Video → RAG",
+                    "desc": "Index all videos from a channel into pgvector. Each segment carries its timestamp — citations deep-link into the source video."
+                },
+                "summary": {
+                    "title": "Auto Summary",
+                    "desc": "Pipe full_text into /v1/answer with a system prompt for highlights, TL;DR, or chaptered summary with timestamps."
+                },
+                "translate": {
+                    "title": "Multi-language Subtitles",
+                    "desc": "Chain transcript + /v1/translate to produce subtitles in 30 languages from an original English video."
+                }
+            },
+            "schema": {
+                "kicker": "/// RESPONSE SCHEMA",
+                "title": "Response schema"
+            },
+            "curl": {
+                "request": "Request:",
+                "response": "Response:"
+            },
+            "bottom_cta": {
+                "title": "One video. One call. One structured transcript.",
+                "button": "START FREE"
+            },
+            "playground": {
+                "title": "Try it live"
+            }
+        }
+    },
+    "use_cases": {
+        "lead_generation": {
+            "hero": {
+                "badge": "USE CASE",
+                "title": "Automated lead generation\nwith web data",
+                "description": "Find, enrich and monitor B2B prospects using real-time web data. No manual prospecting.",
+                "cta_primary": "START FREE",
+                "cta_secondary": "SEE DOCS"
+            },
+            "why": {
+                "section": "WHY ROOTACCESS",
+                "title": "Why automate lead gen with RootAccess",
+                "points": {
+                    "fresh": {
+                        "title": "Always fresh",
+                        "desc": "Real-time web data, not stale databases"
+                    },
+                    "exclusive": {
+                        "title": "Exclusive contacts",
+                        "desc": "Discover contacts competitors miss"
+                    },
+                    "local": {
+                        "title": "Local expertise",
+                        "desc": "Country-specific extraction (SIRET, VAT, etc.)"
+                    },
+                    "monitor": {
+                        "title": "Continuous monitoring",
+                        "desc": "Track company changes over time"
+                    }
+                }
+            },
+            "data": {
+                "section": "DATA POINTS",
+                "title": "What you can extract",
+                "description": "Comprehensive company and contact data from public web sources",
+                "bullet1": "Company name, address, SIRET/SIREN, VAT",
+                "bullet2": "Decision-maker emails, phones, LinkedIn profiles",
+                "bullet3": "Tech stack, brand identity, social media"
+            },
+            "workflow": {
+                "title": "How it works",
+                "steps": {
+                    "discover": {
+                        "title": "1. Discover",
+                        "desc": "Find target companies via search + maps"
+                    },
+                    "extract": {
+                        "title": "2. Extract",
+                        "desc": "Crawl sites and extract contacts"
+                    },
+                    "sync": {
+                        "title": "3. Sync",
+                        "desc": "Export to your CRM or webhook"
+                    }
+                }
+            },
+            "banner": {
+                "usp1": "Real-time discovery",
+                "usp2": "AI-powered enrichment",
+                "usp3": "CRM-ready export"
+            },
+            "cta_bottom": {
+                "title": "Start generating leads",
+                "description": "Get €2 free credits. No credit card. Find your next customer today.",
+                "button": "GET STARTED"
+            }
+        },
+        "seo_teams": {
+            "hero": {
+                "badge": "USE CASE",
+                "title": "SEO monitoring\nfor modern teams",
+                "description": "Track rankings, monitor competitors, audit pages — all through one API.",
+                "cta_key": "FREE API KEY",
+                "cta_playbook": "VIEW PLAYBOOK"
+            },
+            "workflow": {
+                "title": "SEO workflow automation",
+                "cards": {
+                    "audit": "Page audit",
+                    "audit_desc": "Scrape and analyze any page for SEO health",
+                    "competitor": "Competitor monitor",
+                    "competitor_desc": "Track competitor content changes",
+                    "gap": "Gap analysis",
+                    "gap_desc": "Find keywords and topics you're missing",
+                    "tool": "Tool integration",
+                    "tool_desc": "Connect via API to your SEO stack",
+                    "custom": "Custom reports",
+                    "custom_desc": "Build automated SEO dashboards",
+                    "presales": "Pre-sales research",
+                    "presales_desc": "Research prospects before outreach"
+                }
+            },
+            "comparison": {
+                "bad": "Without RootAccess",
+                "good": "With RootAccess",
+                "items": {
+                    "bad1": "Manual page checking",
+                    "bad2": "Weekly snapshots",
+                    "bad3": "Scattered tools",
+                    "good1": "Automated page monitoring",
+                    "good2": "Real-time alerts",
+                    "good3": "Unified API"
+                }
+            },
+            "export": {
+                "title": "Export options",
+                "description": "Get your data in multiple formats",
+                "filename": "seo-report",
+                "format_mode": "JSON / CSV",
+                "output_label": "Output format",
+                "status": "Ready"
+            },
+            "playbook": {
+                "title": "SEO Playbook",
+                "cta": "Download playbook"
+            },
+            "cta_bottom": {
+                "title": "Start monitoring your SEO",
+                "description": "Get €2 free credits. No credit card. Track what matters.",
+                "button": "GET STARTED"
+            }
+        },
+        "competitor_intelligence": {
+            "hero": {
+                "badge": "USE CASE",
+                "title": "Competitor intelligence\nat scale",
+                "description": "Monitor competitors' pricing, content, product changes, and market positioning automatically.",
+                "cta_key": "FREE API KEY",
+                "cta_playbook": "VIEW PLAYBOOK"
+            },
+            "comparison": {
+                "title": "DIY vs RootAccess",
+                "diy": "DIY approach",
+                "zero_layer": "Zero-layer monitoring",
+                "items": {
+                    "diy1": "Manual checking",
+                    "diy2": "No change history",
+                    "diy3": "Hours per week",
+                    "llm1": "Automated monitoring",
+                    "llm2": "Full change history",
+                    "llm3": "Minutes per week"
+                }
+            },
+            "snapshot": {
+                "title": "Competitor snapshot",
+                "description": "Get a comprehensive view of any competitor's web presence",
+                "features": {
+                    "diff": "Visual diff detection",
+                    "json": "Structured JSON output"
+                }
+            },
+            "outputs": {
+                "title": "Outputs & storage",
+                "inputs": {
+                    "title": "Inputs"
+                },
+                "outputs": {
+                    "title": "Outputs"
+                },
+                "storage": {
+                    "title": "Storage"
+                }
+            },
+            "playbook": {
+                "title": "Competitor Intel Playbook",
+                "description": "Learn how to set up automated competitor monitoring",
+                "cta": "Download playbook"
+            },
+            "cta_bottom": {
+                "title": "Start monitoring competitors",
+                "description": "Get €2 free credits. No credit card. Stay ahead of the competition.",
+                "button": "GET STARTED"
+            }
+        },
+        "news_digest": {
+            "hero": {
+                "badge": "USE CASE",
+                "title": "AI-powered news digest\nfor your team",
+                "description": "Aggregate, filter and summarize news from across the web. Custom digests delivered on your schedule.",
+                "cta_key": "FREE API KEY",
+                "cta_playbook": "VIEW PLAYBOOK"
+            },
+            "developer": {
+                "title": "Developer-friendly",
+                "description": "Clean JSON output, webhook delivery, custom frequency",
+                "checks": {
+                    "dedup": "Dedup across sources",
+                    "json": "Structured JSON"
+                }
+            },
+            "io": {
+                "inputs": {
+                    "title": "Inputs"
+                },
+                "outputs": {
+                    "title": "Outputs"
+                }
+            },
+            "faq": {
+                "title": "FAQ",
+                "items": {
+                    "1": {
+                        "question": "How often can digests be delivered?",
+                        "answer": "From real-time webhooks to daily digests."
+                    },
+                    "2": {
+                        "question": "Can I filter by topic?",
+                        "answer": "Yes, use search queries and domain filters."
+                    },
+                    "3": {
+                        "question": "What languages are supported?",
+                        "answer": "News in 50+ languages with auto-translate."
+                    }
+                }
+            },
+            "playbook": {
+                "title": "News Digest Playbook",
+                "description": "Build your own AI news digest pipeline",
+                "cta": "Download playbook"
+            },
+            "cta_bottom": {
+                "title": "Build your news digest",
+                "description": "Get €2 free credits. No credit card. Stay informed automatically.",
+                "button": "GET STARTED"
+            }
+        },
+        "sales_research": {
+            "hero": {
+                "badge": "USE CASE",
+                "title": "Sales research\nautomated",
+                "description": "Research prospects, enrich leads, and prepare outreach — all through one API.",
+                "cta_key": "FREE API KEY",
+                "cta_playbook": "VIEW PLAYBOOK"
+            },
+            "data": {
+                "title": "Rich prospect data",
+                "description": "Company intelligence, tech stack, recent news, decision-maker contacts",
+                "decision": "Decision-maker emails",
+                "signals": "Buying signals"
+            },
+            "automate": {
+                "title": "Automate your workflow",
+                "steps": {
+                    "lists": {
+                        "title": "1. Import lists",
+                        "desc": "Upload target company lists"
+                    },
+                    "enrich": {
+                        "title": "2. Enrich",
+                        "desc": "Auto-enrich with web data"
+                    },
+                    "outreach": {
+                        "title": "3. Outreach",
+                        "desc": "Export enriched contacts"
+                    }
+                }
+            },
+            "playbook": {
+                "title": "Sales Research Playbook",
+                "cta": "Download playbook"
+            },
+            "cta_bottom": {
+                "title": "Start researching faster",
+                "description": "Get €2 free credits. No credit card. Close more deals.",
+                "button": "GET STARTED"
+            }
+        },
+        "market_monitoring": {
+            "hero": {
+                "badge": "USE CASE",
+                "title": "Market monitoring\nin real-time",
+                "description": "Track market trends, competitor moves, and industry changes as they happen.",
+                "cta_key": "FREE API KEY",
+                "cta_playbook": "VIEW PLAYBOOK"
+            },
+            "output": {
+                "title": "Real-time market data",
+                "description": "Get structured market intelligence delivered to your webhook"
+            },
+            "strategy": {
+                "title": "Market monitoring strategy",
+                "cta": "View strategy"
+            },
+            "comparison": {
+                "bad": "Traditional monitoring",
+                "good": "With RootAccess",
+                "items": {
+                    "bad1": "Manual research",
+                    "bad2": "Weekly reports",
+                    "bad3": "Reactive only",
+                    "good1": "Automated monitoring",
+                    "good2": "Real-time alerts",
+                    "good3": "Proactive insights"
+                }
+            },
+            "faq": {
+                "title": "FAQ",
+                "items": {
+                    "1": {
+                        "question": "What can I monitor?",
+                        "answer": "Any public web page, search results, social media, news."
+                    },
+                    "2": {
+                        "question": "How frequent are checks?",
+                        "answer": "As frequent as every 60 seconds."
+                    }
+                }
+            },
+            "cta_bottom": {
+                "title": "Start monitoring the market",
+                "description": "Get €2 free credits. No credit card. Never miss a market shift.",
+                "button": "GET STARTED"
+            }
+        },
+        "web_data_rag": {
+            "hero": {
+                "badge": "USE CASE",
+                "title": "Web data RAG\nfor knowledge workers",
+                "description": "Build RAG pipelines with fresh web data. Search, scrape, embed and answer — all through one API.",
+                "cta_key": "FREE API KEY",
+                "cta_playbook": "VIEW PLAYBOOK"
+            },
+            "gap": {
+                "title": "Bridging the data gap",
+                "cards": {
+                    "cutoff": {
+                        "title": "Knowledge cutoff",
+                        "desc": "LLMs only know training data"
+                    },
+                    "infra": {
+                        "title": "Infrastructure complexity",
+                        "desc": "Orchestrating multiple APIs is hard"
+                    },
+                    "token": {
+                        "title": "Token costs",
+                        "desc": "Dirty HTML inflates LLM costs"
+                    },
+                    "arms": {
+                        "title": "Arms race",
+                        "desc": "Anti-bot measures block scrapers"
+                    }
+                }
+            },
+            "interface": {
+                "title": "Unified interface",
+                "inputs": "Natural language queries",
+                "features": {
+                    "unified": "One API",
+                    "unified_desc": "Search, scrape, embed in one call",
+                    "fresh": "Fresh data",
+                    "fresh_desc": "Real-time web data, not stale corpus",
+                    "output": "Clean output",
+                    "output_desc": "LLM-optimized markdown"
+                }
+            },
+            "architecture": {
+                "title": "Architecture",
+                "steps": {
+                    "1": {
+                        "title": "1. Search",
+                        "desc": "Find relevant web pages"
+                    },
+                    "2": {
+                        "title": "2. Scrape",
+                        "desc": "Extract clean content"
+                    },
+                    "3": {
+                        "title": "3. Embed & Answer",
+                        "desc": "Generate answers with citations"
+                    }
+                }
+            },
+            "demo": {
+                "live": "Live demo",
+                "tabs": {
+                    "json": "JSON",
+                    "markdown": "Markdown"
+                },
+                "example": {
+                    "markdown": "Example answer in markdown format"
+                }
+            },
+            "playbook": {
+                "title": "Web RAG Playbook",
+                "description": "Build production RAG pipelines with web data",
+                "cta": "Download playbook"
+            },
+            "cta_bottom": {
+                "title": "Start building RAG pipelines",
+                "description": "Get €2 free credits. No credit card. Give your LLMs fresh data.",
+                "button": "GET STARTED"
+            }
+        }
+    },
+    "company_page": {
+        "hero": {
+            "title": "We are RootAccess",
+            "subtitle": "Building the standard web access layer for AI agents",
+            "vision": "A world where every AI agent has reliable, structured, and affordable access to the web.",
+            "cta_primary": "START FREE",
+            "cta_secondary": "VIEW DOCS"
+        },
+        "nav": {
+            "thesis": "Thesis",
+            "problem": "Problem",
+            "stack": "Stack",
+            "principles": "Principles",
+            "moment": "Moment",
+            "roadmap": "Roadmap",
+            "values": "Values"
+        },
+        "thesis": {
+            "title": "Our thesis",
+            "subtitle": "AI agents need a web access layer",
+            "desc": "Just as Stripe built the payment layer and Twilio built the communication layer, RootAccess is building the web access layer for AI agents.",
+            "points": {
+                "access": {
+                    "title": "Universal access",
+                    "desc": "Every agent needs to search, scrape, and understand web content"
+                },
+                "understanding": {
+                    "title": "Deep understanding",
+                    "desc": "Raw HTML is not intelligence. Agents need clean, structured data."
+                },
+                "control": {
+                    "title": "Full control",
+                    "desc": "No middleman. No wrapper tax. Direct access to the web."
+                }
+            }
+        },
+        "problem": {
+            "title": "The problem",
+            "subtitle": "Web access for AI is broken",
+            "cards": {
+                "fragility": {
+                    "title": "Fragility",
+                    "desc": "Browser automation crashes silently"
+                },
+                "cost": {
+                    "title": "Cost",
+                    "desc": "Wrapper APIs charge 300%+ markup"
+                },
+                "complexity": {
+                    "title": "Complexity",
+                    "desc": "Orchestrating 5+ APIs per query"
+                },
+                "latency": {
+                    "title": "Latency",
+                    "desc": "Multiple network hops slow agents down"
+                }
+            }
+        },
+        "stack": {
+            "title": "Our stack",
+            "subtitle": "Metal-native, Rust-powered",
+            "desc": "We rewrote the entire stack from scratch. No Chrome, no Python, no bloated containers.",
+            "layers": {
+                "search": {
+                    "desc": "Multi-engine search with zero-copy Rust pipeline"
+                },
+                "scrape": {
+                    "desc": "JS rendering via optimized Rust engine"
+                },
+                "crawler": {
+                    "desc": "Recursive crawling with streaming webhooks"
+                },
+                "map": {
+                    "desc": "Parallel URL discovery via sitemap + BFS"
+                },
+                "youtube": {
+                    "desc": "Direct binary parsing, no Selenium"
+                },
+                "documents": {
+                    "desc": "PDF/Office parsing with auto OCR"
+                },
+                "maps": {
+                    "desc": "Google Maps POI extraction at scale"
+                },
+                "route": {
+                    "desc": "Zero-shot classification via embeddings"
+                },
+                "mcp": {
+                    "desc": "MCP server exposing all APIs as tools"
+                },
+                "answer": {
+                    "desc": "RAG pipeline with streaming, citations, structured output"
+                }
+            }
+        },
+        "principles": {
+            "title": "Our principles",
+            "subtitle": "What guides every decision",
+            "cards": {
+                "reliability": {
+                    "title": "Reliability",
+                    "desc": "99.9% SLA. Every endpoint. Every day."
+                },
+                "verifiability": {
+                    "title": "Verifiability",
+                    "desc": "Every answer comes with sources you can check."
+                },
+                "joy": {
+                    "title": "Developer joy",
+                    "desc": "One key. One API. Predictable JSON. No SDK lock-in."
+                }
+            }
+        },
+        "moment": {
+            "title": "Our moment",
+            "subtitle": "Why now?",
+            "desc": "Three convergences make RootAccess the right product at the right time.",
+            "cards": {
+                "llms": {
+                    "title": "LLMs need the web",
+                    "desc": "Knowledge cutoffs and hallucinations are the #1 barrier to production AI."
+                },
+                "realtime": {
+                    "title": "Real-time is mandatory",
+                    "desc": "Users expect current data. Batch processing is no longer acceptable."
+                },
+                "enterprise": {
+                    "title": "Enterprise is ready",
+                    "desc": "CFOs are questioning $19+/month per-seat wrappers. Usage-based pricing wins."
+                }
+            }
+        },
+        "roadmap": {
+            "title": "Roadmap",
+            "subtitle": "What's coming",
+            "desc": "We're just getting started. Here's what we're building next."
+        },
+        "values": {
+            "title": "Our values",
+            "subtitle": "How we build"
+        },
+        "cta_bottom": {
+            "title": "Join us",
+            "subtitle": "Build the future of web access for AI",
+            "desc": "€2 free credits. No credit card. Start building today.",
+            "primary": "START FREE",
+            "secondary": "READ THE DOCS"
+        }
+    },
+    "legal_pages": {
+        "privacy": {
+            "title": "Privacy Policy",
+            "subtitle": "How we handle your data",
+            "footer_badge": "Updated",
+            "sections": {
+                "collection": {
+                    "title": "Data collection",
+                    "content": "We collect only the data necessary to provide our API services. This includes API usage metrics, account information, and billing data."
+                },
+                "usage": {
+                    "title": "Data usage",
+                    "content": "Your data is used exclusively to operate and improve our services. We never sell your data to third parties."
+                },
+                "retention": {
+                    "title": "Data retention",
+                    "content": "We retain your data for as long as your account is active. You can request deletion at any time."
+                },
+                "security": {
+                    "title": "Security",
+                    "content": "All data is encrypted in transit and at rest. We follow industry best practices for API security."
+                },
+                "gdpr": {
+                    "title": "GDPR compliance",
+                    "content": "We are fully GDPR compliant. Your data is processed on servers within the EU."
+                }
+            }
+        },
+        "terms": {
+            "title": "Terms of Service",
+            "subtitle": "Terms governing your use of RootAccess",
+            "last_update": "Last updated",
+            "footer_note": "By using RootAccess, you agree to these terms.",
+            "sections": [
+                {
+                    "title": "Acceptance of Terms",
+                    "content": "By accessing or using RootAccess services, you agree to be bound by these Terms of Service."
+                },
+                {
+                    "title": "Use of Service",
+                    "content": "You agree to use RootAccess services only for lawful purposes and in accordance with these terms."
+                },
+                {
+                    "title": "API Usage",
+                    "content": "API keys are personal and non-transferable. You are responsible for all activity under your API key."
+                },
+                {
+                    "title": "Billing",
+                    "content": "You agree to pay all charges associated with your account. Prices are per successful request unless otherwise noted."
+                },
+                {
+                    "title": "Limitation of Liability",
+                    "content": "RootAccess is not liable for any indirect damages arising from the use of our services."
+                }
+            ]
+        },
+        "sla": {
+            "title": "Service Level Agreement",
+            "subtitle": "Our commitment to uptime and performance",
+            "uptime_guarantee": "99.9% monthly uptime guarantee",
+            "uptime_desc": "We guarantee 99.9% API uptime measured monthly across all endpoints.",
+            "maintenance": "Maintenance windows",
+            "maintenance_desc": "Planned maintenance is scheduled during off-peak hours with 48h notice.",
+            "metrics": {
+                "uptime": "Uptime guarantee",
+                "uptime_desc": "99.9% monthly availability for all core API endpoints",
+                "latency": "Latency guarantee",
+                "latency_desc": "p50 < 500ms for search and scrape endpoints",
+                "support": "Support response",
+                "support_desc": "Critical issues responded to within 1 hour"
+            }
+        },
+        "cookie": {
+            "title": "Cookie Policy",
+            "content": "We use essential cookies for authentication and security. No tracking cookies are used."
+        }
+    },
+    "resource_pages": {
+        "status": {
+            "title": "System Status",
+            "all_operational": "All systems operational",
+            "services_title": "Services",
+            "regions_title": "Regions",
+            "uptime_global": "Global uptime",
+            "latency": "Latency",
+            "last_update": "Last updated",
+            "sota_active": "SOTA Active",
+            "sota_desc": "All systems running at peak performance",
+            "operational": "Operational",
+            "degraded": "Degraded",
+            "down": "Down",
+            "network_error": "Network error — last check failed",
+            "no_data": "No data yet.",
+            "section_core": "Core APIs",
+            "section_advanced": "AI & Content",
+            "section_platform": "Platform",
+            "endpoints": {
+                "answer": "Answer API",
+                "search": "Web Search API",
+                "scrape": "Scraper API",
+                "crawl": "Crawler API",
+                "map": "Map API",
+                "maps": "Google Maps API",
+                "documents": "Documents API",
+                "transcript": "YouTube Transcript API",
+                "route": "Smart Router",
+                "translate": "Translate API",
+                "rephrase": "Write / Rephrase API",
+                "embed": "Embeddings API",
+                "brand": "Brand Identity API",
+                "diff": "Diff API",
+                "batch": "Batch API",
+                "monitor": "Monitor API",
+                "lead_gen": "Lead Generation API",
+                "auth": "Auth Service",
+                "dashboard": "Dashboard",
+                "mcp": "MCP Server"
+            },
+            "regions": {
+                "eu_west": "EU-West (Paris)",
+                "us_east": "US-East (Virginia)",
+                "us_west": "US-West (Oregon)",
+                "ap_east": "AP-East (Tokyo)"
+            }
+        },
+        "assets": {
+            "title": "Brand Assets",
+            "subtitle": "Logos, colors, and brand guidelines",
+            "logo": "Logo",
+            "palette": "Color palette",
+            "typo": "Typography",
+            "typo_desc": "Our font stack",
+            "signature": "Brand signature",
+            "slogan": "No middleman. Just metal.",
+            "font_primary": "Primary font",
+            "font_code": "Code font"
+        }
+    },
+    "landing_v2": {
+        "hero": {
+            "kicker": "the web access standard for ai agents",
+            "title_a": "Web access",
+            "title_b": "for AI agents.",
+            "title_c_em": "The widest.",
+            "title_d": "The cheapest.",
+            "subtitle": "Web Answer, Search, Scrape, Maps, MCP, Smart Router — pay-as-you-go. No subscription, no wrapper tax. €2 free credit, no card.",
+            "cta_primary": "> start --free 2€",
+            "cta_ghost": "$ man rootaccess",
+            "phase_planning": "planning",
+            "phase_searching": "web search",
+            "phase_drafting": "drafting",
+            "phase_done": "done",
+            "example_query": "who won the F1 2025 championship?",
+            "response_answer": "Lando Norris won the 2025 championship with a 23-point lead over Verstappen, after a season that went down to the wire in Abu Dhabi.",
+            "sources_label": "sources",
+            "metric_latency": "latency",
+            "metric_cost": "cost",
+            "metric_tokens": "tokens",
+            "core_tagline": "One free MCP server. 16 supercharged APIs. Zero friction.",
+            "core_hint_idle": "hover the cube",
+            "core_hint_active": "16 apis connected",
+            "core_legend_mcp": "model context protocol server · free",
+            "constellation_kicker": "// 16 apis · one key · pay-as-you-go",
+            "constellation_title_a": "Everything your AI agents need to",
+            "constellation_title_b_em": "touch the web",
+            "constellation_title_c": "in one bearer token."
+        },
+        "cost": {
+            "kicker": "// pricing innovation",
+            "title_a": "The 4 pillars",
+            "title_b_em": "cheapest API",
+            "title_c": "on the market.",
+            "pillar_01_title": "PAY-AS-YOU-GO",
+            "pillar_01_kicker": "No subscription, no minimum.",
+            "pillar_01_body": "Most competitors charge $19+/month before your first call. We charge €0.0005 for your first scrape — and stop when you stop calling.",
+            "pillar_02_title": "24H FREE CACHE",
+            "pillar_02_kicker": "Same query, same params → free.",
+            "pillar_02_body": "Built-in cache on Maps, scrape, search. The more your agents repeat queries, the less RootAccess costs. No setup, no markup, no opt-in.",
+            "pillar_03_title": "BYOK PASS-THROUGH",
+            "pillar_03_kicker": "Free pass-through (€0.00) vs €0.0050 bundled.",
+            "pillar_03_body": "Bring your own Anthropic / OpenAI / Cerebras / Groq / Google Gemini key. Pure pass-through — we charge nothing for routing your key. You pay your provider directly on their dashboard.",
+            "pillar_04_title": "SMART ROUTER",
+            "pillar_04_kicker": "$0.0001 per intent classification.",
+            "pillar_04_body": "Our embeddings-based router chooses which API to call. Avoids unnecessary calls. Real 40-60% reduction on multi-intent agent traffic.",
+            "calc_title": "// monthly cost simulator",
+            "calc_volume": "Volume / month",
+            "calc_volume_unit": "req",
+            "calc_workload": "Workload",
+            "workload_agent_rag_label": "Agent RAG",
+            "workload_agent_rag_desc": "answer + scrape + route",
+            "workload_scrape_label": "Scrape pipeline",
+            "workload_scrape_desc": "scrape + crawl + map + documents",
+            "workload_mixed_label": "Mixed",
+            "workload_mixed_desc": "answer + scrape + maps + docs",
+            "calc_row_standard": "RootAccess (Standard)",
+            "calc_row_byok": "RootAccess (BYOK pass-through)",
+            "calc_row_firecrawl": "Firecrawl (Pro plan)*",
+            "calc_row_tavily": "Tavily + Perplexity stack*",
+            "calc_savings": "SAVINGS vs cheapest",
+            "calc_disclaimer": "* public pricing snapshot, May 2026",
+            "calc_cta": "> start · 2€ free"
+        },
+        "apis": {
+            "kicker": "// 16 primitives",
+            "title_a": "Everything your AI agents need to touch the web —",
+            "title_b_em": "in one bearer token.",
+            "description": "16 paid endpoints + a free MCP server. Composable, idempotent, streaming-first. No SDK lock-in: pure HTTP + SSE."
+        },
+        "comparison": {
+            "kicker": "// face-off",
+            "title_a": "Same primitives.",
+            "title_b_em": "Lower bill.",
+            "description": "Pricing snapshots from competitors' public pages, May 2026. Choose the incumbent:",
+            "table_feature": "Feature",
+            "footer_note": "// public pricing snapshots · May 2026 · prices may change. Table updated quarterly.",
+            "full_cta": "full comparison →"
+        },
+        "byok": {
+            "kicker": "// byok pass-through",
+            "title_a": "Your provider key.",
+            "title_b_em": "Our pass-through.",
+            "title_c": "Free routing.",
+            "body": "Bring your existing Anthropic, OpenAI, Cerebras, Groq or Google Gemini key. RootAccess acts as a pure pass-through — we handle auth, rate-limiting, retries, SSE phasing — and we take zero routing fee (€0.00 per call) instead of €0.0045 bundled. You keep the entire spread.",
+            "math_title": "// example: 100,000 calls / month",
+            "math_bundled": "Bundled tier (€0.0045)",
+            "math_byok": "BYOK pass-through (Free)",
+            "math_savings": "You keep",
+            "tile_bundled_label": "Bundled tier",
+            "tile_bundled_foot": "provider cost included",
+            "tile_byok_badge": "BYOK",
+            "tile_byok_label": "Pass-through",
+            "tile_byok_foot": "+ provider invoice",
+            "savings_label": "You save",
+            "flow_head": "// data flow",
+            "register_cta": "register your key →",
+            "flow_providers": "your providers",
+            "flow_gateway_fee": "Free routing (€0.00)",
+            "flow_gateway_label": "RootAccess",
+            "flow_gateway_sub": "pass-through gateway",
+            "flow_agent": "your agent / app",
+            "flow_invoice_byok": "provider invoice (you pay)",
+            "flow_invoice_ra": "RA invoice €0.00",
+            "flow_note": "The pass-through is free. You pay your provider directly. No markup, no hidden fees, no commitment.",
+            "tiles_head": "// cost breakdown",
+            "cta": "register your key →"
+        },
+        "stack": {
+            "title_a": "One bearer token.",
+            "title_b_em": "16 APIs.",
+            "title_c": "Zero friction.",
+            "badge_latency": "Latency",
+            "badge_cache": "Cache",
+            "badge_uptime": "Uptime",
+            "badge_cost": "Cost"
+        },
+        "mcp": {
+            "kicker": "MCP Server · free · no markup",
+            "title_a": "17 tools, any MCP client.",
+            "title_b_em": "Free routing.",
+            "body": "Exposes all RootAccess APIs as MCP tools. Compatible with Claude Desktop, Cursor, Windsurf, Goose, Continue, and any MCP client. No markup on API calls — you pay the same per-request rate as the HTTP API.",
+            "point_1": "Zero markup on tool calls.",
+            "point_2": "Auto-discovery — clients see all 17 tools instantly.",
+            "point_3": "Streaming responses for Web Answer and Crawl.",
+            "point_4": "Same bearer token as the HTTP API.",
+            "cta": "mcp docs →",
+            "config_path": "~/.config/claude/mcp.json",
+            "config_meta": "● minimal config",
+            "tools_label": "// available tools (17)",
+            "compat_title": "Compatible clients"
+        },
+        "cta_final": {
+            "head": "// 2€ free · no card",
+            "title": "The web access standard for AI agents.",
+            "subtitle": "One API key. 16 supercharged APIs. MCP server included. Pay-as-you-go. No subscription, no wrapper tax.",
+            "cta_primary": "> start --free 2€",
+            "cta_ghost": "$ man rootaccess",
+            "footnote": "€2 free credit · no credit card · instant API key"
+        },
+        "proof": {
+            "kicker": "// proof of concept",
+            "tab_response": "response",
+            "tab_curl": "curl"
+        },
+        "testimonials": {
+            "kicker": "// what teams are saying",
+            "title_a": "Teams shipping agents",
+            "title_b_em": "on RootAccess.",
+            "quote_1": "We replaced three vendors with a single RootAccess key. The bill dropped 64% and our agents no longer timeout on Cloudflare pages.",
+            "quote_1_name": "A. Beauvoir",
+            "quote_1_role": "Founding engineer",
+            "quote_1_company": "Indexion AI",
+            "quote_2": "BYOK passthrough is the only thing that makes pricing predictable at scale. Free routing, our Anthropic bill on the side — that's the setup.",
+            "quote_2_name": "M. Tanaka",
+            "quote_2_role": "Head of platform",
+            "quote_2_company": "Glyphwave",
+            "quote_3": "The phased SSE streaming lets us show real-time progress to users instead of a spinner. That alone justified the migration.",
+            "quote_3_name": "J. Okafor",
+            "quote_3_role": "RAG infra lead",
+            "quote_3_company": "Sublayer"
+        }
+    },
+    "tools": {
+        "scrape": {
+            "kicker": "Web Scraper · single page",
+            "blurb": "Extract a single page in one request — cleaned content, metadata, links, and structure. Fast HTTP cascade, browser fallback on tricky SPAs.",
+            "meta": {
+                "cost": "{{price}} per page",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter a URL — or use flags: --url, --format markdown|html|text, --images, --links, --stealth",
+                "placeholder": "https://stripe.com  —  or  --url … --format markdown --stealth",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "The terminal accepts the same flags as the CLI: --stream, --cache, --byok. Type `?` for contextual help."
+            },
+            "options": {
+                "title": "mouse options",
+                "format": "format",
+                "main": "main content only",
+                "main_sub": "removes nav, footer, ads (Readability cleanup)",
+                "images": "include images",
+                "images_sub": "lists image URLs detected in the page",
+                "proxy": "advanced proxy",
+                "proxy_sub": "routes through premium residential pool",
+                "stealth": "stealth mode",
+                "stealth_sub": "JS rendering + browser fingerprint — bypasses anti-bots, slower"
+            },
+            "output": {
+                "ready": "enter a URL then press Enter to start scraping",
+                "error": "execution failed",
+                "error_unknown": "unknown error"
+            }
+        },
+        "search": {
+            "kicker": "Web Search · real-time",
+            "blurb": "Real-time web search with advanced filters: type, country, language, freshness, domains. Multi-source, auto-dedup.",
+            "meta": {
+                "cost": "{{price}} per search",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter a query — or `--type news --country fr --freshness day`",
+                "placeholder": "best vector database 2025  —  or  --type news --freshness week",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Accepted flags: --type, --country, --lang, --freshness, --limit, --domains, --denoise, --expand, --cluster."
+            },
+            "options": {
+                "title": "mouse options",
+                "type": "search type",
+                "country": "country",
+                "lang": "language",
+                "freshness": "freshness",
+                "limit": "result count",
+                "page": "page",
+                "domains": "domains (csv)",
+                "denoise": "denoise",
+                "denoise_sub": "filters spam and duplicates",
+                "expand": "expand queries",
+                "expand_sub": "generates 3 variants to broaden recall",
+                "cluster": "cluster by domain",
+                "cluster_sub": "groups results by host",
+                "mode_pro": "pro mode",
+                "mode_pro_sub": "auto-enables expand + denoise + cluster"
+            },
+            "stats": {
+                "results": "results",
+                "results_short": "results",
+                "type": "type",
+                "page": "page",
+                "lang": "language",
+                "clusters": "clusters",
+                "latency": "latency"
+            }
+        },
+        "crawl": {
+            "kicker": "Web Crawler · recursive",
+            "blurb": "Recursive website crawl. Pages arrive live via stream as each URL is fetched — no blocking wait.",
+            "meta": {
+                "cost": "{{price}} per page",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter a root URL — or `--depth 3 --max 100 --stealth`",
+                "placeholder": "https://stripe.com/docs  —  or  --url … --depth 2",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Stream can be interrupted anytime: press run again to stop. Shared cache between pages."
+            },
+            "options": {
+                "title": "mouse options",
+                "depth": "max depth (1-5)",
+                "max_pages": "max pages (1-500)",
+                "format": "format",
+                "stealth": "stealth mode",
+                "stealth_sub": "browser rendering on every page, slower — useful for anti-bots"
+            },
+            "output": {
+                "ready": "enter a URL then press Enter — pages stream live"
+            },
+            "error_session": "Session expired. Reconnect to restart crawl.",
+            "error_failed": "crawl failed"
+        },
+        "map": {
+            "kicker": "Site Mapper · all URLs",
+            "blurb": "Map all URLs on a site — sitemap + recursive crawl if needed. Regex filter, optional subdomains.",
+            "meta": {
+                "cost": "{{price}} per site",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter a root URL — or `--filter ^.*/blog/ --subdomains`",
+                "placeholder": "https://stripe.com  —  or  --url … --limit 1000",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Sources: sitemap.xml prioritized, then crawl if --no-sitemap. Filter is a JavaScript regex."
+            },
+            "options": {
+                "title": "mouse options",
+                "limit": "URL limit (1-100000)",
+                "timeout": "timeout (ms)",
+                "filter": "regex filter",
+                "no_sitemap": "skip sitemap",
+                "no_sitemap_sub": "forces crawl without sitemap.xml",
+                "subdomains": "include subdomains",
+                "subdomains_sub": "broadens mapping to subdomains"
+            }
+        },
+        "transcript": {
+            "kicker": "Video Transcript · subtitles",
+            "blurb": "Extract subtitles and timestamps from a video URL. Multi-language, auto-fallback to native language.",
+            "meta": {
+                "cost": "{{price}} per video",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter a video URL — or `--lang fr`",
+                "placeholder": "https://youtube.com/watch?v=…  —  or  --url … --lang fr",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Works with most videos that have subtitles (auto or manual)."
+            },
+            "options": {
+                "title": "mouse options",
+                "lang": "subtitle language"
+            }
+        },
+        "documents": {
+            "kicker": "Document Parser · PDF, DOCX, TXT",
+            "blurb": "Parse a remote document (PDF, DOCX, TXT) into clean text or structured markdown. Preserves sections, lists and tables.",
+            "meta": {
+                "cost": "{{price}} per doc",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter a document URL — or `--format text`",
+                "placeholder": "https://example.com/whitepaper.pdf  —  or  --url … --format markdown",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "URL must be directly accessible (no auth). Auto type detection."
+            },
+            "options": {
+                "title": "mouse options",
+                "format": "output format"
+            },
+            "no_title": "untitled document"
+        },
+        "translate": {
+            "kicker": "Translation · 30+ languages",
+            "blurb": "High-quality translation in 30+ languages, with formality, context and custom glossary. Transparent cache for frequent returns.",
+            "meta": {
+                "cost": "{{price}} per 1k chars",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter text — or `--to FR --formality more`",
+                "placeholder": "Hello, how are you today?  —  or  --to FR --model quality",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Repeats are cached automatically. Glossary overrides default translation."
+            },
+            "options": {
+                "title": "mouse options",
+                "source": "source language",
+                "target": "target language",
+                "formality": "formality",
+                "model": "model",
+                "context": "context (untranslated)",
+                "glossary": "glossary"
+            },
+            "streaming": "translating…",
+            "stop": "stop",
+            "cached_instant": "Instant (cache)",
+            "error_failed": "Streaming failed. Retry."
+        },
+        "rephrase": {
+            "kicker": "Rephrase · style & tone",
+            "blurb": "Rewrite text with chosen style and tone. Also fixes spelling and grammar, optionally translates in the same pass.",
+            "meta": {
+                "cost": "{{price}} per 1k chars",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter text — or `--style business --tone friendly`",
+                "placeholder": "this is a draft email…  —  or  --style academic --to EN-US",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "5 styles × 5 tones = 25 combinations. Context stays out of the response, it's only for framing."
+            },
+            "options": {
+                "title": "mouse options",
+                "target": "target language",
+                "style": "style",
+                "tone": "tone",
+                "model": "model",
+                "context": "context (framing)"
+            },
+            "streaming": "rewriting…",
+            "stop": "stop",
+            "cached_instant": "Instant (cache)",
+            "error_failed": "rewriting failed"
+        },
+        "embed": {
+            "kicker": "Embeddings · 1024d multilingual",
+            "blurb": "1024-dimensional semantic vectors, multilingual 100+ languages. OpenAI /v1/embeddings compatible, batch up to 100 texts per call.",
+            "meta": {
+                "cost": "{{price}} per 1k tokens",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter text or multiple separated by `;`",
+                "placeholder": "vector database use cases  —  or  text 1; text 2; text 3",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Vectors comparable by cosine. Transparent cache — identical text = identical vector."
+            },
+            "options": {
+                "title": "mouse options"
+            }
+        },
+        "brand": {
+            "kicker": "Brand Identity · extract",
+            "blurb": "Extract a site's visual identity: logo, color palette, fonts, social metadata. Useful for cataloging a brand or cloning a design.",
+            "meta": {
+                "cost": "{{price}} per site",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter a URL",
+                "placeholder": "https://stripe.com  —  or  --url …",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Combined sources: HTML metadata, main CSS, JSON-LD, Open Graph. Palette is deduped."
+            },
+            "options": {
+                "title": "mouse options"
+            }
+        },
+        "diff": {
+            "kicker": "Page Diff · version compare",
+            "blurb": "Compare two versions of a page: text delta, added/removed links, metadata. Ideal for manual monitoring or archiving.",
+            "meta": {
+                "cost": "{{price}} per diff",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter the current URL — configure previous URL/content in options",
+                "placeholder": "https://example.com/blog/post  —  or  --url … --prev …",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Text diff = unified style patch. Links and metadata compared independently of text."
+            },
+            "options": {
+                "title": "mouse options",
+                "mode": "mode",
+                "prev_url": "previous URL",
+                "prev_content": "previous content (markdown)"
+            }
+        },
+        "route": {
+            "kicker": "Smart Router · zero-shot classify",
+            "blurb": "Zero-shot classification by semantic similarity. Pick the best match among candidates — for routing a query, dispatching a ticket, dispatching a job.",
+            "meta": {
+                "cost": "{{price}} per call",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter a query — configure targets in options",
+                "placeholder": "Where is my refund?  —  or  --threshold 0.7",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "If score is below threshold, result is marked low confidence — broaden targets or lower threshold."
+            },
+            "options": {
+                "title": "mouse options",
+                "targets": "candidate targets (one per line)",
+                "threshold": "threshold (0–1)"
+            }
+        },
+        "batch": {
+            "kicker": "Batch · 50 URLs parallel",
+            "blurb": "Scrape up to 50 URLs in parallel in a single call. Auto-retry on 429/5xx, individual results per URL.",
+            "meta": {
+                "cost": "{{price}} per successful URL",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "URLs separated by comma — or use the textarea for bulk",
+                "placeholder": "https://a.com, https://b.com, https://c.com",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Only successful URLs are billed. Errors detail the exact HTTP code (429, 503, etc.)."
+            },
+            "options": {
+                "title": "mouse options",
+                "format": "format",
+                "bulk": "bulk URLs (one per line, max 50 total)"
+            }
+        },
+        "monitor": {
+            "kicker": "Monitor · webhook on change",
+            "blurb": "Monitor a URL, search, or domain over time. Receive a webhook when content changes — ideal for alerting, archiving, competitive intelligence.",
+            "meta": {
+                "cost": "{{price}} per tick",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter what to monitor — configure webhook in options",
+                "placeholder": "https://stripe.com/pricing  —  or  --webhook https://…",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "HMAC-signed webhooks, 5× retry with exponential backoff (1/2/4/8/16 min). Min frequency: 60s."
+            },
+            "options": {
+                "title": "mouse options",
+                "kind": "type",
+                "webhook": "webhook URL",
+                "frequency": "frequency (seconds)"
+            },
+            "output": {
+                "ready": "enter a URL/query, configure webhook in options, then press Enter"
+            },
+            "error_failed": "monitor creation failed"
+        },
+        "maps": {
+            "kicker": "Google Maps · POI search",
+            "blurb": "Scrape Google Maps POIs by localized query — title, address, rating, phone, website, photos. Bulk via /v1/maps/jobs.",
+            "meta": {
+                "cost": "{{price}} per POI",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "enter a POI query — use options for location, limit, or bulk multi-query",
+                "placeholder": "bakery Paris 11  —  or  restaurants Lyon",
+                "aria": "command line maps",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {
+                "today": "today",
+                "requests": "requests",
+                "success": "success",
+                "errors": "errors",
+                "p50": "p50 latency",
+                "spend": "spend",
+                "now": "now",
+                "note": "Bulk launches async jobs polled every 1.5s. Clicking a POI opens a drawer with hours + reviews."
+            },
+            "options": {
+                "title": "mouse + bulk options",
+                "location": "location (filter)",
+                "limit": "max POIs per query",
+                "lang": "language (bulk)",
+                "bulk": "bulk: 1 query per line (max 100)"
+            },
+            "output": {
+                "ready": "enter a POI query then press Enter"
+            },
+            "error_failed": "search failed",
+            "polling_failed": "Polling abandoned after 5 HTTP errors",
+            "polling_failed_net": "Polling abandoned after 5 network errors"
+        },
+        "answer": {
+            "kicker": "Answer Engine · web search + LLM",
+            "blurb": "Ask a question. The pipeline searches, fetches top sources, and composes a sourced answer. Phased SSE streaming: planning → search → drafting.",
+            "meta": {
+                "cost": "{{price}} per query",
+                "p50": "p50 {{ms}} ms",
+                "p99": "p99 {{ms}} ms",
+                "sla": "SLA {{pct}}%",
+                "rate": "{{n}} req/s"
+            },
+            "prompt": {
+                "tagline": "ask your question — e.g. \"impact of LLMs on B2B SaaS 2026\"",
+                "placeholder": "impact of LLMs on B2B SaaS in 2026?",
+                "aria": "command line",
+                "run": "run",
+                "running": "…streaming"
+            },
+            "rail": {},
+            "options": {
+                "title": "mouse options"
+            },
+            "output": {
+                "streaming": "streaming…"
+            }
+        },
+        "lead_generation": {
+            "kicker": "Lead Gen · B2B contacts",
+            "blurb": "Find companies, extract decision-maker contacts (email/phone/SIRET/LinkedIn), enrich with brand identity, monitor periodically.",
+            "meta": {
+                "cost": "{{price}}",
+                "engine": "crawl · stealth · embeddings",
+                "depth": "5-step pipeline",
+                "p50": "{{ms}} ms p50",
+                "p99": "{{ms}} ms p99",
+                "sla": "{{pct}}% SLA"
+            },
+            "tabs": {
+                "extract": "extract (one domain)",
+                "bulk": "bulk (async)",
+                "history": "history"
+            },
+            "extract": {
+                "max_pages": "max pages to crawl",
+                "stealth": "force stealth (anti-bot)",
+                "country": "proxy country code (optional)",
+                "empty": "Enter a domain above then click extract."
+            },
+            "bulk": {
+                "max_leads": "max leads per query",
+                "language": "language",
+                "queries": "queries (one per line)"
+            },
+            "history": {
+                "empty": "No jobs yet. Run one from the Bulk tab."
+            }
+        }
+    },
+    "tool_terminal": {
+        "error": "execution failed",
+        "error_unknown": "unknown error",
+        "ready": "enter your command then press Enter",
+        "options": "mouse options"
+    },
+    "vs": {
+        "cell": {
+            "yes": "Yes",
+            "no": "No"
+        },
+        "table": {
+            "item": "Item",
+            "competitor": "Competitor",
+            "feature": "Feature"
+        },
+        "badge": "Comparison",
+        "hero": {
+            "cta_signup": "Get €2 free credits",
+            "cta_pricing": "View pricing"
+        },
+        "pricing": {
+            "title": "Side-by-side pricing",
+            "subtitle": "Published catalog prices — observed May 2026. Both sides are pay-as-you-go."
+        },
+        "features": {
+            "title": "Feature matrix",
+            "subtitle": "What is shipped in the API today."
+        },
+        "closing": {
+            "cta_start": "Get started",
+            "cta_docs": "Read the docs"
+        }
+    },
+    "bench": {
+        "badge": "Benchmarks",
+        "hero": {
+            "title": "Built to scale — the numbers",
+            "sub_before": "Actual caps and observed latency for every billed endpoint. No marketing claims — these are the limits enforced in",
+            "link_prod": "production today",
+            "sub_after": "and reflected in the API spec."
+        },
+        "limits": {
+            "title": "Caps vs the market",
+            "subtitle": "What you can extract in a single request. The \"market average\" reflects published caps on established public APIs (Firecrawl, Tavily, Perplexity Sonar) as of May 2026.",
+            "col_feature": "Capacity",
+            "col_market": "Market average"
+        },
+        "latency": {
+            "title": "Observed latency",
+            "subtitle": "P50 and P95 sampled from EU-West production. Figures vary by target site, chosen model, and rate limit tier.",
+            "col_endpoint": "Endpoint",
+            "col_notes": "Notes",
+            "note_before": "Live platform status — including current degradations if any — published on",
+            "note_after": "The figures above are 30-day rolling medians."
+        },
+        "cta": {
+            "title": "Push the limits yourself",
+            "subtitle": "€2 free credits at signup — enough to map a 5 000-page site or run several thousand searches before hitting a tier.",
+            "signup": "Get €2 free credits",
+            "api_spec": "Open API spec"
+        }
+    }
+}

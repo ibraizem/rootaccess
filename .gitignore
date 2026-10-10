@@ -1,0 +1,85 @@
+# --- Secrets / environnement ---
+.env
+.env.*
+!.env.example
+!.env.sample
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+
+# --- Historiques d'outils IA ---
+.aider*
+.mimocode/
+.remember/
+
+# --- Rust (workspace cargo) ---
+target/
+**/*.rs.bk
+
+# --- Node / JS ---
+node_modules/
+**/node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# --- Sorties de build backend CRM ---
+crm-backend/storage/
+crm-backend/uploads/
+crm-backend/dist/
+
+# --- Modèles IA lourds (télécharger à la demande) ---
+models/
+*.gguf
+*.ggml
+*.safetensors
+*.bin
+
+# --- Données binaires volumineuses ---
+data/tts/
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# --- Paquets / binaires ---
+*.deb
+*.whl
+*.exe
+*.AppImage
+
+# --- Code tiers vendorisé (2,5 Go) ---
+third_party/
+
+# --- Données brutes / résultats de scripts ---
+out/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Éditeurs / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Divers ---
+*.pid
+*.seed
+*.pid.lock
+coverage/
+.nyc_output/
+tmp/
+temp/

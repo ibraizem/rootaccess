@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Lead" ALTER COLUMN "contactName" DROP NOT NULL,
+ALTER COLUMN "company" DROP NOT NULL,
+ALTER COLUMN "email" DROP NOT NULL;

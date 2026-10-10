@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+/* Fonts (Geist + Plus Jakarta Sans) chargées via <link> dans index.html pour
+   éviter le warning PostCSS "@import must precede all other statements" —
+   tailwindcss injecte tellement de CSS au-dessus que tout @import url(...)
+   ici finit au milieu du fichier compilé. */
+
+/* Allax marketing pages portées depuis allax_lead/ (pricing, products, legal).
+   Tokens partagés + globals scopés `.ax-scope` + editorial helpers. */
+@import "./styles/allax-tokens.css";
+@import "./styles/allax-globals.css";
+@import "./styles/allax-editorial.css";
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --tooltip-bg: #ffffff;
+    --tooltip-border: #e2e8f0;
+    --tooltip-text: #0f172a;
+
+    /* shadcn/ui CSS vars (utilisées par la LP publique portée depuis devlinkscrm) */
+    --radius: 0.625rem;
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+
+    /* Geist fonts pour la LP publique */
+    --font-geist-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+    --font-geist-mono: "Geist Mono", ui-monospace, "JetBrains Mono", monospace;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.dark {
+    --background: #020617;
+    --foreground: #f8fafc;
+    --tooltip-bg: #0f172a;
+    --tooltip-border: #1e293b;
+    --tooltip-text: #f8fafc;
+
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+}
+
+@theme {
+    --font-sans: "Inter", "sans-serif";
+
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bfdbfe;
+    --color-primary-300: #93c5fd;
+    --color-primary-400: #60a5fa;
+    --color-primary-500: #1d4ed8;
+    --color-primary-600: #1d4ed8;
+    --color-primary-700: #1e40af;
+    --color-primary-800: #1e40af;
+    --color-primary-900: #1e3a8a;
+    --color-primary-950: #172554;
+
+    --color-slate-850: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-slate-950: #020617;
+}
+
+/* shadcn/ui — expose les CSS vars ci-dessus comme classes Tailwind (bg-card, text-foreground, border-border, ring-ring, etc.). */
+@theme inline {
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Animations supplémentaires pour la LP publique. */
+@keyframes shimmer-slow {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes grid-flow {
+    0% { background-position: 0 0; }
+    100% { background-position: 64px 64px; }
+}
+
+@keyframes beam-slide {
+    0%, 100% { opacity: 0; transform: translateY(-100%); }
+    50% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aurora {
+    0%, 100% { transform: translateX(0) translateY(0); opacity: 0.4; }
+    50% { transform: translateX(40px) translateY(-20px); opacity: 0.7; }
+}
+
+@keyframes aurora-reverse {
+    0%, 100% { transform: translateX(0) translateY(0); opacity: 0.4; }
+    50% { transform: translateX(-40px) translateY(20px); opacity: 0.7; }
+}
+
+@keyframes scan-lines {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+}
+
+.animate-shimmer-slow { animation: shimmer-slow 4s ease-in-out infinite; }
+.animate-grid-flow { animation: grid-flow 20s linear infinite; }
+.animate-beam-slide { animation: beam-slide 6s ease-in-out infinite; }
+.animate-aurora { animation: aurora 10s ease-in-out infinite; }
+.animate-aurora-reverse { animation: aurora-reverse 12s ease-in-out infinite; }
+.animate-scan-lines { animation: scan-lines 8s linear infinite; }
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply transition-colors duration-200 antialiased;
+}
+
+/* Sidebar scrollbar styles */
+.sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.1);
+    border-radius: 2px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.2);
+}
+
+.dark .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(71, 85, 105, 0.2);
+}
+
+.dark .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(71, 85, 105, 0.3);
+}
+
+/* Accessibility & Light Mode Readability Helpers */
+@layer utilities {
+    .text-description {
+        @apply text-slate-600 dark:text-slate-400;
+    }
+
+    .text-label {
+        @apply text-slate-500 dark:text-slate-400;
+    }
+
+    .text-helper {
+        @apply text-slate-500 dark:text-slate-500;
+    }
+
+    .scrollbar-none {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .scrollbar-none::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* Custom Scrollbar adaptive */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-700;
+}
+
+/* Fix for standard inputs */
+input,
+select,
+textarea {
+    @apply transition-colors duration-200;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+    color-scheme: dark;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-slideIn {
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+.animate-fadeInScale {
+    animation: fadeInScale 0.2s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slideInLeft {
+    animation: slideInLeft 0.3s ease-out forwards;
+}

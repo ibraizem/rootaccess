@@ -1,0 +1,40 @@
+[package]
+name = "ra-wasm-host"
+version = "0.1.0"
+edition = "2021"
+authors = ["NeuroOS Team"]
+license = "MIT"
+description = "Wasm runtime host for RootAccess with secure sandboxing"
+
+[dependencies]
+# Wasm runtime
+wasmtime = "14.0"
+wasmtime-wasi = "14.0"
+wasi-common = "14.0"
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Async runtime
+tokio = { workspace = true }
+
+# Error handling
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+# Logging
+tracing = { workspace = true }
+
+# Memory management
+bytemuck = { workspace = true }
+
+# Security
+zeroize = "1.7"
+
+# Internal crates
+nc-common = { workspace = true }
+
+[dev-dependencies]
+tokio-test = "0.4"
+tempfile = "3.8"

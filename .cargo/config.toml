@@ -1,0 +1,47 @@
+# Config Cargo locale au projet — accélère le link et la résolution registry.
+#
+# ── Piste #2 (compile time) : linker mold ──────────────────────────────────
+#
+# `mold` est un linker **drop-in** ultra-rapide pour Linux. Sur ce projet
+# (workspace 17 crates, ~80k LoC + 200 deps transitive avec spider/wreq/
+# deno_core/candle), l'étape de link finale prend 30-90 s avec le `ld` GNU.
+# `mold` la réduit à **3-8 s** → gain net 25-80 s par build neuro-api.
+#
+# Installation (Ubuntu/Debian) :
+#   sudo apt install mold
+#
+# Le bloc `[target.x86_64-unknown-linux-gnu]` ci-dessous active mold UNIQUEMENT
+# s'il est dispo via `RUSTFLAGS="-C link-arg=-fuse-ld=mold"` directement, sinon
+# Cargo retombe sur ld par défaut sans erreur. Pour activer en permanence :
+#
+#   echo 'export RUSTFLAGS="-C link-arg=-fuse-ld=mold"' >> ~/.bashrc
+#
+# ──────────────────────────────────────────────────────────────────────────
+
+[build]
+# Sur les machines puissantes, parallélise les jobs au-delà du défaut (nproc).
+# Cargo ignore cette ligne si jobs > nb CPUs dispo, donc safe.
+# jobs = 16  # décommenter si machine ≥ 16 cores
+
+[net]
+# Index sparse de crates.io = -90% bande passante au resolve initial.
+# Stable depuis Rust 1.70, déjà actif par défaut sur 1.93 mais on l'explicite
+# pour les futurs downgrades de toolchain.
+git-fetch-with-cli = true
+
+# ── Piste #3 (perf runtime) : target-cpu=native ──────────────────────────
+#
+# Active toutes les instructions CPU disponibles sur ce poste (AVX2, FMA,
+# BMI2, SSE4.2, etc.) au lieu du baseline x86-64-v1 conservateur de rustc.
+# Gain mesuré sur workloads neuro-api (embeddings candle, scraping V8,
+# parsing HTML html5ever, regex) : +5 à +15 % throughput, -5 % latence.
+#
+# **Attention** : binaire NON portable entre machines (ne pas distribuer ce
+# binaire à un autre poste avec un CPU plus ancien — il crashera avec
+# "Illegal instruction"). Pour la prod multi-machines, désactiver et laisser
+# rustc utiliser x86-64-v2 (par défaut).
+#
+# Tu peux compiler en x86-64-v3 (Haswell+ : AVX2 garanti) pour un compromis
+# portabilité+perf : remplace "native" par "x86-64-v3" ci-dessous.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=native"]

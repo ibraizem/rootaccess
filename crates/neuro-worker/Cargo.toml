@@ -1,0 +1,86 @@
+# Configuration du package neuro-worker
+# Worker backend pour le traitement asynchrone des tâches de génération de leads
+
+[package]
+name = "neuro-worker"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+# Métadonnées supplémentaires
+description = "Worker backend asynchrone pour Neuro Leads - Traitement distribué des tâches de scraping et d'extraction de leads"
+keywords = ["worker", "async", "scraping", "leads", "redis", "postgresql", "meilisearch"]
+categories = ["concurrency", "web-programming", "database"]
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+
+[[bin]]
+name = "neuro-worker"
+path = "src/main.rs"
+
+[features]
+default = []
+admin-cli = ["dep:clap"]
+
+[dependencies]
+# Dépendances internes du workspace
+neuro-models = { path = "../neuro-models" }
+neuro-lib    = { path = "../neuro-lib" }
+# Cascade scraping côté worker — partagée avec neuro-api via neuro-lib :
+#  - tier 1 : ra-pilot-fetch direct (webclaw HTTP wreq + TLS-fingerprint Chrome)
+#  - tier 2 : V8 stealth via `neuro_lib::scrape_pipeline::V8Manager`
+#  - tier 3 : Chromium via `neuro_lib::chromium_pilot::ChromiumPilot`
+#
+# `ra-pilot-browser` retiré : le V8 actor vit dans neuro-lib depuis PR 3
+# du refactor ScrapePipeline. Le worker accède au V8 via V8Manager.
+ra-pilot-fetch   = { workspace = true }
+ra-pilot-net     = { workspace = true }
+urlencoding   = "2"
+# html2md pour la conversion post-fetch (ra-pilot renvoie du HTML brut).
+htmd          = { workspace = true }
+
+# CLI (optionnel, utilisé uniquement pour les commandes admin)
+clap = { version = "4", features = ["derive"], optional = true }
+
+# Dépendances asynchrones
+tokio = { workspace = true }
+sqlx = { workspace = true }
+
+# Sérialisation
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Base de données Redis
+redis = { workspace = true }
+
+# Gestion d'erreurs
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Logging et tracing
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Utilitaires temporels
+chrono = { workspace = true }
+
+# Génération d'UUID
+uuid = { workspace = true }
+
+# Chargement des variables d'environnement
+dotenvy = { workspace = true }
+
+# meilisearch-sdk supprimé — leads persistés en Postgres directement
+# (cf. crates/neuro-worker/src/jobs.rs::process_search_task).
+
+# Scraping HTML
+scraper = { workspace = true }
+
+# Expressions régulières
+regex = { workspace = true }
+
+# Configuration
+config = { workspace = true }

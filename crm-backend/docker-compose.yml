@@ -1,0 +1,95 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: devlink-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: provider2024
+      POSTGRES_DB: devlink_crm
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: devlink-redis
+    restart: always
+    ports:
+      - '6380:6379'
+
+  # Coffre-fort numérique
+  minio:
+    image: minio/minio
+    container_name: devlink-storage
+    restart: always
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: devlink_admin
+      MINIO_ROOT_PASSWORD: provider2024_vault
+    ports:
+      - '9000:9000' # API S3 (pour NestJS)
+      - '9001:9001' # Interface UI (pour vous)
+    volumes:
+      - minio_data:/data
+
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: devlink-livekit
+    restart: always
+    command: --config /etc/livekit.yaml
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml
+    ports:
+      - '7880:7880'
+      - '7881:7881'
+      - '7882:7882/udp'
+      - '50000-50050:50000-50050/udp' # Plage WebRTC recommandée
+    depends_on:
+      - redis
+
+  temporal:
+    image: temporalio/auto-setup:1.24.2
+    container_name: devlink-temporal
+    restart: always
+    depends_on:
+      - postgres
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=postgres
+      - POSTGRES_PWD=provider2024
+      - POSTGRES_SEEDS=postgres
+      - DYNAMIC_CONFIG_GENERATE=true
+    ports:
+      - '7233:7233'
+    volumes:
+      - temporal_data:/etc/temporal/data
+
+  temporal-admin-tools:
+    image: temporalio/admin-tools:latest
+    container_name: devlink-temporal-admin
+    restart: always
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - TEMPORAL_CLI_ADDRESS=temporal:7233
+
+  temporal-web:
+    image: temporalio/ui:latest
+    container_name: devlink-temporal-ui
+    restart: always
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - TEMPORAL_GRPC_ENDPOINT=temporal:7233
+    ports:
+      - '8080:8080'
+
+volumes:
+  postgres_data:
+  minio_data:
+  temporal_data:

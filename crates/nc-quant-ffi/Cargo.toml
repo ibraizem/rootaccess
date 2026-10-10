@@ -1,0 +1,11 @@
+[package]
+name = "nc-quant-ffi"
+version = "0.1.0"
+edition = "2021"
+description = "Bindings FFI vers les quantizers ggml de third_party/oul-c (Q*_K, IQ*, Q*_0). Source de vérité bit-exact pour la conversion safetensors → GGUF/AIC."
+
+[dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+rand = "0.8"

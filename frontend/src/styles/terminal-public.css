@@ -1,0 +1,295 @@
+/* ────────────────────────────────────────────────────────────────────────────
+   RootAccess — Utility classes spécifiques aux pages publiques marketing.
+   Importé après terminal.css (qui définit déjà variables + building blocks).
+   ──────────────────────────────────────────────────────────────────────────── */
+
+/* Hero plein écran style "shell entry" — prompt en haut, titre xl, sous-titre,
+   ASCII divider en bas. À wrapper dans .ra-terminal (via PublicLayout). */
+.ra-terminal .ra-hero {
+    position: relative;
+    padding: 4rem 1.5rem 3rem;
+    border-bottom: 1px solid var(--ra-border);
+}
+
+.ra-terminal .ra-hero-prompt {
+    color: var(--ra-fg-2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+}
+
+.ra-terminal .ra-hero-prompt::before {
+    content: '$ ';
+    color: var(--ra-accent);
+}
+
+.ra-terminal .ra-hero-title {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 700;
+    color: var(--ra-fg-0);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    max-width: 56ch;
+}
+
+.ra-terminal .ra-hero-subtitle {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    color: var(--ra-fg-1);
+    margin-top: 1.25rem;
+    max-width: 60ch;
+    line-height: 1.5;
+}
+
+.ra-terminal .ra-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.25rem;
+}
+
+/* Prompt line — "$ command" minimaliste, utile en intercalaire éditorial */
+.ra-terminal .ra-prompt-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ra-fg-1);
+    font-size: 13px;
+}
+
+.ra-terminal .ra-prompt-line::before {
+    content: '$';
+    color: var(--ra-accent);
+    font-weight: 600;
+}
+
+/* ASCII divider — sépare des sections éditoriales */
+.ra-terminal .ra-ascii-divider {
+    display: block;
+    border: 0;
+    border-top: 1px dashed var(--ra-border);
+    margin: 3rem 0;
+    height: 0;
+    position: relative;
+}
+
+.ra-terminal .ra-ascii-divider::before {
+    content: '// ────────────────';
+    position: absolute;
+    top: -8px;
+    left: 0;
+    background: var(--ra-bg-0);
+    padding-right: 0.5rem;
+    color: var(--ra-fg-3);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+}
+
+/* Feature cell — pour pricing/products/use-cases (grille 2-3-4 col) */
+.ra-terminal .ra-feature-cell {
+    background: var(--ra-bg-1);
+    border: 1px solid var(--ra-border);
+    padding: 1.5rem;
+    transition: border-color 100ms linear;
+}
+
+.ra-terminal .ra-feature-cell:hover {
+    border-color: var(--ra-border-strong);
+}
+
+.ra-terminal .ra-feature-cell-index {
+    display: inline-block;
+    color: var(--ra-fg-3);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+}
+
+.ra-terminal .ra-feature-cell-title {
+    color: var(--ra-fg-0);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+}
+
+.ra-terminal .ra-feature-cell-desc {
+    color: var(--ra-fg-2);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Code block — pour exemples cURL/JSON */
+.ra-terminal .ra-code {
+    background: var(--ra-bg-0);
+    border: 1px solid var(--ra-border);
+    padding: 1rem 1.25rem;
+    color: var(--ra-fg-1);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.ra-terminal .ra-code .tok-cmd { color: var(--ra-accent); }
+.ra-terminal .ra-code .tok-arg { color: var(--ra-info); }
+.ra-terminal .ra-code .tok-str { color: var(--ra-warn); }
+.ra-terminal .ra-code .tok-cmt { color: var(--ra-fg-3); }
+
+/* Pricing tier — variant du feature cell, plus marqué */
+.ra-terminal .ra-pricing-tier {
+    background: var(--ra-bg-1);
+    border: 1px solid var(--ra-border);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 100ms linear;
+}
+
+.ra-terminal .ra-pricing-tier.is-featured {
+    border-color: var(--ra-accent);
+    background: var(--ra-accent-bg);
+}
+
+.ra-terminal .ra-pricing-tier-name {
+    color: var(--ra-fg-2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.ra-terminal .ra-pricing-tier-price {
+    color: var(--ra-fg-0);
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.ra-terminal .ra-pricing-tier-price small {
+    color: var(--ra-fg-2);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    margin-left: 0.25rem;
+}
+
+/* ── Live marquee status bar (Landing) ──────────────────────────────────
+   Bande horizontale qui scroll avec stats temps réel (uptime, region,
+   latency). Subtile et professionnelle, façon ticker NASDAQ mais sobre. */
+.ra-terminal .ra-live-marquee {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.ra-terminal .ra-live-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    animation: ra-marquee 45s linear infinite;
+}
+
+.ra-terminal .ra-live-marquee-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 1.25rem;
+    color: var(--ra-fg-2);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-right: 1px solid var(--ra-border);
+    font-variant-numeric: tabular-nums;
+}
+
+.ra-terminal .ra-live-marquee-cell .v {
+    color: var(--ra-fg-0);
+    font-weight: 600;
+}
+
+.ra-terminal .ra-live-marquee-cell .v-acc { color: var(--ra-accent); font-weight: 600; }
+.ra-terminal .ra-live-marquee-cell .v-warn { color: var(--ra-warn); font-weight: 600; }
+
+@keyframes ra-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* ── CTA buttons éditoriaux ─────────────────────────────────────────────
+   Variantes plus généreuses que `.ra-btn` (boutons en formulaires), pensées
+   pour les heros / sections marketing. */
+.ra-terminal .ra-cta-primary {
+    background: var(--ra-accent);
+    color: var(--ra-bg-0);
+    border: 1px solid var(--ra-accent);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 100ms linear;
+    text-decoration: none;
+}
+
+.ra-terminal .ra-cta-primary:hover {
+    background: var(--ra-accent-dim);
+    border-color: var(--ra-accent-dim);
+}
+
+.ra-terminal .ra-cta-ghost {
+    background: transparent;
+    color: var(--ra-fg-0);
+    border: 1px solid var(--ra-border-strong);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 100ms linear;
+    text-decoration: none;
+}
+
+.ra-terminal .ra-cta-ghost:hover {
+    border-color: var(--ra-accent);
+    color: var(--ra-accent);
+}
+
+/* ── Stat cell — display gros chiffre + label, alignés en grid ──────────
+   Utilisé dans le hero Landing + product pages stats. */
+.ra-terminal .ra-stat-cell {
+    padding: 1.25rem 0.75rem;
+    text-align: center;
+    border-color: var(--ra-border);
+}
+
+.ra-terminal .ra-stat-cell-value {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.125rem;
+    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    line-height: 1;
+    font-weight: 700;
+    color: var(--ra-fg-0);
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+}
+
+.ra-terminal .ra-stat-cell-value-amber { color: var(--ra-warn); }
+
+.ra-terminal .ra-stat-cell-unit {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ra-fg-2);
+    font-weight: 500;
+    margin-left: 2px;
+}
+
+.ra-terminal .ra-stat-cell-label {
+    margin-top: 0.5rem;
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ra-fg-3);
+}

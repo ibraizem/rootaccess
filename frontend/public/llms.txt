@@ -1,0 +1,67 @@
+# RootAccess
+
+> The Web API for AI Agents: search, scrape, answer, crawl, map, MCP, and more.
+> Pay-per-use, no subscription, €2 free credits on signup.
+
+## Docs
+
+- [Introduction](https://rootaccess.io/docs): Complete platform overview
+- [Quick Start](https://rootaccess.io/docs/quick-start): Get started in minutes
+- [Authentication](https://rootaccess.io/docs/authentication): Bearer JWT and X-API-Key headers
+- [Rate Limits](https://rootaccess.io/docs/rate-limits): Per-endpoint tiers determined by purchased credits
+
+## Core APIs
+
+- [Answer API](https://rootaccess.io/docs/answer): Web-grounded LLM answers with citations
+- [Web Search API](https://rootaccess.io/docs/search): Raw search results across web, news, images, videos, shopping, scholar
+- [Scrape API](https://rootaccess.io/docs/scrape): Multi-format content extraction (markdown, HTML, screenshot)
+- [Crawl API](https://rootaccess.io/docs/crawl): Multi-page streaming crawler with depth control
+- [Map API](https://rootaccess.io/docs/map): URL discovery before crawling
+- [YouTube Transcript API](https://rootaccess.io/docs/youtube): Video transcripts in multiple languages
+- [Documents API](https://rootaccess.io/docs/documents): Text extraction from PDF and Office files
+- [Google Maps API](https://rootaccess.io/docs/maps): Google Maps POIs, reviews, and bulk async jobs
+
+## AI & Content
+
+- [Smart Router](https://rootaccess.io/docs/route): LLM-side endpoint classifier (€0.0001/call)
+- [Translate API](https://rootaccess.io/docs/translate): 30+ languages with formality, glossary, batch
+- [Write / Rephrase API](https://rootaccess.io/docs/rephrase): 6 styles × 5 tones, grammar fix, SSE streaming
+- [Embeddings API](https://rootaccess.io/docs/embed): Multilingual 1024-dim embeddings, OpenAI-compatible
+- [Brand Identity API](https://rootaccess.io/docs/brand): Logo, colors, fonts, social assets from any URL
+- [Diff API](https://rootaccess.io/docs/diff): Visual/textual change detection between two pages
+- [Batch API](https://rootaccess.io/docs/batch): Parallel fetch and parse of up to 50 URLs in one call
+- [Monitor API](https://rootaccess.io/docs/monitor): Trigger-based recurring monitoring with webhooks
+- [Lead Generation API](https://rootaccess.io/docs/lead-generation): Discover, extract, enrich contacts at scale
+
+## Platform
+
+- [MCP Server](https://rootaccess.io/docs/mcp): Model Context Protocol bridge (free)
+- [Auth Service](https://rootaccess.io/docs/authentication): JWT-based API key management
+- [Dashboard](https://rootaccess.io/dashboard): Usage metrics, billing, team management
+
+## Guides
+
+- [Building Autonomous Agents](https://rootaccess.io/docs/guides/agents)
+- [Web RAG](https://rootaccess.io/docs/guides/rag)
+- [Massive Crawl and SEO](https://rootaccess.io/docs/guides/seo)
+- [Video Intelligence with YouTube RAG](https://rootaccess.io/docs/guides/youtube)
+- [Zero-Mind Pipeline](https://rootaccess.io/docs/guides/zero-mind)
+
+## OpenAPI
+
+- [openapi.json](https://rootaccess.io/api-reference/openapi.json)
+- [Swagger UI](https://rootaccess.io/api-reference)
+
+## Comparisons
+
+- [vs Firecrawl](https://rootaccess.io/vs/firecrawl): Same scrape/crawl/map at 30–80% lower per-page cost, plus Maps and MCP
+- [vs Tavily](https://rootaccess.io/vs/tavily): Search at -50%, plus scrape/crawl/map/docs/YouTube/Maps and LLM choice
+- [vs Perplexity Sonar](https://rootaccess.io/vs/perplexity): Pick your own LLM, no model markup, transparent per-query price
+- [Benchmarks](https://rootaccess.io/benchmarks): Hard limits, observed latency, per-endpoint specs
+
+## Optional
+
+- [Pricing](https://rootaccess.io/pricing): Per-request pricing, calculator, FAQ
+- [Status](https://rootaccess.io/status): Live system status
+- [Company](https://rootaccess.io/company): About RootAccess
+- [Brand Assets](https://rootaccess.io/assets): Logos, colors, brand guidelines
