@@ -47,14 +47,22 @@ data/tts/
 *.flac
 *.ogg
 
+# --- Poids trop lourds pour GitHub (>100 Mo/fichier) ---
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.h5
+*.tflite
+
 # --- Paquets / binaires ---
 *.deb
 *.whl
 *.exe
 *.AppImage
 
-# --- Code tiers vendorisé (2,5 Go) ---
-third_party/
+# --- third_party/oul-c est versionné (voir règles ci-dessus :
+#     build/, *.gguf, *.ckpt exclus) ---
 
 # --- Données brutes / résultats de scripts ---
 out/
